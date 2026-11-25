@@ -1,0 +1,1080 @@
+{
+  "requestedDate": "2026-11-25",
+  "periodStart": "2026-11-16",
+  "periodEnd": "2026-11-22",
+  "generatedAt": "2026-11-25T09:20:18+08:00",
+  "reportIds": [
+    "csindex-ai-week-20261120",
+    "alibaba-cloud-2026sep-20261119",
+    "tencent-cloud-3q26-20261118",
+    "sharetronic-cloud-procurement-20261118",
+    "xingyun-new-silkroad-token-20261119",
+    "alibaba-johor-third-site-20261119",
+    "mida-dctf-airtrunk-pdg-20261117",
+    "bis-remote-compute-ifr-20261116",
+    "wuhan-compute-voucher-application-20261116",
+    "jilin-compute-power-guidance-20261119",
+    "beijing-zero-carbon-facilities-20261116",
+    "duke-nc-data-center-tariff-20261117",
+    "loudoun-legislative-pause-20261118",
+    "dcd-texas-environmental-permit-resumption-20261118",
+    "peiport-cash-offer-trigger-20261116",
+    "oue-healthcare-delisting-aip-20261119",
+    "wecon-rule37-update-20261120",
+    "ecb-europe-compute-investment-scenario-20261120",
+    "hec-qinyang-idc-services-20261120",
+    "hec-compute-guarantee-authority-20261120",
+    "juncheng-gpu-procurement-20261117",
+    "cdb-leasing-it-procurement-20261116",
+    "telecom-n-series-tender-20261117",
+    "azure-cobalt200-ga-20261117",
+    "aether-thailand-framework-20261120",
+    "ustda-philippines-subsea-study-20261119",
+    "giga-energy-clay-lease-20261117",
+    "blackstone-aws-jv-acquisition-20261116",
+    "smm-composite-week-20261120",
+    "ornn-week-20261121",
+    "mysteel-950dt-fiveyear-offer-20261119",
+    "mysteel-xinjiang-beijing-h200-20261118",
+    "cnstock-token-pricing-20261120",
+    "starfield-nyc-nativx-spot-20261119",
+    "nvidia-fy27-q3-20261117",
+    "intel-microsoft-emib-azure-20261118",
+    "hubei-compute-node-start-20261118",
+    "digital-realty-singapore-dril-20261117",
+    "aiperf-token-evaluation-20261116",
+    "digital-realty-frankfurt-grid-20261117",
+    "zqrb-yuchai-backup-power-20261118",
+    "hongxin-z-compute-20261120",
+    "sse-zhuoran-financing-sanction-20261120",
+    "szse-yinhe-disclosure-sanction-20261120",
+    "vietnam-datacenter-industrial-tariff-draft-20261122",
+    "capitalonline-compute-purchase-authority-20261120",
+    "china-mobile-dc-pipeline-leases-20261120",
+    "sse-supervision-week-20261120",
+    "csj-envision-huishan-20261118",
+    "pudong-liming-trial-20261117",
+    "china-mobile-asset-lives-20261120",
+    "hongxin-suihong-guarantee-20261117",
+    "anthropic-ipo-pricing-20261118",
+    "nbd-anthropic-debut-20261120",
+    "dcd-tensorwave-openai-457mw-20261116",
+    "chinatelecom-trusted-compute-trial-20261119",
+    "csj-electronic-resin-supply-20261119"
+  ],
+  "backgroundReportIds": [
+    "sfc-takeovers-bulletin-78-20260929",
+    "mas-sic-takeovers-code-20260616"
+  ],
+  "sections": [
+    {
+      "id": "summary",
+      "items": [
+        {
+          "title": "AI板块周跌11.49%，周中反弹未能扭转跌势",
+          "reportIds": [
+            "csindex-ai-week-20261120"
+          ],
+          "fact": "11月16—20日，中证人工智能主题指数由4801.51点跌至4249.85点，周跌11.49%；沪深300跌1.54%，AI落后9.95个百分点。8家固定A股同行与3只光模块样本全周全部下跌。",
+          "significance": "18日8家同行一度全部上涨，到周五已无一只录得周涨幅。",
+          "businessImpact": "后续先看周五收盘能否守稳，再看成交与上涨家数能否同步恢复。"
+        },
+        {
+          "title": "云需求增长，但扩大算力采购会先占用现金",
+          "reportIds": [
+            "alibaba-cloud-2026sep-20261119",
+            "tencent-cloud-3q26-20261118"
+          ],
+          "fact": "阿里AI云与算力服务分部收入同比增长53%。腾讯云服务收入同比增长35%，集团当季自由现金流净流出691亿元，经营现金流中包含大额算力采购预付款。",
+          "significance": "收入增速和资金占用可以同时上升，云采购对运营商的传导存在付款时差。",
+          "businessImpact": "核对客户的预付款、设备到货与租金起算能否覆盖前期资金缺口。"
+        },
+        {
+          "title": "两份大额合同分别进入设备采购和首单阶段",
+          "reportIds": [
+            "sharetronic-cloud-procurement-20261118",
+            "xingyun-new-silkroad-token-20261119"
+          ],
+          "fact": "协创智算为上限374.90亿元的合同下达服务器采购订单并取得供应商排产确认。行云与新丝路签订60个月合同和首期2亿元含税订单，按服务开通后的实际调用计费。",
+          "significance": "有了排产或首单，距离客户验收、出账和回款仍有可跟踪的具体节点。",
+          "businessImpact": "在项目进度表上分别记录订单额、已交付容量、可计费调用量与已回款金额。"
+        },
+        {
+          "title": "马来西亚既有云节点上线，扩建和新建项目仍需落实配套",
+          "reportIds": [
+            "alibaba-johor-third-site-20261119",
+            "mida-dctf-airtrunk-pdg-20261117",
+            "bis-remote-compute-ifr-20261116"
+          ],
+          "fact": "阿里云柔佛第三处设施上线，为其在马来西亚的第六处设施。马来西亚批准AirTrunk扩建和PDG新园区。美国涉及特定先进芯片及远程算力访问的临时最终规则于19日生效。",
+          "significance": "市场已有可使用的云服务，获批园区则还要核实客户、供电和设备能否按期到位。",
+          "businessImpact": "按站点核对可用性、预约容量、送电日及设备许可适用情况。"
+        }
+      ]
+    },
+    {
+      "id": "environment",
+      "items": [
+        {
+          "title": "量价和上涨覆盖仍支持转弱判断",
+          "reportIds": [
+            "csindex-ai-week-20261120"
+          ],
+          "fact": "11月16—20日，中证人工智能主题指数由4801.51点跌至4249.85点，周跌11.49%；沪深300跌1.54%，AI落后9.95个百分点。8家固定A股同行与3只光模块样本全周全部下跌。 指数成分股周成交额5308.82亿元，较上周6324.40亿元减少16.06%。周五收盘低于20日均线4714.32点。",
+          "significance": "周线跑输基准，成交额收缩，跌势覆盖全部固定样本。",
+          "businessImpact": "若指数重新站稳均线、同行多数连续上涨，再复核反转判断。"
+        },
+        {
+          "title": "国内政策从算力券兑付延伸到绿电与能效",
+          "reportIds": [
+            "wuhan-compute-voucher-application-20261116",
+            "jilin-compute-power-guidance-20261119",
+            "beijing-zero-carbon-facilities-20261116"
+          ],
+          "fact": "武汉公布算力券申领及兑付安排，首轮12月1—8日提交材料。吉林提出至2028年新建大型及以上算力中心绿电比例力争80%以上、PUE降至1.25以下。北京将算力设施纳入零碳工厂培育。",
+          "significance": "武汉政策影响企业采购和兑付，京吉两地的安排关系机房设计与能源获取。",
+          "businessImpact": "测算运营收入时看实际兑付，测算用电成本时看项目可取得的绿电及设计能效。"
+        },
+        {
+          "title": "美国算力访问规则生效，大负荷电价另设承诺",
+          "reportIds": [
+            "bis-remote-compute-ifr-20261116",
+            "duke-nc-data-center-tariff-20261117"
+          ],
+          "fact": "美国《联邦公报》11月19日正式刊登BIS针对先进半导体远程访问的临时最终规则，并于当日生效。规则涉及特定最终用途，以及向印尼、马来西亚、新加坡、泰国和巴西出口指定先进芯片的许可要求。意见征集截至2027年1月19日。 杜克能源11月17日披露，北卡罗来纳州公用事业委员会批准新收费安排，对负荷超过50MW的数据中心单列费率，并增加专用设施预付、输电升级财务要求及发电投资的担保要求。新费率自2027年1月1日起实施。",
+          "significance": "监管规则与地方电价分属不同环节，均可能改变项目交付条件。",
+          "businessImpact": "跨境项目核对设备与客户审查要求；北卡项目把设施预付款、升级支出和担保纳入现金流。"
+        },
+        {
+          "title": "美国地方审批出现分化",
+          "reportIds": [
+            "loudoun-legislative-pause-20261118",
+            "dcd-texas-environmental-permit-resumption-20261118"
+          ],
+          "fact": "劳登县监事会11月17日决定，在修订数据中心选址与标准期间，暂缓有关申请的听证和最终表决，最长一年，追溯至9月15日。开发商仍可递件，工作人员和规划委员会继续审查。县政府估计可能涉及33宗在办申请。 得州环境质量委员会11月13日收到州长办公室通知，11月16日恢复数据中心环境许可的正常审批。恢复后，SpaceX计划在Starbase建设的项目获得空气排放许可。",
+          "significance": "土地用途决定和单项环保许可属于不同的建设节点。",
+          "businessImpact": "按具体地区列出已取得的许可、仍待表决的事项和预计并网时点。"
+        },
+        {
+          "title": "香港强制要约与新加坡协议安排的触发点不同",
+          "reportIds": [
+            "peiport-cash-offer-trigger-20261116",
+            "oue-healthcare-delisting-aip-20261119",
+            "wecon-rule37-update-20261120"
+          ],
+          "fact": "彼岸控股与要约人11月16日宣布交割条件全部满足，当日已完成70%股份转让。按香港《公司收购及合并守则》第26.1条，要约人须按每股0.835港元就余股作无条件强制现金要约，综合文件预计于11月30日或以前寄发。 OUE Healthcare在新交所公告，SGX RegCo于11月18日依据凯利板规则1308原则批准退市。公司须立即公告并书面确认无尚未披露、影响投资决定的重大信息，这两项已履行；退市仍取决于《公司法》第210条协议安排生效并对各方有约束力。 Wecon 11月20日按香港《收购守则》规则3.7发布月度公告。潜在买卖双方仍在磋商，尚未签署正式或具有约束力的买卖协议。独家期截至11月30日，双方届时将视进展讨论是否延期；交易如完成可能触发规则26.1的强制全面要约。",
+          "significance": "交割、可能要约的月度更新与原则同意退市，各自对应不同的资金和程序义务。",
+          "businessImpact": "收购或退出上市平台时，以公告所载的正式协议、交割条件和生效日排定资金时程。"
+        },
+        {
+          "title": "欧洲算力份额提升情景对应长期资金需求",
+          "reportIds": [
+            "ecb-europe-compute-investment-scenario-20261120"
+          ],
+          "fact": "欧洲央行行长拉加德在法兰克福欧洲银行业大会演讲中援引估算：到2030年，若欧洲占全球AI算力的比例从约5%升至15%，所需投资约1.3万亿欧元。讲话讨论的是特定目标下的资金需求。",
+          "significance": "1.3万亿欧元取决于2030年份额升到15%的假设。",
+          "businessImpact": "测算可服务市场时，优先使用具体项目的融资与客户合同。"
+        },
+        {
+          "title": "香港收购实务：一致行动关系须按实际关系判断",
+          "context": "background",
+          "reportIds": [
+            "sfc-takeovers-bulletin-78-20260929"
+          ],
+          "fact": "香港证监会9月29日收购通讯第78期讨论政府持股企业的一致行动判断，以及无纸证券制度对要约文件和接纳程序的影响；这是本周之前发布的条款背景。",
+          "significance": "一致行动判断需考虑实际管理、决策及投票等关系。",
+          "businessImpact": "涉及港股并购及关联安排时，应结合实际控制、决策和持股关系复核一致行动及程序要求。"
+        },
+        {
+          "title": "新加坡收购规则：交易保护和协议安排存在边界",
+          "context": "background",
+          "reportIds": [
+            "mas-sic-takeovers-code-20260616"
+          ],
+          "fact": "新加坡6月16日公布、7月16日生效的守则修订规定，分手费总额不得超过受要约公司价值的1%，协议安排批准会议须在公告后6个月内举行；此处作为现行条款背景。",
+          "significance": "交易保护费用及程序期限会影响跨境收购的执行安排。",
+          "businessImpact": "新加坡项目涉及上市公司收购时，应将交易保护及会议期限纳入时间表和协议复核。"
+        },
+        {
+          "title": "交易所处分涉及融资申请与历史信息披露",
+          "reportIds": [
+            "sse-zhuoran-financing-sanction-20261120",
+            "szse-yinhe-disclosure-sanction-20261120"
+          ],
+          "fact": "上交所11月20日决定，卓然股份多年定期报告存在虚假记载，部分关联交易等未按规定披露。交易所公开谴责公司及有关人员，认定张锦红十年内不适合担任上市公司董事、高管，五年内不接受公司及张锦红控制的其他发行人提交的发行上市申请。 银河生物11月20日公告收到深交所处分决定（深证上〔2026〕1534号）。公告列示公司及控股股东等违反上市规则，数名时任董事与高管未尽到勤勉义务，受到公开谴责。",
+          "significance": "监管处分可能直接影响上市主体的融资窗口。不同主体、责任人与处理期限需按各自决定判断。",
+          "businessImpact": "在资本合作尽调中核对发行人、实控人和中介机构的处罚记录及仍有效的限制。"
+        },
+        {
+          "title": "越南就数据中心适用生产用电价格征求意见",
+          "reportIds": [
+            "vietnam-datacenter-industrial-tariff-draft-20261122"
+          ],
+          "fact": "越南工贸部11月19日以9838/BCT-ĐL号函就修订第60/2025/TT-BCT号通告征求意见，要求11月25日前反馈。工业局11月22日刊载Petrotimes报道，称草案拟对数据中心运营适用生产用电零售价，其他不属于该定义的集中式数据处理、存储和管理设施继续适用商业电价。",
+          "significance": "草案拟按数据中心定义划分电价。站点是否符合定义，会影响电费测算。",
+          "businessImpact": "对越南项目按现行电价编制预算，单列草案通过且站点符合条件时的成本情景。"
+        },
+        {
+          "title": "交易所周度监管统计与个案分开观察",
+          "reportIds": [
+            "sse-supervision-week-20261120"
+          ],
+          "fact": "上交所披露，11月16日至20日对105起拉抬打压、虚假申报等异常交易行为采取自律监管措施，对31起上市公司重大事项等进行专项核查。公司监管部门同周发送31份监管工作函，并提请启动内幕交易、异常交易核查23单。",
+          "significance": "异常交易监控与重大事项专项核查分别统计，周度数量体现监管工作范围。",
+          "businessImpact": "涉及股价异动、重大合同的披露应对照交易所具体要求及公司原件。"
+        }
+      ]
+    },
+    {
+      "id": "companies",
+      "items": [
+        {
+          "title": "协创已下采购订单，行云已有首单但按调用量结算",
+          "reportIds": [
+            "sharetronic-cloud-procurement-20261118",
+            "xingyun-new-silkroad-token-20261119"
+          ],
+          "fact": "协创数据披露，协创智算已就这份云服务协议向供应商下达服务器采购订单，并取得排产计划与交付周期的书面确认。协议金额上限374.90亿元，各批次经客户验收并出具报告后次日起服务60个月。公告未披露本协议项下已验收的批次或金额。 行云科技与新丝路控股签署60个月的AI词元服务合同及首期2亿元含税订单。合同累计结算上限20亿元（含税），后续采购须另签订单。首批节点须在2027年6月30日前具备服务能力，服务开通后按实际调用量出具月度账单；本次披露未列实际收入或回款。",
+          "significance": "设备采购和客户服务合同的交易方向、结算方式不同。",
+          "businessImpact": "协创跟进到货、上架与客户验收；行云跟进首批节点开通及第一张月度账单。"
+        },
+        {
+          "title": "东阳光拟采购机柜服务并扩大担保额度",
+          "reportIds": [
+            "hec-qinyang-idc-services-20261120",
+            "hec-compute-guarantee-authority-20261120"
+          ],
+          "fact": "东阳光董事会11月19日通过方案，东莞云智算及下属子公司拟向关联方庆阳秦阳采购设备机房托管及配套技术服务，采用机柜包电、按月计费，预计12个月内费用合计不超过7亿元。合同尚未签署，方案还需股东会审议。 董事会11月19日通过方案，拟为东莞云智算及下属公司新增不超过600亿元担保额度，覆盖授信、流动资金贷款、融资租赁及应付款等。本议案须经股东会表决。若通过，公司及控股子公司2026年度对参控股子公司的计划担保总额度将达1430.57亿元。",
+          "significance": "拟采购服务增加成本承诺，拟担保额度体现可承担的信用敞口。",
+          "businessImpact": "跟踪股东会审议、实际采购金额、担保签署与融资提款。"
+        },
+        {
+          "title": "采购与融资租赁分别形成设备需求",
+          "reportIds": [
+            "juncheng-gpu-procurement-20261117",
+            "cdb-leasing-it-procurement-20261116",
+            "telecom-n-series-tender-20261117"
+          ],
+          "fact": "骏成科技董事会11月16日通过向供应商Z采购9000张GPU卡的议案，暂定金额76,544.10万元，尚需股东会审议。资金拟由自有资金及银行授信解决；合同安排分批预付款和发货前尾款，价格按原厂货物到达卖方仓库时的汇率调整，关税变化由买方承担。供应商对原厂、上游或买方原因造成的延期或不能交付免责。 中财网转载国银金租公告：公司11月16日收市后与河南昆仑技术签订信息技术计算机设备采购协议，总代价约96.76亿元，由自有资金及／或商业银行贷款支付。交易完成后拟与第三方承租人另签经营租赁合同；设备主要用于大规模数据处理、云计算等任务。 中国电信集团与中国电信股份有限公司11月16日启动集中招标。招标预估规模为5248台智算服务器，以及110台高性能存储、374台RoCE交换机和集成测试服务。257.88亿元为含税最高投标限价，实际采购量和金额取决于后续订单。",
+          "significance": "董事会方案、已签设备买卖协议、招标限价的约束力不同。",
+          "businessImpact": "继续记录股东会结果、租赁客户承接和招标结果，以订单及交付量校正需求。"
+        },
+        {
+          "title": "马来西亚已上线节点与获批园区处在不同阶段",
+          "reportIds": [
+            "alibaba-johor-third-site-20261119",
+            "mida-dctf-airtrunk-pdg-20261117",
+            "azure-cobalt200-ga-20261117"
+          ],
+          "fact": "阿里云11月19日宣布，6月启用的马来西亚柔佛公有云区域已开放第三座数据中心。加上吉隆坡三座，阿里云在马来西亚共有六座数据中心。 马来西亚投资发展局在前三季度投资报告附录中列出两项数据中心审批进展。数据中心工作组已批准AirTrunk Malaysia扩建项目，以及Princeton Digital Group（PDG）的新园区。投资发展局将与工作组协调项目实施涉及的监管和基础设施事项。 微软披露，基于自研Arm处理器的Cobalt 200虚拟机已在14个Azure区域正式可用，包括印尼中部。通用型实例可用于智能体编排，存储优化型适用于训练数据准备。微软计划年底前将覆盖面扩大至23个区域。",
+          "significance": "云区域服务已可用，获得开发批准的园区则仍需监管与基础设施协调。",
+          "businessImpact": "逐项目记录服务开通、施工、供电以及可用机柜数。"
+        },
+        {
+          "title": "泰国签署合作框架，菲律宾海缆进入可研",
+          "reportIds": [
+            "aether-thailand-framework-20261120",
+            "ustda-philippines-subsea-study-20261119"
+          ],
+          "fact": "Aether在11月20日的8-K中披露，三方11月18日签署有约束力的框架，拟在60日内成立合资公司。Aether与泰方CHO拟各持股47.5%，ACP持有5%。CHO拟提供孔敬原厂房约35莱场地，Aether协助融资，协议未锁定最低融资额或融资完成日期。 美国贸易发展署11月19日宣布与InfiniVAN签署资助协议，支持拟连接菲律宾吕宋岛与棉兰老岛的Silangan海缆可行性研究。Lambda Consulting将比较设立7至15个登陆站的方案。",
+          "significance": "一项在设立合作主体前，一项在测算海缆方案，两者均处于资本投入的早期。",
+          "businessImpact": "泰国项目跟踪设立与融资，菲律宾项目跟踪可研结论、许可及最终线路。"
+        },
+        {
+          "title": "美国租约与股权交易带来两类资金需求",
+          "reportIds": [
+            "giga-energy-clay-lease-20261117",
+            "blackstone-aws-jv-acquisition-20261116"
+          ],
+          "fact": "Giga Energy披露与一家未具名美国AI云服务商签订10亿美元、期限十年的租约。Project Clay位于得州亨特县，7月动工，公司将持有并运营，预计2027年春具备服务条件。 Blackstone Digital Infrastructure Trust（NYSE:BXDC）宣布签署协议，拟取得与AWS两家合资公司75%的权益，交易估值约50亿美元，初始资本化率7.0%。组合包含两个园区内13座新建带电力基础设施的机房建筑，AWS保留25%权益，并按三重净租赁结构承租全部组合；初始租期12年，计入全部续租期后可达32年。交易预计2026年第四季度完成，仍需满足交割条件。",
+          "significance": "建设期租约依赖投运，存量权益收购还需核对交割与负债安排。",
+          "businessImpact": "两类项目分别比较剩余建设支出、合同期限和可归属租金。"
+        },
+        {
+          "title": "弘信披露GPU服务合同，收入按净额法核算",
+          "reportIds": [
+            "hongxin-z-compute-20261120"
+          ],
+          "fact": "无锡燧弘与客户Z公司签署含税7.45亿元算力技术服务协议，有效期至2028年1月29日。服务须待部署通过验收并开通客户专区后开始。公司采用净额法核算，预计可确认的收入和利润均占上年规模较低。",
+          "significance": "合同金额、服务开通时间与净额确认口径分别影响未来现金流和报表收入。",
+          "businessImpact": "跟踪集群验收、服务开通、结算单与公司确认的净额收入。"
+        },
+        {
+          "title": "国内算力项目进入试运行或分期交付",
+          "reportIds": [
+            "csj-envision-huishan-20261118",
+            "pudong-liming-trial-20261117"
+          ],
+          "fact": "中国证券报记者实地走访两座算力中心。远景乌兰察布星河基地一期已向客户交付，三期在建，二至四期预计2027年至2028年交付。无锡惠山运营方称，2000卡集群使用中的算力占92%以上，付费用户占比超过60%。 澎湃新闻报道，浦东北部这座万卡级智算中心设计总功率18兆瓦，以国产算力为主，已启动算电协同平台建设。园区采用生物质绿电直供，并利用余热及液化天然气冷能制冷。",
+          "significance": "园区建设完成、客户接收与实际付费使用有不同的时间点。",
+          "businessImpact": "跟进客户部署的机柜数量、利用率及月度结算，而后估算可持续收入。"
+        }
+      ]
+    },
+    {
+      "id": "operations",
+      "items": [
+        {
+          "title": "两组租价均走低，国内综合指数与海外卡型分开看",
+          "reportIds": [
+            "smm-composite-week-20261120",
+            "ornn-week-20261121"
+          ],
+          "fact": "SMM公开趋势表显示，算力租赁价格综合指数从11月13日17.301降至20日16.585元/卡·时，周降4.14%。期间16日报17.192，18日报16.455，19日报16.535元。分规格原表中，19日两地H100包月均价分别为14.76元、15.19元；4090短期单卡17日由1.78升至1.92元，18日回到1.78元，19日持平。 Ornn逐日结算表显示，美东11月21日对14日，H100 SXM由3.19至2.89美元（-9.40%）、H200由6.60至6.00美元（-9.09%）、B200由9.66至9.09美元（-5.90%）、A100 SXM4由1.02至1.01美元（-0.98%）、RTX PRO 6000由1.56至1.52美元（-2.56%），单位为美元/GPU小时。区间涨跌按两个日结价格计算。",
+          "significance": "国内综合指数与海外按型号结算的美元价格采用不同样本，能够各自显示同口径变化。",
+          "businessImpact": "跟踪同一型号、地区与租期的连续报价，并以平台结算或合同价格验证实际收入。"
+        },
+        {
+          "title": "长期整机租赁报价与词元计费同时存在",
+          "reportIds": [
+            "mysteel-950dt-fiveyear-offer-20261119",
+            "mysteel-xinjiang-beijing-h200-20261118",
+            "cnstock-token-pricing-20261120",
+            "starfield-nyc-nativx-spot-20261119"
+          ],
+          "fact": "Mysteel报道，市场供应方释放128台950DT超节点96GB整机租赁报价，预计2027年1月初交付，要求五年闭口长协。报价每台每月9.2万元，含组网、机柜电力及税费。 Mysteel披露，新疆128台H200整机报每台每月14.5万元，北京64台报15万元，均为五年期、配IB网络、按现货交付。北京一单报价含13%增值税，押二付二可协商，承租方需先经审核。 上海证券报报道，11月19日上海有色网在行业大会上发布算力租赁价格指数。广州灵鲸科技负责人介绍，该公司接触的企业客户订单会约定每分钟可处理的词元数量，或按金额购买词元API服务。 Starfield宣布，已将位于纽约市的首批GPU容量放上NATIVX现货市场，供客户购买短期推理算力。公司计划逐步挂牌其余可用闲置容量，公告未披露已成交卡时、价格或利用率。",
+          "significance": "包月、闲置卡时挂牌和按词元结算承担的利用率风险不同。",
+          "businessImpact": "比较毛利时统一租期、设备、上架率、电费与计费单位。"
+        },
+        {
+          "title": "阿里与腾讯披露云业务增长和算力资金占用",
+          "reportIds": [
+            "alibaba-cloud-2026sep-20261119",
+            "tencent-cloud-3q26-20261118"
+          ],
+          "fact": "截至9月30日的财季，阿里AI云与算力服务分部（云智能集团与平头哥合并口径）收入609.73亿元，同比增长53%；外部客户收入同比增64%，其中剔除算力设备解决方案的经常性收入同比增67%。AI相关产品收入179.18亿元。分部调整后EBITA为88.38亿元，同比增121%。 腾讯披露，三季度云服务收入同比增长35%。集团资本开支付款651亿元，同比增长225%；经营活动现金净额26亿元，自由现金流净流出691亿元。按公司披露，剔除算力采购预付款后，自由现金流为正169亿元。金额均为人民币。",
+          "significance": "两家公司公布的收入边界不同，腾讯的现金支出还是集团口径。",
+          "businessImpact": "跟踪同口径收入、分部利润率、采购付款及运营商客户订单。"
+        },
+        {
+          "title": "首都在线获采购授权，中国移动提高关联租赁年度上限",
+          "reportIds": [
+            "capitalonline-compute-purchase-authority-20261120",
+            "china-mobile-dc-pipeline-leases-20261120"
+          ],
+          "fact": "董事会批准在一年内由管理层根据经营需要，在不超过3.9亿元额度内决定采购金额、交易方、时机和付款条件，并签署相关合同。 中国移动11月19日与中国移动通信集团签署补充协议，将2026年、2027年机房和传输管道租赁年度上限各由25亿元调至70亿元。2026年前九个月实际发生24.53亿元。公司将上调归因于算力服务增长及相应租赁增加。",
+          "significance": "采购授权和关联租赁上限显示公司为扩容预留的空间，实际投入取决于后续合同和租赁发生额。",
+          "businessImpact": "跟踪首都在线实际下单金额，并将中国移动后续租赁发生额与年度上限分别列示。"
+        },
+        {
+          "title": "设备折旧年限与融资担保分别影响损益和风险",
+          "reportIds": [
+            "china-mobile-asset-lives-20261120",
+            "hongxin-suihong-guarantee-20261117"
+          ],
+          "fact": "中国移动公告，将部分动力配套设备的折旧年限由5至10年调整至6至15年，钢筋混凝土及钢结构建筑物由30年延长至50年。公司提及数据中心业务转向较长期服务合同等因素。变更采用未来适用法，公司初步预计集团2026年固定资产折旧费用减少约12亿元。 弘信电子为持股57%的燧弘华创向华美银行、江苏苏商银行申请融资分别签署1亿元、8000万元连带责任保证；实控人李强另为同一苏商银行融资提供8000万元保证。持股38%的少数股东按比例提供反担保，间接持股5%的少数股东未为该项融资提供反担保。公司承担担保责任的对外担保总额68.882071亿元，均为合并范围内子公司担保。",
+          "significance": "中国移动披露的是会计估计变更，弘信披露的是融资担保责任，两笔金额对应不同的经营含义。",
+          "businessImpact": "比较利润时还原折旧变化，评估资金压力时看实际提款、期限和抵质押。"
+        },
+        {
+          "title": "模型公司的股权融资与算力合约分别追踪",
+          "reportIds": [
+            "anthropic-ipo-pricing-20261118",
+            "nbd-anthropic-debut-20261120",
+            "dcd-tensorwave-openai-457mw-20261116"
+          ],
+          "fact": "公司公布每股83美元，共9.8亿股，其中公司发行956,351,354股，其余由原股东出售。按发行价计算，公司发行部分约793.8亿美元，尚未扣除费用。公司预计美东11月19日开始交易。 美东11月19日，Anthropic在纳斯达克挂牌，发行价每股83美元，开盘111.50美元，收盘97.17美元。按发行价计算首日上涨17.1%，按开盘价计算回落12.9%。 DCD报道，TensorWave与OpenAI签署六年协议，计划通过多个美国数据中心提供457MW IT容量，采用AMD Instinct MI455X GPU及Helios机架。容量预计自2027年上半年开始上线，2028年初完成部署，服务于OpenAI专用单租户环境。TensorWave官方页面亦确认457MW合作。",
+          "significance": "融资提升模型公司的资金可用性，实际算力需求要落到各自的长期采购、建设和交付安排。",
+          "businessImpact": "区分股票发行额、原股东售股与其他模型公司的容量合约，按买方逐笔跟踪。"
+        }
+      ]
+    },
+    {
+      "id": "technology",
+      "items": [
+        {
+          "title": "新一代整机柜开始交付，先进封装走入云厂商供货协议",
+          "reportIds": [
+            "nvidia-fy27-q3-20261117",
+            "intel-microsoft-emib-azure-20261118"
+          ],
+          "fact": "截至10月25日，英伟达2027财年第三季度总收入1158亿美元，同比增长103%。其中数据中心收入1076亿美元，同比增长110%、环比增长21%。公司披露，首批Vera Rubin NVL72整机柜已在多家云服务商运行。 双方披露长期协议，确认微软Azure可获得多年期Xeon服务器CPU供应能力，覆盖下一代Diamond Rapids。微软宣布为Azure自研芯片采用英特尔EMIB先进封装。合作还涵盖CXL内存等系统优化，公告未披露采购数量、金额或封装出货量。",
+          "significance": "机柜进入客户部署与多年供货安排均影响供应链备货，但实际需求仍体现在交付。",
+          "businessImpact": "核对芯片出货、机房功率密度与新机柜上电时间。"
+        },
+        {
+          "title": "跨区域调度和高密度测试平台进入应用环节",
+          "reportIds": [
+            "hubei-compute-node-start-20261118",
+            "digital-realty-singapore-dril-20261117",
+            "aiperf-token-evaluation-20261116"
+          ],
+          "fact": "11月18日，国家算力互联互通湖北节点在武汉启动，面向跨区域算力调度。会上披露，截至9月底，国家算力互联网服务平台已分配1198万条算力标识、汇聚资源362 EFLOPS。同期全国智能算力规模为2592 EFLOPS，同比增长146%。 公司在运行中的SIN11机房开设实验室，供亚太客户在大规模部署前联调服务器、网络和冷却系统。液冷测试机柜支持150千瓦及以上单柜密度。 中国科学报报道，11月15日发布的AIPerf榜单引入Token算力评测，性能指标包括首Token延迟、输出吞吐率和缓存命中率，功能覆盖基础交互、工具调用和结构化输出等。评测在同模型、提示词及时间窗口下开展多地域连续测试。",
+          "significance": "资源汇聚、兼容测试和推理性能评测解决的是不同的使用条件。",
+          "businessImpact": "试点时记录网络延迟、单位吞吐成本、客户可用容量和实际运行时间。"
+        },
+        {
+          "title": "专线投运和备用电源排产提供配套进度",
+          "reportIds": [
+            "digital-realty-frankfurt-grid-20261117",
+            "zqrb-yuchai-backup-power-20261118"
+          ],
+          "fact": "法兰克福Fechenheim园区接入约16公里地下专线，设计并网容量最高300兆伏安。园区已有3座数据中心运行，第4座计划2027年投运；全部建成时规划IT容量最高200兆瓦。 据《证券日报》采访，广西玉柴船电动力面向数据中心的大功率柴油发电机型订单已排至2027年10月，相关大缸径机组产线满负荷运转。中联云港负责人估计，公司今年对柴油发电机的采购需求约为600台套。",
+          "significance": "已投运专线能支撑现阶段供电，设备排产体现的是未来交付计划。",
+          "businessImpact": "分别追踪送电容量与备用机组交期，避免把二者相加作为当期可用容量。"
+        },
+        {
+          "title": "运营商验证可信算力，材料供应商启动试生产",
+          "reportIds": [
+            "chinatelecom-trusted-compute-trial-20261119",
+            "csj-electronic-resin-supply-20261119"
+          ],
+          "fact": "据《人民邮电报》报道，天翼云与中国电信研究院在云网融合中试平台联合开展实验，对不同路线的服务器及虚拟化环境进行统一可信评估，验证了从资源接入、运行检查到异常响应的协同机制。 中国证券报采访获悉，东材科技眉山基地的高速通信基板用电子级树脂自7月投料试车，目前处于试生产。圣泉集团称，今年已对PPO类树脂涨价约15%至20%。同宇新材另披露两个定位不同的树脂项目，拟投资约3亿元和5.24亿元。",
+          "significance": "实验验证和材料试产是商业交付以前的环节。",
+          "businessImpact": "分别跟踪现网应用规模、客户认证和稳定出货。"
+        }
+      ]
+    },
+    {
+      "id": "deep-dive",
+      "items": [
+        {
+          "title": "股价调整与云需求增长并存",
+          "reportIds": [
+            "csindex-ai-week-20261120",
+            "alibaba-cloud-2026sep-20261119",
+            "tencent-cloud-3q26-20261118"
+          ],
+          "fact": "11月16—20日，中证人工智能主题指数由4801.51点跌至4249.85点，周跌11.49%；沪深300跌1.54%，AI落后9.95个百分点。8家固定A股同行与3只光模块样本全周全部下跌。",
+          "significance": "证券价格和云服务收入处于不同兑现周期，单季收入增长无法单独确认股价反转。",
+          "businessImpact": "用指数相对收益、上涨家数、同比云收入与实际采购付款分别跟踪市场和经营。",
+          "background": "前一完整周AI指数上涨3.04%，但固定同行仅一只上涨；本周固定样本全线回落。",
+          "analysis": "11月18日的反弹未持续。若量能和相对收益同步改善，且订单逐步转化为收入和回款，才具备重新判断的依据。"
+        },
+        {
+          "title": "从合同或采购上限走到现金回收，还需核对三个日期",
+          "reportIds": [
+            "sharetronic-cloud-procurement-20261118",
+            "xingyun-new-silkroad-token-20261119",
+            "hec-qinyang-idc-services-20261120"
+          ],
+          "fact": "协创的设备采购已排产；行云的词元服务按调用出账；东阳光拟向关联方购买机柜托管服务。",
+          "significance": "尽管金额都以亿元计，付款义务、收入确认与资金占用的方向不同。",
+          "businessImpact": "为每项合同分别记录设备交付、客户验收或服务开通、计费和回款日期。",
+          "background": "本周多家公司同时披露服务器、托管和推理服务的大额合同。",
+          "analysis": "当平台先采购再出租时，采购付款可能早于客户账期。估算资本回报须联动合同里程碑和客户实际用量。"
+        }
+      ]
+    },
+    {
+      "id": "strategy",
+      "items": [
+        {
+          "title": "对AI板块保持转弱判断",
+          "reportIds": [
+            "csindex-ai-week-20261120"
+          ],
+          "analysis": "指数相对沪深300落后9.95个百分点，固定同行和光模块周线均下跌，周五收盘仍低于20日均线。",
+          "action": "以4249.85点和周末20日均线4714.32点为本期参照，跟踪后续成交、相对强度和行业扩散；经营上跟踪订单到回款的进度。"
+        },
+        {
+          "title": "用交付和计费安排确定可投入资金",
+          "reportIds": [
+            "sharetronic-cloud-procurement-20261118",
+            "xingyun-new-silkroad-token-20261119",
+            "hec-qinyang-idc-services-20261120"
+          ],
+          "analysis": "采购、租入机柜与按量向客户销售会形成不同的现金收支时点。",
+          "action": "按月列出设备付款、场地费用、客户最低承诺、已计费调用及回款。"
+        },
+        {
+          "title": "按已开通、已获批和可研分配海外项目资源",
+          "reportIds": [
+            "alibaba-johor-third-site-20261119",
+            "mida-dctf-airtrunk-pdg-20261117",
+            "ustda-philippines-subsea-study-20261119"
+          ],
+          "analysis": "现有可用区已具备服务入口，园区审批和海缆可研还需落实建设资源。",
+          "action": "将近期客户部署排在可用站点，将待供电、待融资的项目保留为后续选项。"
+        }
+      ]
+    },
+    {
+      "id": "follow-up",
+      "items": [
+        {
+          "title": "观察AI是否收复关键位置并扩大上涨覆盖",
+          "reportIds": [
+            "csindex-ai-week-20261120"
+          ],
+          "analysis": "周中反弹后再度回落，全周缺少行业上涨的广度。",
+          "action": "每日核对指数相对沪深300、成交额和8家同行上涨数；若再次跌破周五收盘位4249.85点，延续转弱判断。"
+        },
+        {
+          "title": "跟踪首单交付、账单与实际担保",
+          "reportIds": [
+            "sharetronic-cloud-procurement-20261118",
+            "xingyun-new-silkroad-token-20261119",
+            "hec-compute-guarantee-authority-20261120"
+          ],
+          "analysis": "周内披露已说明订单和授权边界，收入和现金到账仍待后续披露。",
+          "action": "查看协创的设备到货与验收、行云节点上线与首张账单，以及东阳光实际签署担保的金额。"
+        },
+        {
+          "title": "核对租价走向与新增供给的使用情况",
+          "reportIds": [
+            "smm-composite-week-20261120",
+            "ornn-week-20261121",
+            "alibaba-johor-third-site-20261119"
+          ],
+          "analysis": "租价变化与新增可用区对经营的影响，取决于可售卡时是否真正售出。",
+          "action": "连续观察同口径报价、利用率与新增客户部署，并对照企业披露的收入和应收款。"
+        },
+        {
+          "title": "观察收购、许可与电价何时改变现金支出",
+          "reportIds": [
+            "oue-healthcare-delisting-aip-20261119",
+            "peiport-cash-offer-trigger-20261116",
+            "duke-nc-data-center-tariff-20261117"
+          ],
+          "analysis": "原则同意、法定要约与新负荷费率会在各自的触发日形成实际义务。",
+          "action": "跟踪新加坡协议生效、香港要约文件及新电价实施后的项目预付款要求。"
+        }
+      ]
+    }
+  ],
+  "decisions": [
+    {
+      "reportId": "vietnam-datacenter-industrial-tariff-draft-20261122",
+      "selected": true,
+      "reason": "采用：越南就数据中心适用生产用电价格征求意见。草案拟按数据中心定义划分电价。站点是否符合定义，会影响电费测算。"
+    },
+    {
+      "reportId": "aether-thailand-framework-20261120",
+      "selected": true,
+      "reason": "采用：泰国签署合作框架，菲律宾海缆进入可研。一项在设立合作主体前，一项在测算海缆方案，两者均处于资本投入的早期。"
+    },
+    {
+      "reportId": "aofei-second-buyback-first-trade-20261120",
+      "selected": false,
+      "reason": "股东资本安排或库存股变化已归档，本期同行重点放在算力合同、采购和实际交付。"
+    },
+    {
+      "reportId": "capitalonline-compute-purchase-authority-20261120",
+      "selected": true,
+      "reason": "采用：首都在线获采购授权，中国移动提高关联租赁年度上限。采购授权和关联租赁上限显示公司为扩容预留的空间，实际投入取决于后续合同和租赁发生额。"
+    },
+    {
+      "reportId": "china-mobile-asset-lives-20261120",
+      "selected": true,
+      "reason": "采用：设备折旧年限与融资担保分别影响损益和风险。中国移动披露的是会计估计变更，弘信披露的是融资担保责任，两笔金额对应不同的经营含义。"
+    },
+    {
+      "reportId": "china-mobile-dc-pipeline-leases-20261120",
+      "selected": true,
+      "reason": "采用：首都在线获采购授权，中国移动提高关联租赁年度上限。采购授权和关联租赁上限显示公司为扩容预留的空间，实际投入取决于后续合同和租赁发生额。"
+    },
+    {
+      "reportId": "hec-compute-guarantee-authority-20261120",
+      "selected": true,
+      "reason": "采用：东阳光拟采购机柜服务并扩大担保额度。拟采购服务增加成本承诺，拟担保额度体现可承担的信用敞口。"
+    },
+    {
+      "reportId": "hec-fluorine-equity-injection-20261120",
+      "selected": false,
+      "reason": "股东资本安排或库存股变化已归档，本期同行重点放在算力合同、采购和实际交付。"
+    },
+    {
+      "reportId": "hec-holder-increase-revised-20261120",
+      "selected": false,
+      "reason": "股东资本安排或库存股变化已归档，本期同行重点放在算力合同、采购和实际交付。"
+    },
+    {
+      "reportId": "hec-qinyang-idc-services-20261120",
+      "selected": true,
+      "reason": "采用：东阳光拟采购机柜服务并扩大担保额度。拟采购服务增加成本承诺，拟担保额度体现可承担的信用敞口。"
+    },
+    {
+      "reportId": "hongxin-buyback-two-percent-20261120",
+      "selected": false,
+      "reason": "股东资本安排或库存股变化已归档，本期同行重点放在算力合同、采购和实际交付。"
+    },
+    {
+      "reportId": "hongxin-z-compute-20261120",
+      "selected": true,
+      "reason": "采用：弘信披露GPU服务合同，收入按净额法核算。合同金额、服务开通时间与净额确认口径分别影响未来现金流和报表收入。"
+    },
+    {
+      "reportId": "nexwise-buyback-progress-20261120",
+      "selected": false,
+      "reason": "股东资本安排或库存股变化已归档，本期同行重点放在算力合同、采购和实际交付。"
+    },
+    {
+      "reportId": "sse-supervision-week-20261120",
+      "selected": true,
+      "reason": "采用：交易所周度监管统计与个案分开观察。异常交易监控与重大事项专项核查分别统计，周度数量体现监管工作范围。"
+    },
+    {
+      "reportId": "sse-zhuoran-financing-sanction-20261120",
+      "selected": true,
+      "reason": "采用：交易所处分涉及融资申请与历史信息披露。监管处分可能直接影响上市主体的融资窗口。不同主体、责任人与处理期限需按各自决定判断。"
+    },
+    {
+      "reportId": "szse-yinhe-disclosure-sanction-20261120",
+      "selected": true,
+      "reason": "采用：交易所处分涉及融资申请与历史信息披露。监管处分可能直接影响上市主体的融资窗口。不同主体、责任人与处理期限需按各自决定判断。"
+    },
+    {
+      "reportId": "wecon-rule37-update-20261120",
+      "selected": true,
+      "reason": "采用：香港强制要约与新加坡协议安排的触发点不同。交割、可能要约的月度更新与原则同意退市，各自对应不同的资金和程序义务。"
+    },
+    {
+      "reportId": "alibaba-cloud-2026sep-20261119",
+      "selected": true,
+      "reason": "采用：云需求增长，但扩大算力采购会先占用现金。收入增速和资金占用可以同时上升，云采购对运营商的传导存在付款时差。"
+    },
+    {
+      "reportId": "alibaba-johor-third-site-20261119",
+      "selected": true,
+      "reason": "采用：马来西亚既有云节点上线，扩建和新建项目仍需落实配套。市场已有可使用的云服务，获批园区则还要核实客户、供电和设备能否按期到位。"
+    },
+    {
+      "reportId": "anthropic-ipo-pricing-20261118",
+      "selected": true,
+      "reason": "采用：模型公司的股权融资与算力合约分别追踪。融资提升模型公司的资金可用性，实际算力需求要落到各自的长期采购、建设和交付安排。"
+    },
+    {
+      "reportId": "aofei-qianxing-industrial-fund-20261119",
+      "selected": false,
+      "reason": "公司设立、管理或资本运作已留在公司栏目，材料未提供新的计费容量或客户交付。"
+    },
+    {
+      "reportId": "aofei-second-buyback-egm-20261119",
+      "selected": false,
+      "reason": "股东资本安排或库存股变化已归档，本期同行重点放在算力合同、采购和实际交付。"
+    },
+    {
+      "reportId": "capitalonline-buyback-account-20261119",
+      "selected": false,
+      "reason": "股东资本安排或库存股变化已归档，本期同行重点放在算力合同、采购和实际交付。"
+    },
+    {
+      "reportId": "jilin-compute-power-guidance-20261119",
+      "selected": true,
+      "reason": "采用：国内政策从算力券兑付延伸到绿电与能效。武汉政策影响企业采购和兑付，京吉两地的安排关系机房设计与能源获取。"
+    },
+    {
+      "reportId": "oue-healthcare-delisting-aip-20261119",
+      "selected": true,
+      "reason": "采用：香港强制要约与新加坡协议安排的触发点不同。交割、可能要约的月度更新与原则同意退市，各自对应不同的资金和程序义务。"
+    },
+    {
+      "reportId": "sharetronic-domestic-integration-ir-20261119",
+      "selected": false,
+      "reason": "已采用对应项目的公司公告或同周新进展，整体业务答复未增加该合同的可确认交付量。"
+    },
+    {
+      "reportId": "starfield-nyc-nativx-spot-20261119",
+      "selected": true,
+      "reason": "采用：长期整机租赁报价与词元计费同时存在。包月、闲置卡时挂牌和按词元结算承担的利用率风险不同。"
+    },
+    {
+      "reportId": "xingyun-new-silkroad-token-20261119",
+      "selected": true,
+      "reason": "采用：两份大额合同分别进入设备采购和首单阶段。有了排产或首单，距离客户验收、出账和回款仍有可跟踪的具体节点。"
+    },
+    {
+      "reportId": "xingyun-server-deliveries-ir-20261119",
+      "selected": false,
+      "reason": "已采用对应项目的公司公告或同周新进展，整体业务答复未增加该合同的可确认交付量。"
+    },
+    {
+      "reportId": "azure-cobalt200-ga-20261117",
+      "selected": true,
+      "reason": "采用：马来西亚已上线节点与获批园区处在不同阶段。云区域服务已可用，获得开发批准的园区则仍需监管与基础设施协调。"
+    },
+    {
+      "reportId": "hec-controlling-pledge-20261118",
+      "selected": false,
+      "reason": "股东资本安排或库存股变化已归档，本期同行重点放在算力合同、采购和实际交付。"
+    },
+    {
+      "reportId": "intel-microsoft-emib-azure-20261118",
+      "selected": true,
+      "reason": "采用：新一代整机柜开始交付，先进封装走入云厂商供货协议。机柜进入客户部署与多年供货安排均影响供应链备货，但实际需求仍体现在交付。"
+    },
+    {
+      "reportId": "litong-treasury-cancellation-20261118",
+      "selected": false,
+      "reason": "股东资本安排或库存股变化已归档，本期同行重点放在算力合同、采购和实际交付。"
+    },
+    {
+      "reportId": "loudoun-legislative-pause-20261118",
+      "selected": true,
+      "reason": "采用：美国地方审批出现分化。土地用途决定和单项环保许可属于不同的建设节点。"
+    },
+    {
+      "reportId": "nvidia-fy27-q3-20261117",
+      "selected": true,
+      "reason": "采用：新一代整机柜开始交付，先进封装走入云厂商供货协议。机柜进入客户部署与多年供货安排均影响供应链备货，但实际需求仍体现在交付。"
+    },
+    {
+      "reportId": "sharetronic-cloud-contract-irm-20261118",
+      "selected": false,
+      "reason": "已采用对应项目的公司公告或同周新进展，整体业务答复未增加该合同的可确认交付量。"
+    },
+    {
+      "reportId": "sharetronic-cloud-procurement-20261118",
+      "selected": true,
+      "reason": "采用：两份大额合同分别进入设备采购和首单阶段。有了排产或首单，距离客户验收、出账和回款仍有可跟踪的具体节点。"
+    },
+    {
+      "reportId": "tencent-cloud-3q26-20261118",
+      "selected": true,
+      "reason": "采用：云需求增长，但扩大算力采购会先占用现金。收入增速和资金占用可以同时上升，云采购对运营商的传导存在付款时差。"
+    },
+    {
+      "reportId": "xingyun-compute-supply-irm-20261118",
+      "selected": false,
+      "reason": "已采用对应项目的公司公告或同周新进展，整体业务答复未增加该合同的可确认交付量。"
+    },
+    {
+      "reportId": "digital-realty-frankfurt-grid-20261117",
+      "selected": true,
+      "reason": "采用：专线投运和备用电源排产提供配套进度。已投运专线能支撑现阶段供电，设备排产体现的是未来交付计划。"
+    },
+    {
+      "reportId": "digital-realty-singapore-dril-20261117",
+      "selected": true,
+      "reason": "采用：跨区域调度和高密度测试平台进入应用环节。资源汇聚、兼容测试和推理性能评测解决的是不同的使用条件。"
+    },
+    {
+      "reportId": "duke-nc-data-center-tariff-20261117",
+      "selected": true,
+      "reason": "采用：美国算力访问规则生效，大负荷电价另设承诺。监管规则与地方电价分属不同环节，均可能改变项目交付条件。"
+    },
+    {
+      "reportId": "giga-energy-clay-lease-20261117",
+      "selected": true,
+      "reason": "采用：美国租约与股权交易带来两类资金需求。建设期租约依赖投运，存量权益收购还需核对交割与负债安排。"
+    },
+    {
+      "reportId": "hongxin-buyback-progress-20261117",
+      "selected": false,
+      "reason": "股东资本安排或库存股变化已归档，本期同行重点放在算力合同、采购和实际交付。"
+    },
+    {
+      "reportId": "hongxin-suihong-guarantee-20261117",
+      "selected": true,
+      "reason": "采用：设备折旧年限与融资担保分别影响损益和风险。中国移动披露的是会计估计变更，弘信披露的是融资担保责任，两笔金额对应不同的经营含义。"
+    },
+    {
+      "reportId": "juncheng-gpu-procurement-20261117",
+      "selected": true,
+      "reason": "采用：采购与融资租赁分别形成设备需求。董事会方案、已签设备买卖协议、招标限价的约束力不同。"
+    },
+    {
+      "reportId": "mida-dctf-airtrunk-pdg-20261117",
+      "selected": true,
+      "reason": "采用：马来西亚既有云节点上线，扩建和新建项目仍需落实配套。市场已有可使用的云服务，获批园区则还要核实客户、供电和设备能否按期到位。"
+    },
+    {
+      "reportId": "sharetronic-equipment-arrival-irm-20261117",
+      "selected": false,
+      "reason": "已采用对应项目的公司公告或同周新进展，整体业务答复未增加该合同的可确认交付量。"
+    },
+    {
+      "reportId": "xingyun-cooling-token-update-irm-20261117",
+      "selected": false,
+      "reason": "已采用对应项目的公司公告或同周新进展，整体业务答复未增加该合同的可确认交付量。"
+    },
+    {
+      "reportId": "cdb-leasing-it-procurement-20261116",
+      "selected": true,
+      "reason": "采用：采购与融资租赁分别形成设备需求。董事会方案、已签设备买卖协议、招标限价的约束力不同。"
+    },
+    {
+      "reportId": "wuhan-compute-voucher-application-20261116",
+      "selected": true,
+      "reason": "采用：国内政策从算力券兑付延伸到绿电与能效。武汉政策影响企业采购和兑付，京吉两地的安排关系机房设计与能源获取。"
+    },
+    {
+      "reportId": "beijing-zero-carbon-facilities-20261116",
+      "selected": true,
+      "reason": "采用：国内政策从算力券兑付延伸到绿电与能效。武汉政策影响企业采购和兑付，京吉两地的安排关系机房设计与能源获取。"
+    },
+    {
+      "reportId": "bis-remote-compute-ifr-20261116",
+      "selected": true,
+      "reason": "采用：马来西亚既有云节点上线，扩建和新建项目仍需落实配套。市场已有可使用的云服务，获批园区则还要核实客户、供电和设备能否按期到位。"
+    },
+    {
+      "reportId": "blackstone-aws-jv-acquisition-20261116",
+      "selected": true,
+      "reason": "采用：美国租约与股权交易带来两类资金需求。建设期租约依赖投运，存量权益收购还需核对交割与负债安排。"
+    },
+    {
+      "reportId": "peiport-cash-offer-trigger-20261116",
+      "selected": true,
+      "reason": "采用：香港强制要约与新加坡协议安排的触发点不同。交割、可能要约的月度更新与原则同意退市，各自对应不同的资金和程序义务。"
+    },
+    {
+      "reportId": "sharetronic-zhisuan-registration-20261116",
+      "selected": false,
+      "reason": "公司设立、管理或资本运作已留在公司栏目，材料未提供新的计费容量或客户交付。"
+    },
+    {
+      "reportId": "vnet-director-20261116",
+      "selected": false,
+      "reason": "公司设立、管理或资本运作已留在公司栏目，材料未提供新的计费容量或客户交付。"
+    },
+    {
+      "reportId": "ornn-week-20261121",
+      "selected": true,
+      "reason": "采用：两组租价均走低，国内综合指数与海外卡型分开看。国内综合指数与海外按型号结算的美元价格采用不同样本，能够各自显示同口径变化。"
+    },
+    {
+      "reportId": "cnstock-token-pricing-20261120",
+      "selected": true,
+      "reason": "采用：长期整机租赁报价与词元计费同时存在。包月、闲置卡时挂牌和按词元结算承担的利用率风险不同。"
+    },
+    {
+      "reportId": "csindex-ai-close-20261120",
+      "selected": false,
+      "reason": "周内市场价格和波动已采用完整周对比，日度路径保留在行情资料中。"
+    },
+    {
+      "reportId": "csindex-ai-week-20261120",
+      "selected": true,
+      "reason": "采用：AI板块周跌11.49%，周中反弹未能扭转跌势。18日8家同行一度全部上涨，到周五已无一只录得周涨幅。"
+    },
+    {
+      "reportId": "ecb-europe-compute-investment-scenario-20261120",
+      "selected": true,
+      "reason": "采用：欧洲算力份额提升情景对应长期资金需求。1.3万亿欧元取决于2030年份额升到15%的假设。"
+    },
+    {
+      "reportId": "nbd-anthropic-debut-20261120",
+      "selected": true,
+      "reason": "采用：模型公司的股权融资与算力合约分别追踪。融资提升模型公司的资金可用性，实际算力需求要落到各自的长期采购、建设和交付安排。"
+    },
+    {
+      "reportId": "smm-composite-week-20261120",
+      "selected": true,
+      "reason": "采用：两组租价均走低，国内综合指数与海外卡型分开看。国内综合指数与海外按型号结算的美元价格采用不同样本，能够各自显示同口径变化。"
+    },
+    {
+      "reportId": "alibaba-global-dc-outlook-20261119",
+      "selected": false,
+      "reason": "对项目规模或融资需求的预计，与本期已签约、已审批及经营披露相比对近期判断的增量有限。"
+    },
+    {
+      "reportId": "chinamobile-qkd-trial-20261119",
+      "selected": false,
+      "reason": "跨域量子专线完成技术试验，尚无本期可比较的商业部署数据。"
+    },
+    {
+      "reportId": "chinatelecom-trusted-compute-trial-20261119",
+      "selected": true,
+      "reason": "采用：运营商验证可信算力，材料供应商启动试生产。实验验证和材料试产是商业交付以前的环节。"
+    },
+    {
+      "reportId": "csindex-ai-close-20261119",
+      "selected": false,
+      "reason": "周内市场价格和波动已采用完整周对比，日度路径保留在行情资料中。"
+    },
+    {
+      "reportId": "csj-electronic-resin-supply-20261119",
+      "selected": true,
+      "reason": "采用：运营商验证可信算力，材料供应商启动试生产。实验验证和材料试产是商业交付以前的环节。"
+    },
+    {
+      "reportId": "deepseek-chengyan-registration-20261119",
+      "selected": false,
+      "reason": "公司设立、管理或资本运作已留在公司栏目，材料未提供新的计费容量或客户交付。"
+    },
+    {
+      "reportId": "hongjing-lenovo-cluster-talks-20261119",
+      "selected": false,
+      "reason": "合作仍在讨论阶段，保留在公司报道，优先采用已签合同或已交付项目。"
+    },
+    {
+      "reportId": "mysteel-950dt-fiveyear-offer-20261119",
+      "selected": true,
+      "reason": "采用：长期整机租赁报价与词元计费同时存在。包月、闲置卡时挂牌和按词元结算承担的利用率风险不同。"
+    },
+    {
+      "reportId": "mysteel-shenzhen-h200-spot-20261119",
+      "selected": false,
+      "reason": "同样本的近似报价已由租金章节所选材料覆盖，该项仍可在资料库按日期比较。"
+    },
+    {
+      "reportId": "nbd-spacex-openai-demand-20261119",
+      "selected": false,
+      "reason": "对项目规模或融资需求的预计，与本期已签约、已审批及经营披露相比对近期判断的增量有限。"
+    },
+    {
+      "reportId": "smm-gpu-benchmark-20261119",
+      "selected": false,
+      "reason": "周内市场价格和波动已采用完整周对比，日度路径保留在行情资料中。"
+    },
+    {
+      "reportId": "ustda-philippines-subsea-study-20261119",
+      "selected": true,
+      "reason": "采用：泰国签署合作框架，菲律宾海缆进入可研。一项在设立合作主体前，一项在测算海缆方案，两者均处于资本投入的早期。"
+    },
+    {
+      "reportId": "xingyun-lishui-zhichu-registration-20261119",
+      "selected": false,
+      "reason": "公司设立、管理或资本运作已留在公司栏目，材料未提供新的计费容量或客户交付。"
+    },
+    {
+      "reportId": "cls-ai-project-financing-forecast-20261118",
+      "selected": false,
+      "reason": "对项目规模或融资需求的预计，与本期已签约、已审批及经营披露相比对近期判断的增量有限。"
+    },
+    {
+      "reportId": "csindex-ai-close-20261118",
+      "selected": false,
+      "reason": "周内市场价格和波动已采用完整周对比，日度路径保留在行情资料中。"
+    },
+    {
+      "reportId": "csj-envision-huishan-20261118",
+      "selected": true,
+      "reason": "采用：国内算力项目进入试运行或分期交付。园区建设完成、客户接收与实际付费使用有不同的时间点。"
+    },
+    {
+      "reportId": "csj-siliconflow-inference-20261118",
+      "selected": false,
+      "reason": "本周价格和计费章节已采用可比报价与合同，平台对短期需求的观点作为补充。"
+    },
+    {
+      "reportId": "dcd-texas-environmental-permit-resumption-20261118",
+      "selected": true,
+      "reason": "采用：美国地方审批出现分化。土地用途决定和单项环保许可属于不同的建设节点。"
+    },
+    {
+      "reportId": "hubei-compute-node-start-20261118",
+      "selected": true,
+      "reason": "采用：跨区域调度和高密度测试平台进入应用环节。资源汇聚、兼容测试和推理性能评测解决的是不同的使用条件。"
+    },
+    {
+      "reportId": "jiangsu-compute-platform-measures-20261118",
+      "selected": false,
+      "reason": "平台和绿电措施与已选京吉政策主题重叠，保留此前归档以备地区比较。"
+    },
+    {
+      "reportId": "litong-supply-channel-response-20261118",
+      "selected": false,
+      "reason": "已采用对应项目的公司公告或同周新进展，整体业务答复未增加该合同的可确认交付量。"
+    },
+    {
+      "reportId": "malaysia-bnm-dc-investment-20261118",
+      "selected": false,
+      "reason": "对项目规模或融资需求的预计，与本期已签约、已审批及经营披露相比对近期判断的增量有限。"
+    },
+    {
+      "reportId": "mysteel-xinjiang-beijing-h200-20261118",
+      "selected": true,
+      "reason": "采用：长期整机租赁报价与词元计费同时存在。包月、闲置卡时挂牌和按词元结算承担的利用率风险不同。"
+    },
+    {
+      "reportId": "ornn-daily-settlement-20261118",
+      "selected": false,
+      "reason": "周内市场价格和波动已采用完整周对比，日度路径保留在行情资料中。"
+    },
+    {
+      "reportId": "smm-gpu-benchmark-20261118",
+      "selected": false,
+      "reason": "周内市场价格和波动已采用完整周对比，日度路径保留在行情资料中。"
+    },
+    {
+      "reportId": "yoozoo-dapustor-cooperation-20261118",
+      "selected": false,
+      "reason": "公司设立、管理或资本运作已留在公司栏目，材料未提供新的计费容量或客户交付。"
+    },
+    {
+      "reportId": "zqrb-yuchai-backup-power-20261118",
+      "selected": true,
+      "reason": "采用：专线投运和备用电源排产提供配套进度。已投运专线能支撑现阶段供电，设备排产体现的是未来交付计划。"
+    },
+    {
+      "reportId": "cleanview-us-dc-construction-20261117",
+      "selected": false,
+      "reason": "反映三季度及10月样本开工，本周优先列示项目租约与地方审批变化。"
+    },
+    {
+      "reportId": "csindex-ai-close-20261117",
+      "selected": false,
+      "reason": "周内市场价格和波动已采用完整周对比，日度路径保留在行情资料中。"
+    },
+    {
+      "reportId": "infinigence-enginetailor-20261117",
+      "selected": false,
+      "reason": "为特定实验任务的推理优化结果，实际客户部署及可比成本仍待披露。"
+    },
+    {
+      "reportId": "mysteel-guangzhou-h200-offer-20261117",
+      "selected": false,
+      "reason": "同样本的近似报价已由租金章节所选材料覆盖，该项仍可在资料库按日期比较。"
+    },
+    {
+      "reportId": "ornn-daily-settlement-20261117",
+      "selected": false,
+      "reason": "周内市场价格和波动已采用完整周对比，日度路径保留在行情资料中。"
+    },
+    {
+      "reportId": "pudong-liming-trial-20261117",
+      "selected": true,
+      "reason": "采用：国内算力项目进入试运行或分期交付。园区建设完成、客户接收与实际付费使用有不同的时间点。"
+    },
+    {
+      "reportId": "sharetronic-shanghai-token-subsidiary-20261117",
+      "selected": false,
+      "reason": "子公司设立无新增客户合同或交付金额，主文选用同公司采购进度原件。"
+    },
+    {
+      "reportId": "smm-gpu-benchmark-20261117",
+      "selected": false,
+      "reason": "周内市场价格和波动已采用完整周对比，日度路径保留在行情资料中。"
+    },
+    {
+      "reportId": "telecom-n-series-tender-20261117",
+      "selected": true,
+      "reason": "采用：采购与融资租赁分别形成设备需求。董事会方案、已签设备买卖协议、招标限价的约束力不同。"
+    },
+    {
+      "reportId": "sharetronic-procurement-framework-20261116",
+      "selected": false,
+      "reason": "已采用对应项目的公司公告或同周新进展，整体业务答复未增加该合同的可确认交付量。"
+    },
+    {
+      "reportId": "aiperf-token-evaluation-20261116",
+      "selected": true,
+      "reason": "采用：跨区域调度和高密度测试平台进入应用环节。资源汇聚、兼容测试和推理性能评测解决的是不同的使用条件。"
+    },
+    {
+      "reportId": "csindex-ai-close-20261116",
+      "selected": false,
+      "reason": "周内市场价格和波动已采用完整周对比，日度路径保留在行情资料中。"
+    },
+    {
+      "reportId": "dcd-firmus-funding-plan-20261116",
+      "selected": false,
+      "reason": "对项目规模或融资需求的预计，与本期已签约、已审批及经营披露相比对近期判断的增量有限。"
+    },
+    {
+      "reportId": "dcd-tensorwave-openai-457mw-20261116",
+      "selected": true,
+      "reason": "采用：模型公司的股权融资与算力合约分别追踪。融资提升模型公司的资金可用性，实际算力需求要落到各自的长期采购、建设和交付安排。"
+    },
+    {
+      "reportId": "ornn-daily-settlement-20261116",
+      "selected": false,
+      "reason": "周内市场价格和波动已采用完整周对比，日度路径保留在行情资料中。"
+    },
+    {
+      "reportId": "smm-gpu-benchmark-20261116",
+      "selected": false,
+      "reason": "周内市场价格和波动已采用完整周对比，日度路径保留在行情资料中。"
+    }
+  ],
+  "coverageNotes": {
+    "period": "北京时间11月16日至22日。行情按完整交易周，海外日结按本周已可取得的原始资料。",
+    "domestic": "覆盖境内同行合同、云服务业绩、绿色算力、证券监管和A股行情。",
+    "sea": "覆盖新加坡、马来西亚、泰国、菲律宾、印尼和越南的云服务、设施配套或能源政策。",
+    "global": "美国和欧洲覆盖云客户采购、供电、设备、租约及长期资金需求。",
+    "regulatory": "区分规则生效、监管统计、处分、强制要约和有条件批准，香港和新加坡既有规则单列背景。"
+  }
+}
