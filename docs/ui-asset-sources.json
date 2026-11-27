@@ -554,8 +554,21 @@
       "sha256": "d83b607af51c747c4268a848108ea2715aa0bb527ec368388935038ca911552c",
       "width": 144,
       "height": 76
+    },
+    "sg-business-times": {
+      "file": "sg-business-times.png",
+      "url": "https://www.businesstimes.com.sg/favicon.ico",
+      "officialPage": "https://www.businesstimes.com.sg/companies-markets/sgx-regco-queries-heptamax-over-s500-million-reverse-takeover-plan-data-centre-company",
+      "provenance": "Publisher article head links to the BT favicon. The server returned WebP. Decoded at its original dimensions and saved as PNG.",
+      "retrievedAt": "2026-11-27",
+      "originalSha256": "777950b45028163e97d6db0d6d7ecefb863cded6bb073e66295649c3711c868e",
+      "bytes": 40292,
+      "mime": "image/png",
+      "sha256": "84634d31ec47e3a9ed31bedc95231098a71584e7724eba1dcac5ff27fcaf9fc1",
+      "width": 840,
+      "height": 840
     }
   },
   "missing": [],
-  "lastUpdatedAt": "2026-10-12"
+  "lastUpdatedAt": "2026-11-27"
 }
