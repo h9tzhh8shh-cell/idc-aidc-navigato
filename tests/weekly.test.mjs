@@ -24,8 +24,9 @@ test('W01 weekly considers every region, research and price data without the old
 test('W02 weekly publication dates use Beijing dates at both week boundaries',()=>{
   const report=candidates[0];
   const d={...data,reports:[{...report,id:'sunday-utc',publishedAt:'2026-10-04',publishedAtBeijing:'2026-10-05'},
+    {...report,id:'sunday-night',publishedAt:'2026-10-11',publishedAtBeijing:'2026-10-11T23:59:00+08:00',url:'https://example.test/sunday',originalUrl:null,eventId:'sunday-night'},
     {...report,id:'next-monday',publishedAt:'2026-10-11',publishedAtBeijing:'2026-10-12',url:'https://example.test/later',originalUrl:null}]};
-  assert.deepEqual(weeklyCandidates(d,range).map(r=>r.id),['sunday-utc']);
+  assert.deepEqual(weeklyCandidates(d,range).map(r=>r.id),['sunday-night','sunday-utc']);
 });
 test('W03 same-event reporting has one candidate and primary disclosure wins',()=>{
   const r=candidates.find(r=>r.kind==='news');

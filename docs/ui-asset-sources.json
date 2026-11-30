@@ -567,8 +567,21 @@
       "sha256": "84634d31ec47e3a9ed31bedc95231098a71584e7724eba1dcac5ff27fcaf9fc1",
       "width": 840,
       "height": 840
+    },
+    "bloomberg-ai-financing": {
+      "file": "bloomberg-ai-financing.png",
+      "url": "https://news.bloomberglaw.com/favicon.ico",
+      "officialPage": "https://news.bloomberglaw.com/mergers-and-acquisitions",
+      "provenance": "Official Bloomberg news page links this favicon. Largest original 32px frame saved as PNG.",
+      "retrievedAt": "2026-11-30",
+      "originalSha256": "86eaa0f1831e861891ffd41fd6955ec4ef36f1499618b598f7994f7dd165875e",
+      "bytes": 663,
+      "mime": "image/png",
+      "sha256": "c6fd6e34e594e81d91bfde26c5ac3ee6c04d59b6dc05f1562d26cbc1cad026f5",
+      "width": 32,
+      "height": 32
     }
   },
   "missing": [],
-  "lastUpdatedAt": "2026-11-27"
+  "lastUpdatedAt": "2026-11-30"
 }

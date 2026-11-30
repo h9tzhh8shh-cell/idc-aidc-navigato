@@ -2,7 +2,7 @@
   "reportId": "smm-h100-observation-20261009",
   "sourceUrl": "https://aidc.smm.cn/price",
   "sourceCadence": "工作日11:30前",
-  "evidence": "11月26日SMM公开报价，原站变化与11月24日已核实的同口径均价分别列示。",
+  "evidence": "11月27日SMM公开报价，表内变动与11月26日已核同口径均价分别核对。",
   "groups": [
     {
       "model": "H100 80G",
@@ -19,17 +19,17 @@
           "low": 14.76,
           "high": 15.97,
           "unit": "元/卡·时",
-          "quoteDate": "2026-11-26",
-          "checkedAt": "2026-11-27T11:12:47+08:00",
+          "quoteDate": "2026-11-27",
+          "checkedAt": "2026-11-30T09:09:12+08:00",
           "sourceUrl": "https://aidc.smm.cn/price",
           "sourceChange": {
-            "percent": 0,
+            "percent": 0.0,
             "label": "0.00%"
           },
           "comparison": {
-            "date": "2026-11-24",
+            "date": "2026-11-26",
             "basis": "同口径均价",
-            "percent": 0
+            "percent": 0.0
           }
         },
         {
@@ -39,17 +39,17 @@
           "low": 15.1,
           "high": 15.8,
           "unit": "元/卡·时",
-          "quoteDate": "2026-11-26",
-          "checkedAt": "2026-11-27T11:12:47+08:00",
+          "quoteDate": "2026-11-27",
+          "checkedAt": "2026-11-30T09:09:12+08:00",
           "sourceUrl": "https://aidc.smm.cn/price",
           "sourceChange": {
-            "percent": 0,
+            "percent": 0.0,
             "label": "0.00%"
           },
           "comparison": {
-            "date": "2026-11-24",
+            "date": "2026-11-26",
             "basis": "同口径均价",
-            "percent": 0
+            "percent": 0.0
           }
         }
       ]
@@ -69,17 +69,17 @@
           "low": 1.38,
           "high": 2.29,
           "unit": "元/卡·时",
-          "quoteDate": "2026-11-26",
-          "checkedAt": "2026-11-27T11:12:47+08:00",
+          "quoteDate": "2026-11-27",
+          "checkedAt": "2026-11-30T09:09:12+08:00",
           "sourceUrl": "https://aidc.smm.cn/price",
           "sourceChange": {
-            "percent": 8.43,
-            "label": "+8.43%"
+            "percent": 0.0,
+            "label": "0.00%"
           },
           "comparison": {
-            "date": "2026-11-24",
+            "date": "2026-11-26",
             "basis": "同口径均价",
-            "percent": 8.43
+            "percent": 0.0
           }
         },
         {
@@ -89,17 +89,17 @@
           "low": 0.45,
           "high": 2.65,
           "unit": "元/卡·时",
-          "quoteDate": "2026-11-26",
-          "checkedAt": "2026-11-27T11:12:47+08:00",
+          "quoteDate": "2026-11-27",
+          "checkedAt": "2026-11-30T09:09:12+08:00",
           "sourceUrl": "https://aidc.smm.cn/price",
           "sourceChange": {
-            "percent": 0,
+            "percent": 0.0,
             "label": "0.00%"
           },
           "comparison": {
-            "date": "2026-11-24",
+            "date": "2026-11-26",
             "basis": "同口径均价",
-            "percent": 0
+            "percent": 0.0
           }
         }
       ]

@@ -69,13 +69,17 @@ export function weeklyCandidates(data, { periodStart, periodEnd, cutoffDay }) {
   const seen = new Set();
   return data.reports.filter(report => qualifiedReport(report, cutoffDay) &&
     ['news', 'disclosure', 'policy', 'regulation', 'report', 'data-release'].includes(report.kind) &&
-    weeklyDay(report) >= periodStart && weeklyDay(report) <= periodEnd)
+    withinPeriod(weeklyDay(report), periodStart, periodEnd))
     .sort((a, b) => Number(['disclosure', 'policy', 'regulation'].includes(b.kind)) - Number(['disclosure', 'policy', 'regulation'].includes(a.kind)) || weeklyDay(b).localeCompare(weeklyDay(a)) || a.id.localeCompare(b.id))
     .filter(report => { const key = eventKey(report); if (seen.has(key)) return false; seen.add(key); return true; });
 }
 function weeklyBackgroundCandidates(data, periodStart, cutoffDay) {
   return data.reports.filter(report => qualifiedReport(report, cutoffDay) &&
     ['policy', 'regulation'].includes(report.kind) && weeklyDay(report) < periodStart);
+}
+function withinPeriod(publishedAt, start, end) {
+  const date = publishedAt?.slice(0, 10);
+  return date >= start && date <= end;
 }
 export function generateIssue(data, { kind, date = beijingTimestamp().slice(0, 10), batchId, generatedAt = beijingTimestamp(), weekPolicy = 'previous-complete', weeklyFormat = weekPolicy === 'containing' ? 'legacy' : WEEKLY_FORMAT, weeklyReview }) {
   const batch = discoveryBatch(data, batchId);
@@ -111,7 +115,7 @@ export function generateIssue(data, { kind, date = beijingTimestamp().slice(0, 1
   const issueDay = report => kind === 'daily' ? weeklyDay(report) : report.publishedAt;
   const candidates = data.reports.filter(report => qualifiedReport(report, cutoffDay) &&
     ['news', 'disclosure', 'policy', 'regulation', 'data-release'].includes(report.kind) &&
-    issueDay(report) >= periodStart && issueDay(report) <= periodEnd &&
+    withinPeriod(issueDay(report), periodStart, periodEnd) &&
     // An unknown source timezone must not become a supposedly exact Beijing daily date.
     (kind !== 'daily' || !report.dailyDateUncertain));
   const seen = new Set();
