@@ -24,7 +24,11 @@ test('financial and discovery entries do not require defensive filler fields',()
   assert.match(hongjing.operatingChange,/会计差错更正/);
   const event=data.events.find(e=>e.id==='hec-chindata-listed-reorganization');
   assert.ok(!event.milestones.some(n=>n.id==='newer-attachment-pending'));
-  assert.equal(event.latestVerifiedMilestoneId,'antitrust-mirror-read');
-  assert.match(event.currentSummary,/尚需上交所审核及证监会同意注册/);
+  assert.ok(event.milestones.some(n=>n.id==='antitrust-mirror-read'));
+  const suspension=event.milestones.find(n=>n.primaryEvidenceReportId==='hec-chindata-review-suspension-20261130');
+  assert.equal(suspension.verificationLevel,'official-body');
+  const latest=event.milestones.find(n=>n.id===event.latestVerifiedMilestoneId);
+  assert.ok(latest.occurredAt>=suspension.occurredAt);
+  if(latest.id===suspension.id)assert.match(event.currentSummary,/中止审核/);
   assert.equal(data.reports.find(r=>r.id==='hec-reorganization-newer-attachment-pending').visibility,'archived');
 });

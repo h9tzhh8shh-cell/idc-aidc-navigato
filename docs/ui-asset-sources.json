@@ -580,8 +580,32 @@
       "sha256": "c6fd6e34e594e81d91bfde26c5ac3ee6c04d59b6dc05f1562d26cbc1cad026f5",
       "width": 32,
       "height": 32
+    },
+    "borehamwood-post": {
+      "file": "borehamwood-post.png",
+      "url": "https://www.borehamwoodpost.co.uk/favicon-96.png?v=20261114c",
+      "officialPage": "https://www.borehamwoodpost.co.uk/bushey-data-centre-refused/",
+      "provenance": "Publisher article head explicitly links this PNG favicon.",
+      "retrievedAt": "2026-12-01",
+      "bytes": 3775,
+      "mime": "image/png",
+      "sha256": "62cfa2015d4d3868b04e1ea20f4ffea521c1b2cf68d79db887bc394ef5af39c2",
+      "width": 96,
+      "height": 96
+    },
+    "my-star-business": {
+      "file": "my-star-business.png",
+      "url": "https://cdn.thestar.com.my/Themes/img/touch-icon-192x192.png",
+      "officialPage": "https://www.thestar.com.my/business",
+      "provenance": "The Star business page links this official PNG touch icon.",
+      "retrievedAt": "2026-12-01",
+      "bytes": 2902,
+      "mime": "image/png",
+      "sha256": "89af4bc516f18b9536f949f2f2c878a6ccfa1a1ade0bacfe2d74d63fc81f8a76",
+      "width": 192,
+      "height": 192
     }
   },
   "missing": [],
-  "lastUpdatedAt": "2026-11-30"
+  "lastUpdatedAt": "2026-12-01"
 }
