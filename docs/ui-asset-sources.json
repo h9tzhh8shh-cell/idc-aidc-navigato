@@ -604,8 +604,68 @@
       "sha256": "89af4bc516f18b9536f949f2f2c878a6ccfa1a1ade0bacfe2d74d63fc81f8a76",
       "width": 192,
       "height": 192
+    },
+    "huaqin-filings": {
+      "file": "huaqin-filings.png",
+      "url": "https://www.huaqin.com/static/modules/cms/images/ico.png",
+      "officialPage": "https://www.huaqin.com/",
+      "provenance": "Original PNG linked by the official website.",
+      "retrievedAt": "2026-12-02",
+      "bytes": 1794,
+      "mime": "image/png",
+      "sha256": "19d6c91ee42d2d8fc7f9255a03cee28125a5d05392bf2703b6de9ad35b27742d",
+      "width": 49,
+      "height": 49
+    },
+    "forum-markets-ir": {
+      "file": "forum-markets-ir.png",
+      "url": "https://d1io3yog0oux5.cloudfront.net/_b92667503dc358665d8d7e683f4c81c1/ethzilla/files/theme/images/favicons/apple-touch-icon.png",
+      "officialPage": "https://ir.forum-markets.com/news-events/press-releases",
+      "provenance": "Original PNG linked by the official website.",
+      "retrievedAt": "2026-12-02",
+      "bytes": 1589,
+      "mime": "image/png",
+      "sha256": "b7dbd3f802591a322adefc122f0dc09e1788481fd7b82baa5b76f94dc74c98a7",
+      "width": 180,
+      "height": 180
+    },
+    "hut8-ir": {
+      "file": "hut8-ir.png",
+      "url": "https://www.hut8.com/favicon-96x96.png",
+      "officialPage": "https://www.hut8.com/news-insights/press-releases",
+      "provenance": "Original PNG linked by the official website.",
+      "retrievedAt": "2026-12-02",
+      "bytes": 5319,
+      "mime": "image/png",
+      "sha256": "19d4b040f8ac36a5b73d15507ded6ce60dd66b48cdb657ac42d8a508bf8bbe99",
+      "width": 96,
+      "height": 96
+    },
+    "reuters-datacentre-finance": {
+      "file": "reuters-datacentre-finance.png",
+      "url": "https://www.reuters.com/favicon.ico",
+      "officialPage": "https://www.reuters.com/",
+      "provenance": "Official Reuters site icon, decoded to PNG for display.",
+      "retrievedAt": "2026-12-02",
+      "bytes": 963,
+      "mime": "image/png",
+      "sha256": "fcb7cef74f126b0fc41ebc3fb6624166709c8d492c5b6848385411bcfe505b38",
+      "width": 32,
+      "height": 33
+    },
+    "prime-frankfurt-news": {
+      "file": "prime-frankfurt-news.png",
+      "url": "https://i0.wp.com/primedatacenters.com/wp-content/uploads/2025/07/cropped-prime-dc-favicon.png",
+      "officialPage": "https://primedatacenters.com/",
+      "provenance": "WordPress CDN copy of the site icon identified by the official Prime domain. WordPress site_icon_url: https://primedatacenters.com/wp-content/uploads/2025/07/cropped-prime-dc-favicon.png.",
+      "retrievedAt": "2026-12-02",
+      "bytes": 1285,
+      "mime": "image/png",
+      "sha256": "11badc184118d66bcdd609740c9b45f60f5049dfd55518016db6c28fb654280a",
+      "width": 512,
+      "height": 512
     }
   },
   "missing": [],
-  "lastUpdatedAt": "2026-12-01"
+  "lastUpdatedAt": "2026-12-02"
 }
