@@ -6,6 +6,24 @@ const unique = values => new Set(values).size === values.length;
 export function beijingTimestamp(now = new Date()) {
   return new Date(now.getTime() + 8 * 3600000).toISOString().slice(0, 19) + '+08:00';
 }
+export function newsDirectory(data, asOf = beijingTimestamp().slice(0, 10)) {
+  const cutoff = new Date(Date.parse(asOf) - 14 * 86400000).toISOString().slice(0, 10);
+  const media = new Set(data.sources.filter(source => source.sourceType === 'media').map(source => source.id));
+  const evidence = new Set();
+  for (const event of data.events) {
+    for (const node of event.milestones) {
+      evidence.add(node.primaryEvidenceReportId);
+      for (const ref of node.evidenceRefs || []) evidence.add(ref.reportId);
+    }
+  }
+  const reports = data.reports.filter(report => {
+    if (report.kind !== 'news' || evidence.has(report.id) || report.importantAction || report.financial) return true;
+    if (report.companyIds?.length && media.has(report.sourceId)) return true;
+    const published = weeklyDay(report)?.slice(0, 10);
+    return !day(published) || published >= cutoff;
+  });
+  return { ...data, reports };
+}
 export function weekRange(date) {
   if (!day(date)) throw new Error('日期无效');
   const dateMs = Date.parse(date), offset = (new Date(dateMs).getUTCDay() + 6) % 7;

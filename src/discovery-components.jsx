@@ -29,7 +29,7 @@ export function DiscoveryBar({ data, mode, issues, onOpen }) {
   const recent = recentDiscoveries(data);
   const latest = kind => availableIssues(issues, kind)[0];
   return <section className="discovery-strip" aria-label="近期发现">
-    <div className="discovery-intro"><IconStarFilled size={30} /><div><h2>近期发现 <span>{batch.cutoffAt.slice(0, 10)}</span></h2><p>近21天收录，新增内容置顶</p></div></div>
+    <div className="discovery-intro"><IconStarFilled size={30} /><div><h2>近期发现 <span>{batch.cutoffAt.slice(0, 10)}</span></h2><p>企业发现保留21天，普通新闻保留两周</p></div></div>
     {[
       { id: 'companies', label: '新企业', value: recent.companies.length, icon: IconBuildingSkyscraper },
       { id: 'articles', label: '行业报道', value: industryDiscoveryReports(data, recent.reports).length, icon: IconNews },
@@ -60,7 +60,7 @@ export function DiscoveryWorkspace({ data, sources, filters, navigation, onNavig
   const reports = filters.sort === 'published' ? matched : feed.filter(report => matchingIds.has(report.id));
   const companies = recent.companies.filter(company => reports.some(report => report.companyIds.includes(company.id)));
   return <section className="discovery-workspace" id="results" tabIndex={-1}>
-    <div className="discovery-heading"><div><h2>{mode === 'companies' ? '企业发现' : '行业报道'} <span>{mode === 'companies' ? companies.length : reports.length}</span></h2><p className="time-caption">近21天收录的{mode === 'companies' ? '企业及其资料' : '行业报道'} · 当前筛选在此范围内生效</p></div><div className="discovery-toolbar"><button className="button secondary" onClick={onBack}>返回原检索</button></div></div>
+    <div className="discovery-heading"><div><h2>{mode === 'companies' ? '企业发现' : '行业报道'} <span>{mode === 'companies' ? companies.length : reports.length}</span></h2><p className="time-caption">{mode === 'companies' ? '近21天收录的企业及其资料' : '普通新闻按原文发布日期保留两周'} · 当前筛选在此范围内生效</p></div><div className="discovery-toolbar"><button className="button secondary" onClick={onBack}>返回原检索</button></div></div>
     <div className="discovery-search-controls"><DateControls filters={filters} onChange={onFilterChange} />{mode === 'articles' && <label className="sort-control">文章排序<select aria-label="行业报道排序" value={filters.sort === 'published' ? 'published' : 'relevance'} onChange={event => onFilterChange({ sort: event.target.value })}><option value="relevance">新增收录优先</option><option value="published">按原文发布时间从新到旧</option></select></label>}</div>
     {!(mode === 'companies' ? companies : reports).length ? <div className="discovery-empty"><p>{mode === 'articles' ? '当前报道范围暂无匹配资料，可切换“具体资料”搜索全部已收录文章。' : '当前条件暂无企业结果，可调整筛选或返回原检索。'}</p></div> : mode === 'companies' ? <div className="discovery-company-list">
       <div className="discovery-table-head company-grid"><span>企业名称与业务身份</span><span>营业收入</span><span>净利润</span><span>重大动作与简要概括</span><span>操作</span></div>
