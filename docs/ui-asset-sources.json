@@ -664,8 +664,56 @@
       "sha256": "11badc184118d66bcdd609740c9b45f60f5049dfd55518016db6c28fb654280a",
       "width": 512,
       "height": 512
+    },
+    "vistra-power-ir": {
+      "file": "vistra-power-ir.png",
+      "url": "https://www.vistracorp.com/wp-content/uploads/2016/10/cropped-cropped-site-icon-1-192x192.png",
+      "officialPage": "https://investor.vistracorp.com/",
+      "provenance": "Website identity from the official publisher. ICO files decoded to PNG.",
+      "retrievedAt": "2026-12-03",
+      "bytes": 4061,
+      "mime": "image/png",
+      "sha256": "df52d38a6306e8e5aabb00a48cd43e8a91ca40e401ddb5513d82a83279f169e5",
+      "width": 192,
+      "height": 192
+    },
+    "cninfo-company-announcements": {
+      "file": "cninfo-company-announcements.png",
+      "url": "https://static.cninfo.com.cn/new/img/favicon.ico",
+      "officialPage": "https://www.cninfo.com.cn/",
+      "provenance": "Website identity from the official publisher. ICO files decoded to PNG.",
+      "retrievedAt": "2026-12-03",
+      "bytes": 1784,
+      "mime": "image/png",
+      "sha256": "2a75bf37941d1cc45ba821c76e2e30c2098d505e228129faa355b571f03eb6e1",
+      "width": 64,
+      "height": 64
+    },
+    "marvell-company-ir": {
+      "file": "marvell-company-ir.png",
+      "url": "https://investor.marvell.com/_assets/_66a7e50d71ac3b2b30ddb5dd8cbb4a38/marvell/files/theme/images/favicons/apple-touch-icon.png",
+      "officialPage": "https://investor.marvell.com/",
+      "provenance": "Website identity from the official publisher. ICO files decoded to PNG.",
+      "retrievedAt": "2026-12-03",
+      "bytes": 5348,
+      "mime": "image/png",
+      "sha256": "c7150c334ac40c9e74c172aa557f364cafd719300ab26241d1f6d4fa7560cf77",
+      "width": 180,
+      "height": 180
+    },
+    "xinhua-finance": {
+      "file": "xinhua-finance.png",
+      "url": "https://m.cnfin.com/static/image/logo.png",
+      "officialPage": "https://m.cnfin.com/",
+      "provenance": "Website identity from the official publisher. ICO files decoded to PNG.",
+      "retrievedAt": "2026-12-03",
+      "bytes": 17907,
+      "mime": "image/png",
+      "sha256": "75927163fe3726cafc6a51d7ca0b5104d827c456f675148c2d34dd91b72400af",
+      "width": 200,
+      "height": 56
     }
   },
   "missing": [],
-  "lastUpdatedAt": "2026-12-02"
+  "lastUpdatedAt": "2026-12-03"
 }
