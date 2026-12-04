@@ -712,8 +712,68 @@
       "sha256": "75927163fe3726cafc6a51d7ca0b5104d827c456f675148c2d34dd91b72400af",
       "width": 200,
       "height": 56
+    },
+    "axios-energy-news": {
+      "file": "axios-energy-news.png",
+      "url": "https://www.axios.com/favicon.ico",
+      "officialPage": "https://www.axios.com/energy",
+      "provenance": "Official publisher website identity.",
+      "retrievedAt": "2026-12-04",
+      "bytes": 1040,
+      "mime": "image/png",
+      "sha256": "e8d9889595cfcccf605edccae7dec1e7b86c2644b63013f69eed635110d27c3e",
+      "width": 32,
+      "height": 32
+    },
+    "yunnan-science-media": {
+      "file": "yunnan-science-media.png",
+      "url": "https://m.yunnan.cn/images2019/icon114.png",
+      "officialPage": "https://m.yunnan.cn/",
+      "provenance": "Official publisher website identity.",
+      "retrievedAt": "2026-12-04",
+      "bytes": 6224,
+      "mime": "image/png",
+      "sha256": "7ad4ce0368a012fabf82ed14e39df6e28a4e0fd9b25f15a3866fccb5d3468fa7",
+      "width": 114,
+      "height": 114
+    },
+    "williams-energy-ir": {
+      "file": "williams-energy-ir.png",
+      "url": "https://www.williams.com/wp-content/uploads/sites/14/2019/11/williams_logo_favicon.jpg?w=108",
+      "officialPage": "https://www.williams.com/",
+      "provenance": "Official publisher website identity.",
+      "retrievedAt": "2026-12-04",
+      "bytes": 13326,
+      "mime": "image/png",
+      "sha256": "4be9579adeb1718a08221dbf3e4e02dc1a9219114fc2f77393736d50cc7988f6",
+      "width": 108,
+      "height": 108
+    },
+    "soluna-sec-filings": {
+      "file": "sec-edgar.png",
+      "url": "https://www.sec.gov/favicon.ico",
+      "officialPage": "https://www.sec.gov/edgar/browse/?CIK=64463",
+      "provenance": "Official filing portal icon for SEC-hosted disclosures.",
+      "retrievedAt": "2026-12-04",
+      "bytes": 673,
+      "mime": "image/png",
+      "sha256": "c8aaa93c29e8fe733101c3bf1191771572a96381b82ccbf54d09e4b55931534d",
+      "width": 16,
+      "height": 16
+    },
+    "aios-sec-filings": {
+      "file": "sec-edgar.png",
+      "url": "https://www.sec.gov/favicon.ico",
+      "officialPage": "https://www.sec.gov/edgar/browse/?CIK=1603993",
+      "provenance": "Official filing portal icon for SEC-hosted disclosures.",
+      "retrievedAt": "2026-12-04",
+      "bytes": 673,
+      "mime": "image/png",
+      "sha256": "c8aaa93c29e8fe733101c3bf1191771572a96381b82ccbf54d09e4b55931534d",
+      "width": 16,
+      "height": 16
     }
   },
   "missing": [],
-  "lastUpdatedAt": "2026-12-03"
+  "lastUpdatedAt": "2026-12-04"
 }
