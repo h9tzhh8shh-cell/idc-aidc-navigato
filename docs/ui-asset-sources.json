@@ -772,8 +772,80 @@
       "sha256": "c8aaa93c29e8fe733101c3bf1191771572a96381b82ccbf54d09e4b55931534d",
       "width": 16,
       "height": 16
+    },
+    "rthk-economic-news": {
+      "file": "rthk-economic-news.png",
+      "url": "https://webstatic.rthk.hk/img/apple-icon-144x144.png",
+      "officialPage": "https://www.rthk.hk/",
+      "provenance": "Official publisher website identity.",
+      "retrievedAt": "2026-12-07",
+      "bytes": 4836,
+      "mime": "image/png",
+      "sha256": "0cc39da4133dd7d1580aaf6e6e544dd37f0354530559fa798064555c22e7ffa6",
+      "width": 144,
+      "height": 144
+    },
+    "singapore-pmo-statements": {
+      "file": "singapore-pmo-statements.png",
+      "url": "https://isomer-user-content.by.gov.sg/157/bc9f4399-fb6f-42b7-af49-4a9597d28cfb/logomark.png",
+      "officialPage": "https://www.pmo.gov.sg/newsroom/",
+      "provenance": "Official publisher website identity.",
+      "retrievedAt": "2026-12-07",
+      "bytes": 240546,
+      "mime": "image/png",
+      "sha256": "da917093d1573789c8e152bc99aba282cbb63a9c950856b0a671949951f2b6e1",
+      "width": 400,
+      "height": 400
+    },
+    "gulf-set-disclosures": {
+      "file": "gulf-set-disclosures.png",
+      "url": "https://media.set.or.th/set/Images/2021/Nov/set_touchicon.ico",
+      "officialPage": "https://www.set.or.th/en/market/product/stock/quote/GULF/news",
+      "provenance": "Official publisher website identity.",
+      "retrievedAt": "2026-12-07",
+      "bytes": 7885,
+      "mime": "image/png",
+      "sha256": "6dcc78d9aeb08e5a41f9bba0e1dd5d06ad7ed25e62cd7d1f07cbea336cafd83f",
+      "width": 180,
+      "height": 180
+    },
+    "turkcell-sec-filings": {
+      "file": "sec-edgar.png",
+      "url": "https://www.sec.gov/favicon.ico",
+      "officialPage": "https://www.sec.gov/edgar/browse/?CIK=1071321",
+      "provenance": "Official filing portal icon for SEC-hosted disclosures.",
+      "retrievedAt": "2026-12-04",
+      "bytes": 673,
+      "mime": "image/png",
+      "sha256": "c8aaa93c29e8fe733101c3bf1191771572a96381b82ccbf54d09e4b55931534d",
+      "width": 16,
+      "height": 16
+    },
+    "people-daily": {
+      "file": "people-daily.png",
+      "url": "https://paper.people.com.cn/rmrb/pc/pic/202612/07/92b7822d-f65f-4711-98b4-abec7c00e403.jpg.2",
+      "officialPage": "https://paper.people.com.cn/rmrb/pc/layout/202612/07/node_01.html",
+      "provenance": "Masthead cropped from the official December 7, 2026 front page.",
+      "retrievedAt": "2026-12-07",
+      "bytes": 43538,
+      "mime": "image/png",
+      "sha256": "b538db9e9b100eb5a91a30fb6cd50c033a6f07d23e9141614d5299b72901d6a3",
+      "width": 297,
+      "height": 119
+    },
+    "h3c-official-news": {
+      "file": "h3c-official-news.png",
+      "url": "https://www.h3c.com/cn/tres/NewWebUI/2020/images/logo.png?v=2603",
+      "officialPage": "https://www.h3c.com/cn/d_202612/2983351_30008_0.htm",
+      "provenance": "Official H3C header logo, same-origin copy of the linked logo asset.",
+      "retrievedAt": "2026-12-07",
+      "bytes": 15346,
+      "mime": "image/png",
+      "sha256": "cc8fa450eb4fcd2541b75bcd44434fb4082e04c47b549c74b2739c9bbec8379d",
+      "width": 363,
+      "height": 149
     }
   },
   "missing": [],
-  "lastUpdatedAt": "2026-12-04"
+  "lastUpdatedAt": "2026-12-07"
 }
