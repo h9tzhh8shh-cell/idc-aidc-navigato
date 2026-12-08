@@ -844,8 +844,101 @@
       "sha256": "cc8fa450eb4fcd2541b75bcd44434fb4082e04c47b549c74b2739c9bbec8379d",
       "width": 363,
       "height": 149
+    },
+    "xinhuanet-tech": {
+      "file": "xinhuanet-tech.png",
+      "url": "https://www.news.cn/favicon.ico",
+      "officialPage": "https://www.news.cn/tech/",
+      "provenance": "Official publisher website identity.",
+      "retrievedAt": "2026-12-08",
+      "bytes": 298,
+      "mime": "image/png",
+      "sha256": "ba794d69679216df7071eef2cbd24d3eef90b121dd81932f2b1fdd72d766e24b",
+      "width": 16,
+      "height": 16
+    },
+    "gba-compute-holdings": {
+      "file": "gba-compute-holdings.png",
+      "url": "https://www.gbatoken.net/img/logo-512.png",
+      "officialPage": "https://www.gbatoken.net/zh-cn/",
+      "provenance": "Official publisher website identity.",
+      "retrievedAt": "2026-12-08",
+      "bytes": 21300,
+      "mime": "image/png",
+      "sha256": "323302a2ebe6f03f8a10c3f37fc8eeceb596d045736b8cd819dcbfea2e9fd41d",
+      "width": 512,
+      "height": 512
+    },
+    "govuk-ai-hardware": {
+      "file": "govuk-ai-hardware.png",
+      "url": "https://www.gov.uk/assets/frontend/govuk-icon-180-be61c7a71ccf37f253ddaf9fc1d6853246b36cd8a1307c9261f0c7229bb6d145.png",
+      "officialPage": "https://www.gov.uk/search/news-and-communications",
+      "provenance": "Official publisher website identity.",
+      "retrievedAt": "2026-12-08",
+      "bytes": 4333,
+      "mime": "image/png",
+      "sha256": "66733b83d6350093735d8dd31fc01e78ee90e1858e55f003749d534fb329f0f2",
+      "width": 180,
+      "height": 180
+    },
+    "us-house-judiciary-democrats": {
+      "file": "us-house-judiciary-democrats.png",
+      "url": "https://democrats-judiciary.house.gov/sites/evo-subsites/democrats-judiciary.house.gov/files/lady-justice-trans_3.png",
+      "officialPage": "https://democrats-judiciary.house.gov/media-center/press-releases",
+      "provenance": "Official publisher website identity.",
+      "retrievedAt": "2026-12-08",
+      "bytes": 341226,
+      "mime": "image/png",
+      "sha256": "e99a1b3616d00f98503de1b85e08e40e1214c9b0c72c412fd8e38ae65767f363",
+      "width": 2032,
+      "height": 2032
+    },
+    "axia-investor-relations": {
+      "file": "axia-investor-relations.png",
+      "url": "https://cdn-sites-assets.mziq.com/wp-content/uploads/sites/1401/2025/10/favicon-new-redimensionado-1.png",
+      "officialPage": "https://ri.axia.com.br/en/",
+      "provenance": "Official publisher website identity.",
+      "retrievedAt": "2026-12-08",
+      "bytes": 4472,
+      "mime": "image/png",
+      "sha256": "066b383fc1500bb3a0ef9078128abdbbcbac6a12bd39d6c04ec09fa36727eaa9",
+      "width": 180,
+      "height": 179
+    },
+    "rtm-malaysia-news": {
+      "file": "rtm-malaysia-news.png",
+      "url": "https://berita.rtm.gov.my/wp-content/uploads/Logo_Berita_RTM_new.png",
+      "officialPage": "https://berita.rtm.gov.my/",
+      "provenance": "Official publisher website identity.",
+      "retrievedAt": "2026-12-08",
+      "bytes": 12090,
+      "mime": "image/png",
+      "sha256": "e59cb99fd0e0b70898567fec93f13a7fb47daa8be569648db91a35db384ddebe",
+      "width": 177,
+      "height": 48
+    },
+    "dcd-global-news": {
+      "file": "dcd.svg",
+      "width": 150,
+      "height": 80,
+      "url": "https://www.datacenterdynamics.com/en/",
+      "provenance": "Exact inline SVG inside homepage header .logo-link",
+      "background": "transparent",
+      "officialPage": "https://www.datacenterdynamics.com/en/news/"
+    },
+    "cerebras-newsroom": {
+      "file": "cerebras-newsroom.png",
+      "url": "https://cdn.sanity.io/images/e4qjo92p/production/e7a55ae5ab7e2c4fdfd4e66a51f628d1f2f44207-967x967.png?w=512&h=512&fit=max&auto=format",
+      "officialPage": "https://www.cerebras.ai/company/press-release",
+      "provenance": "Official publisher website identity.",
+      "retrievedAt": "2026-12-08",
+      "bytes": 93002,
+      "mime": "image/png",
+      "sha256": "314c0ab7aeffa4999f4aa42683e7da59781471364b13cf3561c4b937086ac251",
+      "width": 512,
+      "height": 512
     }
   },
   "missing": [],
-  "lastUpdatedAt": "2026-12-07"
+  "lastUpdatedAt": "2026-12-08"
 }
