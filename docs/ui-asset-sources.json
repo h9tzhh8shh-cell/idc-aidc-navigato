@@ -937,8 +937,139 @@
       "sha256": "314c0ab7aeffa4999f4aa42683e7da59781471364b13cf3561c4b937086ac251",
       "width": 512,
       "height": 512
+    },
+    "zqrb-industry": {
+      "file": "zqrb-industry.png",
+      "url": "http://epaper.zqrb.cn/tplimg/logo.jpg",
+      "officialPage": "https://www.zqrb.cn/",
+      "provenance": "Official publisher website identity.",
+      "retrievedAt": "2026-12-09",
+      "bytes": 16811,
+      "mime": "image/png",
+      "sha256": "03f63860cfa7e551c2a1fe5b14a6832787f7b86c637561016ef6b3f2b732016b",
+      "width": 159,
+      "height": 43
+    },
+    "economic-information-daily": {
+      "file": "economic-information-daily.png",
+      "url": "https://www.jjckb.cn/images/weblogoico.png",
+      "officialPage": "https://www.jjckb.cn/",
+      "provenance": "Official publisher website identity.",
+      "retrievedAt": "2026-12-09",
+      "bytes": 6142,
+      "mime": "image/png",
+      "sha256": "622f2767fad303fd3376ffb62e19e38f4dcce64b7c498ae57a75fd1beaa4e4e1",
+      "width": 64,
+      "height": 64
+    },
+    "stdaily-tech": {
+      "file": "stdaily-tech.png",
+      "url": "https://www.stdaily.com/resource/templateRes//202403/03/228/images/icon.ico",
+      "officialPage": "https://www.stdaily.com/",
+      "provenance": "Official publisher website identity.",
+      "retrievedAt": "2026-12-09",
+      "bytes": 8031,
+      "mime": "image/png",
+      "sha256": "6ce7da3c17f56f6112d91b72c0b172b699ecfab99335b6cd7afa9bc6d159edec",
+      "width": 128,
+      "height": 128
+    },
+    "edged-us-news": {
+      "file": "edged-us-news.png",
+      "url": "https://cdn.prod.website-files.com/62f4046c4606ae485a2c58ec/62f4046c4606ae2b402c5b43_edged_icon256.png",
+      "officialPage": "https://edged.us/news",
+      "provenance": "Official publisher website identity.",
+      "retrievedAt": "2026-12-09",
+      "bytes": 8368,
+      "mime": "image/png",
+      "sha256": "5be86262e3bb58cab0f435412e03dd585f337ca8fcde5acf161977acaf642d6d",
+      "width": 256,
+      "height": 256
+    },
+    "us-doj-opa": {
+      "file": "us-doj-opa.png",
+      "url": "https://www.justice.gov/themes/custom/usdoj_uswds/images/touch-icons/apple-touch-icon-precomposed-144x144.png",
+      "officialPage": "https://www.justice.gov/opa/pr",
+      "provenance": "Official publisher website identity.",
+      "retrievedAt": "2026-12-09",
+      "bytes": 48223,
+      "mime": "image/png",
+      "sha256": "d15fe672e65549fe69ddf3a3690c7e5c2dd41d9841ff03d94f168f2a02e4d656",
+      "width": 144,
+      "height": 144
+    },
+    "khazna-news": {
+      "file": "khazna-news.png",
+      "url": "https://khaznadatacenters.com/wp-content/uploads/2025/08/khazna16-01.png",
+      "officialPage": "https://khaznadatacenters.com/",
+      "provenance": "Official publisher website identity.",
+      "retrievedAt": "2026-12-09",
+      "bytes": 340,
+      "mime": "image/png",
+      "sha256": "6a80357a105ed0e0385213ff46718d0aea14e433d316d2fde5935743526bc128",
+      "width": 16,
+      "height": 16
+    },
+    "stockwirex-au": {
+      "file": "stockwirex-au.png",
+      "url": "https://media.stockwirex.com/cropped-a3ca40d0-favicon-192x192.png",
+      "officialPage": "https://stockwirex.com/",
+      "provenance": "Official publisher website identity.",
+      "retrievedAt": "2026-12-09",
+      "bytes": 9685,
+      "mime": "image/png",
+      "sha256": "4791da8a28d56ff3701ba332c84af8f8115976cf5e6080f86cad15e385cc6675",
+      "width": 192,
+      "height": 192
+    },
+    "viettel-newsroom": {
+      "file": "viettel-newsroom.png",
+      "url": "https://www.viettelidc.com.vn/assets/imgs/Favicon-IDC.png",
+      "officialPage": "https://www.viettelidc.com.vn/tin-tuc",
+      "provenance": "Official publisher website identity.",
+      "retrievedAt": "2026-12-09",
+      "bytes": 2562,
+      "mime": "image/png",
+      "sha256": "bccbd4b519262929e2bd4225a84f43e85de9a9b3f43827c618bd05a96b6175bb",
+      "width": 200,
+      "height": 200
+    },
+    "hkex-issuer-disclosures": {
+      "url": "https://www.hkex.com.hk/-/media/13E237D9002044BB9514F485BA2C720F.ashx",
+      "officialPage": "https://www1.hkexnews.hk/search/titlesearch.xhtml?lang=zh",
+      "provenance": "Official alternate header logo",
+      "file": "source-logos/hkex-regulation-verified.png",
+      "retrievedAt": "2026-10-09",
+      "finalUrl": "https://www.hkex.com.hk/-/media/13E237D9002044BB9514F485BA2C720F.ashx",
+      "bytes": 26522,
+      "mime": "image/png",
+      "sha256": "e741a461833dcc68f947176668667f7a58acbcb6e9fae63923c61a570065706a"
+    },
+    "korea-policy-briefings": {
+      "file": "korea-policy-briefings.png",
+      "url": "https://www.korea.kr/images/common/favicon.ico",
+      "officialPage": "https://www.korea.kr/briefing/pressReleaseList.do",
+      "provenance": "Official publisher website identity.",
+      "retrievedAt": "2026-12-09",
+      "bytes": 466,
+      "mime": "image/png",
+      "sha256": "91974ec5ca59a5bc7bb3e43d744ac9297e640772152a5b3f93078e99212c827d",
+      "width": 16,
+      "height": 16
+    },
+    "cctv-news-app": {
+      "file": "cctv-news-app.png",
+      "url": "https://app.cctvnews.cctv.com/logo/ic_launcher.png",
+      "officialPage": "https://content-static.cctvnews.cctv.com/snow-book/video.html?item_id=13173067133038775134&toc_style_id=video_default",
+      "provenance": "Official publisher website identity.",
+      "retrievedAt": "2026-12-09",
+      "bytes": 9979,
+      "mime": "image/png",
+      "sha256": "9f9564816d2cb14ca9daae7e75943debf85f10d1cb145a4f13c9dd59006364e1",
+      "width": 144,
+      "height": 144
     }
   },
   "missing": [],
-  "lastUpdatedAt": "2026-12-08"
+  "lastUpdatedAt": "2026-12-09"
 }
