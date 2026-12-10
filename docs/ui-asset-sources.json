@@ -1068,8 +1068,116 @@
       "sha256": "9f9564816d2cb14ca9daae7e75943debf85f10d1cb145a4f13c9dd59006364e1",
       "width": 144,
       "height": 144
+    },
+    "samsung-global-news": {
+      "file": "samsung-global-news.png",
+      "url": "https://news.samsung.com/global/favicon.ico",
+      "officialPage": "https://news.samsung.com/global/",
+      "provenance": "Official publisher website identity.",
+      "retrievedAt": "2026-12-10",
+      "bytes": 300,
+      "mime": "image/png",
+      "sha256": "18488ba7cbc9a9c7384dd52c5a32a10b8bab47c714394299ab460517b8a00359",
+      "width": 16,
+      "height": 16
+    },
+    "centuria-news": {
+      "file": "centuria-news.png",
+      "url": "https://centuria.com.au/wp-content/uploads/2024/07/cropped-centuria-favicon-192x192.png",
+      "officialPage": "https://centuria.com.au/news/",
+      "provenance": "Official publisher website identity.",
+      "retrievedAt": "2026-12-10",
+      "bytes": 10469,
+      "mime": "image/png",
+      "sha256": "bf1deb43e99348cf158e03387d3256bdb31a9e3eee7054cc80e6e6c156208737",
+      "width": 192,
+      "height": 192
+    },
+    "datagrid-nz": {
+      "file": "datagrid-nz.png",
+      "url": "https://images.squarespace-cdn.com/content/v1/68b91b3358fb663380067667/b2c24810-075b-4f8c-8ef8-e8f4e7aa1043/favicon.ico?format=100w",
+      "officialPage": "https://www.datagrid.nz/pr1-rc",
+      "provenance": "Official publisher website identity.",
+      "retrievedAt": "2026-12-10",
+      "bytes": 7721,
+      "mime": "image/png",
+      "sha256": "87e7fb7bb8b32a9c9abf63adaff8e3c1cdb927118cac3224d444ba254e7b37f8",
+      "width": 100,
+      "height": 99
+    },
+    "openai-research": {
+      "file": "openai-research.png",
+      "url": "https://openai.com/favicon.ico?favicon.1ui9v3a-0dgo4.ico",
+      "officialPage": "https://openai.com/research/",
+      "provenance": "Official publisher website identity.",
+      "retrievedAt": "2026-12-10",
+      "bytes": 1232,
+      "mime": "image/png",
+      "sha256": "396d7a8fade5bd0e162635813e0dda78df2fece72c83ce064cb243822cf9d1a5",
+      "width": 48,
+      "height": 48
+    },
+    "ec-digital-policy": {
+      "file": "ec-digital-policy.png",
+      "url": "https://digital-strategy.ec.europa.eu/themes/custom/cnt_theme/images/favicons/ec/favicon.png",
+      "officialPage": "https://digital-strategy.ec.europa.eu/en/news",
+      "provenance": "Official publisher website identity.",
+      "retrievedAt": "2026-12-10",
+      "bytes": 5771,
+      "mime": "image/png",
+      "sha256": "2f4b38c969acaa3224eddd5ba59ddcfb707c25c9333fcce19a04ff53f6b588a0",
+      "width": 180,
+      "height": 180
+    },
+    "adb-outlook": {
+      "file": "adb-outlook.png",
+      "url": "https://www.adb.org/sites/default/files/favicon_0.ico",
+      "officialPage": "https://www.adb.org/outlook",
+      "provenance": "Official publisher website identity.",
+      "retrievedAt": "2026-12-10",
+      "bytes": 1385,
+      "mime": "image/png",
+      "sha256": "df943684ca550c7dbba9dd43de29be027bece38d047eb127ca881b23678e7a17",
+      "width": 48,
+      "height": 48
+    },
+    "broadcom-results": {
+      "file": "broadcom-results.png",
+      "url": "https://www.broadcom.com/favicon-48x48.png",
+      "officialPage": "https://investors.broadcom.com/financial-information/financial-news-releases",
+      "provenance": "Official publisher website identity.",
+      "retrievedAt": "2026-12-10",
+      "bytes": 2635,
+      "mime": "image/png",
+      "sha256": "24f29bb92bcc153be707ffeaf92f5ec55425e78355fdc100f80cc4bae479ab74",
+      "width": 48,
+      "height": 48
+    },
+    "knic-vietnam": {
+      "file": "knic-vietnam.png",
+      "url": "https://knic.com.vn/wp-content/uploads/2026/03/cropped-KNIC-LOGO-192x192.png",
+      "officialPage": "https://knic.com.vn/",
+      "provenance": "Official publisher website identity.",
+      "retrievedAt": "2026-12-10",
+      "bytes": 6802,
+      "mime": "image/png",
+      "sha256": "5f852fb81230f9e8530a3e5be6aad546d853bd378e93ae71c8baa8ce68f25240",
+      "width": 192,
+      "height": 192
+    },
+    "telesambre-news": {
+      "file": "telesambre-news.png",
+      "url": "https://commons.wikimedia.org/wiki/Special:FilePath/T%C3%A9l%C3%A9sambre_logo.jpg",
+      "officialPage": "https://www.telesambre.be/",
+      "provenance": "Logo by Télésambre, reproduced in Wikimedia Commons file Télésambre logo.jpg.",
+      "retrievedAt": "2026-12-10",
+      "bytes": 78869,
+      "mime": "image/png",
+      "sha256": "b031c4f664ab2bc1ce6f3b0a893dc33226ce624c745f423d41a8b9b3c9361676",
+      "width": 512,
+      "height": 512
     }
   },
   "missing": [],
-  "lastUpdatedAt": "2026-12-09"
+  "lastUpdatedAt": "2026-12-10"
 }
