@@ -1,10 +1,10 @@
-import { useEffect, useMemo, useRef, useState } from 'react';
+import { memo, useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { FontAwesomeIcon } from '@fortawesome/react-fontawesome';
 import { faLayerGroup } from '@fortawesome/free-solid-svg-icons';
-import { IconSearch, IconX, IconChevronDown, IconLink, IconInfoCircle, IconFileText, IconAdjustmentsHorizontal, IconCheck } from '@tabler/icons-react';
+import { IconSearch, IconX, IconChevronDown, IconLink, IconFileText, IconAdjustmentsHorizontal, IconCheck } from '@tabler/icons-react';
 import archive from '../public/assets/catalog.json';
-import { newsDirectory } from './domain/discovery.js';
-import { REGION_TREE, TOPICS, INFO_TYPES, decorateSources, filterSources, filterReports, getMatchReason, readQuery, writeQuery, normalizeFilters, isVisible, getSeaSources, getSeaReports, groupReportsByRegion, SUBCATEGORIES, subcategoryCounts, subcategoryNotice, relatedReports } from './catalog.js';
+import { newsDirectory, recentDiscoveries } from './domain/discovery.js';
+import { beijingToday, REGION_TREE, TOPICS, INFO_TYPES, decorateSources, filterSources, filterReports, getMatchReason, readQuery, writeQuery, normalizeFilters, isVisible, getSeaSources, getSeaReports, groupReportsByRegion, SUBCATEGORIES, subcategoryCounts, subcategoryNotice, relatedReports } from './catalog.js';
 import { Highlight, SourceLogo, OutLink, Facet, CheckOption, SourceDetail, ReportRow, SourcePreview, trapDialogFocus } from './components.jsx';
 
 import { DateControls, BatchView, RelatedReports } from './update-components.jsx';
@@ -29,6 +29,72 @@ collectRegions(REGION_TREE);
 const regionById = Object.fromEntries(allRegions.map(n => [n.id, n]));
 function leafIds(node) { return node.children?.length ? node.children.flatMap(leafIds) : [node.id]; }
 
+const SourceRow = memo(function SourceRow({ source, filters, mobileLayout, onSource }) {
+  const hiddenMatch = filters.q && !filters.q.toLowerCase().split(/\s+/).every(term =>
+    (source.name + ' ' + source.purpose).toLowerCase().includes(term));
+  const reason = hiddenMatch ? getMatchReason(source, filters.q, filters) : null;
+  const open = event => onSource(source, event);
+  return <article data-result-row="" className="source-row" data-source-id={source.id}>
+    <SourceLogo source={source} />
+    <div className="source-copy">
+      <h3><button className="source-title" onClick={open}><Highlight text={source.name} query={filters.q} /></button></h3>
+      <p className="source-purpose"><Highlight text={source.purpose} query={filters.q} /></p>
+      <div className="source-meta"><span><IconFileText size={17} />{labels.sourceType[source.sourceType]}</span>{source.access !== 'free' && <span>{labels.access[source.access]}</span>}</div>
+      {hiddenMatch && <p className="match-reason">{reason?.label || '匹配内容'}：<Highlight text={reason?.text || source.aliases.join('、')} query={filters.q} /></p>}
+      {mobileLayout && <SourcePreview source={source} filters={filters} compact />}
+    </div>
+    {!mobileLayout && <div className="source-preview-column"><SourcePreview source={source} filters={filters} compact /></div>}
+    <div className="row-actions">
+      <OutLink href={source.entryUrl} className="button primary visit-button">访问原站</OutLink>
+      <button className="button secondary" onClick={open}>查看详情</button>
+    </div>
+  </article>;
+});
+
+// Keep the full matching set for counts and grouping. Only mount rows as readers approach them.
+const DirectoryResults = memo(function DirectoryResults({ items, filters, reportsView, mobileLayout, onSource }) {
+  const firstPage = 8;
+  const [page, setPage] = useState({ items, limit: firstPage });
+  const limit = page.items === items ? page.limit : firstPage;
+  const more = useRef(null);
+  const list = useRef(null);
+  const focusNext = useRef(null);
+  const loadMore = useCallback(() => {
+    if (document.activeElement === more.current) focusNext.current = limit;
+    setPage(previous => ({ items, limit: Math.min(items.length, (previous.items === items ? previous.limit : firstPage) + 40) }));
+  }, [items, limit]);
+  useEffect(() => {
+    if (focusNext.current !== null) {
+      list.current?.querySelectorAll('[data-result-row]')[focusNext.current]?.querySelector('button,a')?.focus();
+      focusNext.current = null;
+    }
+    if (!more.current || typeof IntersectionObserver === 'undefined') return;
+    const observer = new IntersectionObserver(entries => {
+      if (entries.some(entry => entry.isIntersecting)) loadMore();
+    }, { rootMargin: '64px 0px' });
+    observer.observe(more.current);
+    return () => observer.disconnect();
+  }, [loadMore]);
+  const groups = useMemo(() => reportsView && filters.scope === 'all' && !filters.regions.length &&
+    filters.topics.length && filters.topics.every(id => ['policy-planning','regulation'].includes(id))
+      ? groupReportsByRegion(items) : [{ id: 'all', items }], [items, filters, reportsView]);
+  let remaining = limit;
+  return <div ref={list}>
+    {reportsView ? <div className="report-list">{groups.map(group => {
+      if (remaining <= 0) return null;
+      const rows = group.items.slice(0, remaining);
+      remaining -= rows.length;
+      return <section key={group.id} aria-label={group.label || '相关资料'}>
+        {group.label && <h3 className="region-group-title">{group.label} <span>{group.items.length}</span></h3>}
+        {rows.map(report => <ReportRow key={report.id} compact={!mobileLayout} report={report} source={lookup[report.sourceId]} query={filters.q} filters={filters} onSource={onSource} />)}
+      </section>;
+    })}</div> : <div className="source-list">{items.slice(0,limit).map(source =>
+      <SourceRow key={source.id} source={source} mobileLayout={mobileLayout} filters={filters} onSource={onSource} />
+    )}</div>}
+    {limit < items.length && <button ref={more} className="button secondary load-more-results" onClick={loadMore}>显示更多{reportsView ? '资料' : '来源'}</button>}
+  </div>;
+});
+
 export function App() {
   const [mobileLayout, setMobileLayout] = useState(() => window.matchMedia('(max-width: 800px)').matches);
   useEffect(() => {
@@ -44,6 +110,8 @@ export function App() {
   const [selectedId, setSelectedId] = useState(initial.selectedId);
   const [navigation, setNavigation] = useState(initial.navigation || {});
   const [issues, setIssues] = useState(() => readSavedIssues(archive));
+  const today = beijingToday();
+  const recent = useMemo(() => recentDiscoveries(data, today), [today]);
   const reportCatalog = ['daily', 'weekly'].includes(navigation.discovery) ? archive : data;
   const discoveryReport = reportCatalog.reports.find(report => report.id === navigation.report);
   const discoveryTrigger = useRef(null);
@@ -63,22 +131,25 @@ export function App() {
   const filterTrigger = useRef(null);
   const filterDialog = useRef(null);
   const historyMode = useRef('replace');
-  const summaryRef = useRef(null);
   const southeast = view.startsWith('southeast');
   const reportsView = view.endsWith('reports');
   const documentView = reportsView || discoveryMode === 'articles';
   const effectiveFilters = useMemo(() => normalizeFilters(filters, view), [filters, view]);
-  const results = useMemo(() => southeast ? getSeaSources(sources, effectiveFilters) : filterSources(sources, effectiveFilters), [effectiveFilters, southeast]);
-  const reports = useMemo(() => southeast ? getSeaReports(data.reports, sources, effectiveFilters) : filterReports(data.reports, sources, effectiveFilters), [effectiveFilters, southeast]);
-  const groupedReports = effectiveFilters.scope === 'all' && !effectiveFilters.regions.length && effectiveFilters.topics.length > 0 && effectiveFilters.topics.every(id => ['policy-planning', 'regulation'].includes(id)) ? groupReportsByRegion(reports) : [{ id: 'all', label: null, items: reports }];
+  const results = useMemo(() => reportsView ? [] : southeast ? getSeaSources(sources, effectiveFilters) : filterSources(sources, effectiveFilters), [effectiveFilters, southeast, reportsView]);
+  const reports = useMemo(() => !reportsView ? [] : southeast ? getSeaReports(data.reports, sources, effectiveFilters) : filterReports(data.reports, sources, effectiveFilters), [effectiveFilters, southeast, reportsView]);
   const currentSource = lookup[selectedId];
   const selectedEvent = data.events?.find(event => event.id === navigation.event);
   const companyId = navigation.company || (navigation.event ? selectedEvent?.companyIds[0] || 'invalid-record' : null);
   const listedOnly = effectiveFilters.topics.length === 1 && effectiveFilters.topics[0] === 'listed-companies';
   const batchMode = reportsView && effectiveFilters.readingMode === 'batches' && !companyId;
   const companyMode = listedOnly && navigation.listedMode !== 'sources' && !companyId && !batchMode;
-  const related = reportsView && !companyId && !companyMode && !batchMode ? relatedReports(data,sources,effectiveFilters) : [];
-  const subCounts = useMemo(() => subcategoryCounts(data,sources,batchMode ? {...effectiveFilters,dateWindow:'all',asOf:null} : effectiveFilters,reportsView), [effectiveFilters,reportsView,batchMode]);
+  const related = useMemo(() => reportsView && effectiveFilters.subcategory && !companyId && !companyMode && !batchMode ? relatedReports(data,sources,effectiveFilters) : [], [reportsView, effectiveFilters, companyId, companyMode, batchMode]);
+  const getSubCounts = useCallback(() => {
+    if (effectiveFilters.topics.length !== 1) return {};
+    const children = SUBCATEGORIES.filter(sub => sub.parentCategoryId === effectiveFilters.topics[0]);
+    return children.length ? subcategoryCounts(data, sources, batchMode ? {...effectiveFilters,dateWindow:'all',asOf:null} : effectiveFilters, reportsView, children) : {};
+  }, [effectiveFilters, reportsView, batchMode]);
+  const subCounts = useMemo(() => mobileFilters ? getSubCounts() : {}, [mobileFilters, getSubCounts]);
   useEffect(() => {
     const query = writeQuery(filters, view, selectedId, navigation);
     const url = window.location.pathname + (query ? `?${query}` : '');
@@ -93,12 +164,6 @@ export function App() {
   }, []);
   useEffect(() => { if (!toast) return; const timer = setTimeout(() => setToast(''), 3200); return () => clearTimeout(timer); }, [toast]);
   useEffect(() => { if (mobileFilters) filterDialog.current?.showModal(); }, [mobileFilters]);
-  useEffect(() => {
-    if (!summaryRef.current) return;
-    const observer = new ResizeObserver(() => main.current?.style.setProperty('--directory-summary-height', `${summaryRef.current.offsetHeight}px`));
-    observer.observe(summaryRef.current);
-    return () => observer.disconnect();
-  }, [readingBrief, companyId, mobileLayout]);
   function update(changes) { const raw = { ...filters, ...changes }; setFilterNotice(subcategoryNotice(raw,view)); setFilters(normalizeFilters(raw,view)); if (readingBrief || (changes.topics && companyId)) setNavigation({}); main.current?.scrollTo({ top: 0 }); }
   function toggle(key, id) { update({ [key]: filters[key].includes(id) ? filters[key].filter(x => x !== id) : [...filters[key], id] }); }
   function reset() { setDraft(''); setNavigation(previous => discoveryMode ? { discovery:discoveryMode, returnQuery:previous.returnQuery } : {}); setFilterNotice(''); setFilters(emptyFilters(effectiveFilters.scope)); main.current?.scrollTo({ top: 0 }); }
@@ -113,7 +178,7 @@ export function App() {
     return <div key={node.id}><CheckOption label={node.label} checked={covered(node.id)} onChange={() => toggleRegion(node.id)} level={level} hint={node.id === '亚太' ? '含中国、东南亚' : undefined} />{node.children?.map((child, index) => level === 1 && index > 1 && !moreCountries ? null : regionOption(child, level + 1))}{node.id === '东南亚' && <button className="more-options" onClick={() => setMoreCountries(!moreCountries)}>{moreCountries ? '收起国家' : '其他 4 个国家'}<IconChevronDown size={13} className={moreCountries ? 'up' : ''} /></button>}</div>;
   }
   async function copyLink() { try { await navigator.clipboard.writeText(window.location.href); setToast('检索链接已复制，包含当前搜索与筛选条件'); } catch { setCopyFallback(window.location.href); } }
-  function openSource(source, event) { detailTrigger.current = event.currentTarget; setSelectedId(source.id); }
+  const openSource = useCallback((source, event) => { detailTrigger.current = event.currentTarget; setSelectedId(source.id); }, []);
   function closeSource() { setSelectedId(null); requestAnimationFrame(() => (detailTrigger.current || searchInput.current)?.focus()); }
   function closeFilters() { setMobileFilters(false); requestAnimationFrame(() => filterTrigger.current?.focus()); }
   function goView(next) {
@@ -146,11 +211,10 @@ export function App() {
     ...filters.frequency.map(id => ({ key: 'frequency', id, text: `频率：${labels.frequency[id]}` })),
   ];
   const topicOnlyFilters = { ...emptyFilters(effectiveFilters.scope), topics: filters.topics };
-  const topicOnlyCount = filters.topics.length ? (reportsView ? filterReports(data.reports, sources, topicOnlyFilters) : filterSources(sources, topicOnlyFilters)).length : 0;
+  const topicOnlyCount = filters.topics.length && !(reportsView ? reports : results).length ? (reportsView ? filterReports(data.reports, sources, topicOnlyFilters) : filterSources(sources, topicOnlyFilters)).length : 0;
   const filtered = Boolean(filters.q || chips.length || southeast);
   const matchingCompanies = companyRegistry(data).filter(company => filters.companies.includes(company.id) || (filters.q && companyMatchesQuery(company,filters.q)));
   const heading = companyId ? '公司全景' : discoveryMode === 'articles' ? '行业报道' : discoveryMode === 'companies' ? '企业发现' : companyMode ? '同业上市公司动态' : southeast ? '东南亚专题' : reportsView ? '动态与报告' : '来源目录';
-  const hasHiddenMatch = source => filters.q && !filters.q.toLowerCase().split(/\s+/).every(q => `${source.name} ${source.purpose}`.toLowerCase().includes(q));
   const facetContent = (mobile = false) => <>
     <div className="filter-title"><h2>筛选{reportsView ? '资料' : '来源'}</h2><button className="text-link" onClick={reset}>清空</button></div>
     <Facet title="研究方向">{TOPICS.filter(t => t.id !== 'listed-companies').map(t => <div key={t.id}><CheckOption label={t.label} checked={filters.topics.includes(t.id)} onChange={() => toggle('topics', t.id)} />{filters.topics.length===1 && filters.topics[0]===t.id && SUBCATEGORIES.some(s=>s.parentCategoryId===t.id) && <div className="subcategory-options" role="group" aria-label={t.label+'子方向'}><label><input type="radio" name={mobile?'mobile-subcategory':'subcategory'} checked={!filters.subcategory} onChange={()=>update({subcategory:null})} />全部</label>{SUBCATEGORIES.filter(s=>s.parentCategoryId===t.id).map(sub=><label key={sub.id} className={filters.subcategory===sub.id?'checked':''}><input type="radio" name={mobile?'mobile-subcategory':'subcategory'} checked={filters.subcategory===sub.id} onChange={()=>update({subcategory:sub.id})} /><span>{sub.name}</span><small>{subCounts[sub.id]}</small></label>)}</div>}</div>)}</Facet>
@@ -162,40 +226,44 @@ export function App() {
     <CheckOption label="显示补充参考资料" checked={filters.showReference} onChange={() => update({ showReference: !filters.showReference })} />
     <details className="filter-rules"><summary>筛选规则</summary><p>父级包含已列子地区；全球、亚太等概览标签不自动代表具体国家。来源按覆盖地区筛选，资料按自身涉及地区筛选。</p><p>同维条件取并集（OR），跨维条件同时满足（AND）。类型和获取条件按实际资料判断，频率表示来源发布节奏；来源目录不使用原文日期窗口。</p></details>
   </>;
+  const resultTools = <div className="result-tools">
+    <button className="text-link copy-link" onClick={copyLink}><IconLink size={15} />复制检索链接</button>
+    <button className="text-link" aria-expanded={dataExplanationOpen} aria-controls="directory-data-explanation" onClick={() => setDataExplanationOpen(!dataExplanationOpen)}>数据说明<IconChevronDown size={14} /></button>
+    {dataExplanationOpen && <p id="directory-data-explanation">按地区、研究方向和关键词查找资料，点击标题查看详情或访问原文。</p>}
+  </div>;
   return <div className={mobileLayout ? undefined : "horizontal-directory"}>
     <a className="skip-link" href="#results">跳至检索结果</a>
     <header className="app-header"><a className="brand" href="?" onClick={e => { e.preventDefault(); goHome(); }}><FontAwesomeIcon icon={faLayerGroup} aria-hidden="true" /><span><strong>算力研究导航</strong><small>IDC / AIDC Navigator</small></span></a><nav aria-label="主导航">{[['sources', '来源目录'], ['southeast', '东南亚专题'], ['reports', '动态与报告'], ['companies', '同行公司与动态']].map(([id, text]) => {
-      const active = id === 'companies' ? Boolean(companyId || companyMode) : !companyId && !companyMode && (view === id || (id === 'southeast' && southeast));
+      const active = !discoveryMode && (id === 'companies' ? Boolean(companyId || companyMode) : !companyId && !companyMode && (view === id || (id === 'southeast' && southeast)));
       return <button key={id} className={active ? 'active' : ''} aria-current={active ? 'page' : undefined} onClick={event => id === 'companies' ? (tracked.some(company => company.id === companyId) ? main.current?.scrollTo({top:0}) : openCompany(tracked[0].id,event)) : goView(id)}>{text}</button>;
     })}</nav><div className="header-meta"><span>资料维护批次：{data.maintainedAt}</span><span>共 {sources.filter(source => isVisible(source)).length} 个正式来源</span></div></header>
     <div className="workspace"><main ref={main} className={`main-panel${readingBrief ? ' reading-brief' : ''}${companyId ? ' company-reading' : ''}`}>
       {!readingBrief && !companyId && <>
-      <div className="page-heading"><div><h1>{heading}</h1><p>{southeast ? '追踪东南亚六国的项目进展、供电条件与政策变化。' : reportsView ? '查找行业新闻、公司公告、政策与研究资料。' : '从研究问题出发，找到可用的信息来源。'}</p></div><button ref={filterTrigger} className="button mobile-filter" onClick={() => setMobileFilters(true)}><IconAdjustmentsHorizontal size={18} />筛选{chips.length > 0 && <span>{chips.length}</span>}</button></div>
+      {!southeast && <DiscoveryBar recent={recent} data={data} mode={discoveryMode} issues={issues} onOpen={openDiscovery} />}
+      <div className="page-heading"><div><h1>{heading}</h1></div><button ref={filterTrigger} className="button mobile-filter" onClick={() => setMobileFilters(true)}><IconAdjustmentsHorizontal size={18} />筛选{chips.length > 0 && <span>{chips.length}</span>}</button></div>
+      <section className="search-workbench" aria-label="检索工作台">
       <div className="directory-query-row">
-      <div className="scope-tabs" role="group" aria-label="地区范围">{Object.entries(scopeLabels).map(([id, label]) => <button key={id} aria-pressed={effectiveFilters.scope === id} onClick={() => { if (southeast && id !== 'sea') setView(reportsView ? 'reports' : 'sources'); if (['daily', 'weekly'].includes(discoveryMode)) setNavigation({}); setFilters(previous => normalizeFilters({ ...previous, scope: id, regions: [] })); }}>{label}</button>)}</div>
+      <div className="scope-tabs" role="group" aria-label="地区范围">{Object.entries(scopeLabels).map(([id, label]) => <button key={id} aria-pressed={effectiveFilters.scope === id} onClick={() => { if (southeast && id !== 'sea') setView(reportsView ? 'reports' : 'sources'); if (['daily', 'weekly'].includes(discoveryMode)) setNavigation({}); setFilters(previous => normalizeFilters({ ...previous, scope: id, regions: [] })); }}>{id === 'domestic' ? '国内' : label}</button>)}</div>
       {mobileLayout && southeast && <div className="topic-tabs" role="group" aria-label="专题内容"><button aria-pressed={!reportsView} onClick={() => goView('southeast')}>追踪来源</button><button aria-pressed={reportsView} onClick={() => goView('southeast-reports')}>最新动态</button><span>默认覆盖东南亚六国</span></div>}
+      {!companyId && <div className="research-result-types" role="group" aria-label="检索对象"><button aria-pressed={!documentView && !discoveryMode && !companyMode} onClick={() => goResults(southeast ? 'southeast' : 'sources')}>信息来源</button><button aria-pressed={documentView && (!companyMode || Boolean(discoveryMode))} onClick={() => goResults(southeast ? 'southeast-reports' : 'reports')}>具体资料</button></div>}
       <form className="search-form" role="search" onSubmit={e => { e.preventDefault(); const q = draft.trim(); setDraft(q); update({ q }); }}><div className="search-input"><IconSearch size={21} stroke={1.8} aria-hidden="true" /><input ref={searchInput} type="search" aria-label={documentView ? '搜索动态与报告' : '搜索来源、机构、指标或关键词'} placeholder={documentView ? '搜索资料标题、机构或关键词' : '搜索来源、机构、指标或关键词'} value={draft} onChange={e => { setDraft(e.target.value); if (!e.target.value) update({ q: '' }); }} />{draft ? <button type="button" className="icon-button" aria-label="清除搜索词" onClick={() => { setDraft(''); update({ q: '' }); searchInput.current?.focus(); }}><IconX size={17} /></button> : <kbd>/</kbd>}</div><button className="button primary search-button" type="submit">搜索</button></form>
       </div>
       {!mobileLayout && southeast && <div className="topic-tabs" role="group" aria-label="专题内容"><button aria-pressed={!reportsView} onClick={() => goView('southeast')}>追踪来源</button><button aria-pressed={reportsView} onClick={() => goView('southeast-reports')}>最新动态</button><span>默认覆盖东南亚六国</span></div>}
-      {!mobileLayout && <HorizontalFilters key={view} filters={filters} update={update} toggle={toggle} subCounts={subCounts} regionOptions={(southeast ? regionById['东南亚'].children : REGION_TREE).map(n => regionOption(n))} companyId={companyId} reportsView={documentView} />}
-      {!companyId && <div className="research-result-types" role="group" aria-label="检索对象"><button aria-pressed={!documentView && !discoveryMode && !companyMode} onClick={() => goResults(southeast ? 'southeast' : 'sources')}>信息来源</button><button aria-pressed={documentView && (!companyMode || Boolean(discoveryMode))} onClick={() => goResults(southeast ? 'southeast-reports' : 'reports')}>具体资料</button><span>{companyMode && !discoveryMode ? '当前按公司汇集资料；可切换为来源或文章列表' : discoveryMode === 'articles' ? '搜索近期收录的报道，普通新闻按原文发布日期保留两周' : documentView ? '按文章内容、原文地区与发布时间检索' : '查找网站和机构；时间条件保留，切换到具体资料时生效'}</span></div>}
-      <div className="active-filters" aria-label="已选筛选条件">{chips.map(c => <button className="filter-chip" key={`${c.key}-${c.id}`} onClick={() => { if (c.key === 'subcategory') update({subcategory:null}); else if (c.key === 'q') { setDraft(''); update({ q: '' }); } else toggle(c.key, c.id); requestAnimationFrame(() => searchInput.current?.focus()); }} aria-label={`移除${c.text}`}>{c.text}<IconX size={14} /></button>)}{chips.length > 0 && <button className="text-link" onClick={reset}>清空条件</button>}</div>
-      <div ref={summaryRef} className="query-summary"><IconInfoCircle size={19} aria-hidden="true" /><p>结果：{companyId ? '公司全景' : companyMode && !discoveryMode ? '公司概览' : discoveryMode === 'articles' ? '行业报道 · 普通新闻保留两周' : discoveryMode === 'companies' ? '近21天收录企业' : reportsView ? '具体资料' : '信息来源'}<span className="summary-divider">|</span>范围：{scopeLabels[effectiveFilters.scope]}<span className="summary-divider">|</span>当前检索：<strong>{filters.q || (chips.length ? '不限关键词' : discoveryMode ? '本次发现与报告' : southeast ? (reportsView ? '本专题全部资料' : '本专题全部来源') : reportsView ? '全部资料' : '全部来源')}</strong>{filters.regions.length > 0 && <><span className="summary-divider">|</span>地区：{filters.regions.join('、')}{filters.regions.some(id => regionById[id]?.children) && '（含下级地区）'}</>}{southeast && !filters.regions.length && <><span className="summary-divider">|</span>地区：东南亚六国</>}</p><button className="text-link copy-link" onClick={copyLink}><IconLink size={18} />复制检索链接</button>{!mobileLayout && <><button className="text-link data-explanation-trigger" aria-expanded={dataExplanationOpen} aria-controls="directory-data-explanation" onClick={() => setDataExplanationOpen(!dataExplanationOpen)}>数据说明<IconChevronDown size={14} aria-hidden="true" /></button>{dataExplanationOpen && <p id="directory-data-explanation" className="directory-data-explanation">按地区、研究方向和关键词查找资料，点击标题查看详情或访问原文。</p>}</>}</div>
+      {!mobileLayout && <HorizontalFilters key={view} filters={filters} update={update} toggle={toggle} getSubCounts={getSubCounts} regionOptions={(southeast ? regionById['东南亚'].children : REGION_TREE).map(n => regionOption(n))} companyId={companyId} reportsView={documentView} />}
+      </section>
+      {chips.length > 0 && <div className="active-filters" aria-label="已选筛选条件">{chips.map(c => <button className="filter-chip" key={`${c.key}-${c.id}`} onClick={() => { if (c.key === 'subcategory') update({subcategory:null}); else if (c.key === 'q') { setDraft(''); update({ q: '' }); } else toggle(c.key, c.id); requestAnimationFrame(() => searchInput.current?.focus()); }} aria-label={`移除${c.text}`}>{c.text}<IconX size={14} /></button>)}{chips.length > 0 && <button className="text-link" onClick={reset}>清空条件</button>}</div>}
       {copyFallback && <div className="copy-fallback"><label>浏览器未能复制，请手动复制链接<input value={copyFallback} readOnly onFocus={e => e.target.select()} autoFocus /></label><button className="text-link" onClick={() => setCopyFallback('')}>关闭</button></div>}
       {filterNotice && <p className="filter-notice" role="status">{filterNotice}<button className="text-link" onClick={()=>setFilterNotice('')}>关闭提示</button></p>}
-      {!companyId && !southeast && <><DiscoveryBar data={data} mode={discoveryMode} issues={issues} onOpen={openDiscovery} />{discoveryMode && <div className="discovery-current" aria-label="当前内容范围"><span>当前查看：<strong>{{ companies: '企业发现', articles: '行业报道', daily: '每日快报', weekly: '行业周报' }[discoveryMode]}</strong></span>{['companies', 'articles'].includes(discoveryMode) && <button className="button secondary" onClick={() => goResults('sources')}>全部来源</button>}<button className="text-link" onClick={reset}>清空条件</button></div>}<DiscoveryHighlights data={data} sources={sources} filters={effectiveFilters} mode={discoveryMode} onReport={openDiscoveryReport} /></>}
+      {!companyId && !southeast && <DiscoveryHighlights recent={recent} data={data} sources={sources} filters={effectiveFilters} mode={discoveryMode} onReport={openDiscoveryReport} />}
       {!companyId && !companyMode && matchingCompanies.length > 0 && <div className="company-search-links" aria-label="匹配的公司研究"><strong>公司研究</strong>{matchingCompanies.map(company => <button className="text-link" key={company.id} onClick={event => openCompany(company.id,event)}>{company.name} · 公司全景</button>)}</div>}
       {!reportsView && !discoveryMode && !companyId && filters.dateWindow !== 'all' && <div className="retained-date"><span>已保留资料时间条件</span><DateControls filters={effectiveFilters} onChange={update} /></div>}
       {reportsView && !companyId && !discoveryMode && <div className="report-reading-controls"><div className="topic-tabs reading-tabs" role="group" aria-label="阅读方式"><button aria-pressed={!batchMode} onClick={()=>update({readingMode:'original'})}>按原文时间</button><button aria-pressed={batchMode} onClick={()=>update({readingMode:'batches',batchId:filters.batchId || data.changeBatches?.at(-1)?.batchId || null})}>按更新批次</button></div>{!batchMode && !companyMode && <DateControls filters={effectiveFilters} onChange={update} />}</div>}
-      {mobileLayout && !batchMode && <details className="data-explanation"><summary>数据说明</summary><p>按地区、研究方向和关键词查找资料，点击标题查看详情或访问原文。</p></details>}
       {listedOnly && !companyId && !batchMode && !discoveryMode && <div className="topic-tabs" role="group" aria-label="同业浏览方式"><button aria-pressed={companyMode} onClick={()=>setNavigation({})}>按公司浏览</button><button aria-pressed={!companyMode} onClick={()=>setNavigation({listedMode:'sources'})}>保留来源／资料列表</button></div>}
       </>}
-      {discoveryMode ? <DiscoveryWorkspace onFilterChange={update} data={reportCatalog} sources={sources} filters={effectiveFilters} navigation={navigation} onNavigate={changes=>setNavigation(previous=>({...previous,...changes}))} onBack={closeDiscovery} onCompany={openCompany} onReport={openDiscoveryReport} issues={issues} onIssues={setIssues} /> : companyId ? <CompanyDashboard data={data} sources={sources} companyId={companyId} eventId={navigation.event} rangeKey={navigation.companyRange} eventType={navigation.eventType} companyTab={navigation.companyTab} onTab={companyTab=>setNavigation(previous=>({...previous,companyTab}))} onCompany={company=>setNavigation(previous=>({...previous,company,event:null}))} onRange={companyRange=>setNavigation(previous=>({...previous,companyRange}))} onBack={backToSearch} onEventType={eventType=>setNavigation(previous=>({...previous,eventType}))} /> : batchMode ? <BatchView data={data} sources={sources} filters={effectiveFilters} onChange={update} onEvent={openEvent} /> : companyMode ? <CompanyBrowser data={data} sources={sources} filters={effectiveFilters} onCompany={openCompany} /> : <>
-      <div className="results-heading" id="results" tabIndex={-1}><h2>{reportsView ? '相关资料' : filtered ? '相关来源' : '全部来源'}<span className="result-count" role="status" aria-label={`${reportsView ? reports.length : results.length} ${reportsView ? '条资料' : '个来源'}`}>{reportsView ? reports.length : results.length}</span></h2><span className="result-hint">{filters.q && '文本匹配'}{filters.q && chips.some(c => c.key !== 'q') && ' + '}{chips.some(c => c.key !== 'q') && '条件筛选'}</span><label className="sort-control"><span className="sr-only">排序方式</span><select value={filters.sort} onChange={e => update({ sort: e.target.value })}><option value="relevance">{reportsView ? (filters.q ? '相关性优先' : '发布日期优先') : '综合相关性'}</option>{(reportsView || filters.sort === 'published') && <option value="published">{reportsView ? '按原文发布时间从新到旧' : '资料日期排序已保留'}</option>}<option value="name">名称顺序</option><option value="verified">最近核查</option></select><IconChevronDown size={16} aria-hidden="true" /></label></div>
-      {!(reportsView ? reports : results).length ? <div className="empty-state"><IconSearch size={36} stroke={1.3} /><h3>当前范围暂无匹配收录</h3><p>可移除部分条件，放宽筛选。</p><div className="empty-actions">{topicOnlyCount > 0 && <button className="button primary" onClick={() => { setDraft(''); update(topicOnlyFilters); requestAnimationFrame(() => searchInput.current?.focus()); }}>仅按研究方向查看（{topicOnlyCount}）</button>}<button className={`button ${topicOnlyCount > 0 ? 'secondary' : 'primary'}`} onClick={reset}>{southeast ? '清空条件，查看本专题' : '清空条件，保留当前范围'}</button></div></div> : reportsView ? <div className="report-list">{groupedReports.map(group => <section key={group.id} aria-label={group.label || "相关资料"}>{group.label && <h3 className="region-group-title">{group.label} <span>{group.items.length}</span></h3>}{group.items.map(report => <ReportRow compact={!mobileLayout} key={report.id} report={report} source={lookup[report.sourceId]} query={filters.q} filters={effectiveFilters} onSource={e => openSource(lookup[report.sourceId], e)} />)}</section>)}</div> : <div className="source-list">{results.map(source => <article className="source-row" key={source.id} data-source-id={source.id}>
-        <SourceLogo source={source} /><div className="source-copy"><h3><button className="source-title" onClick={e => openSource(source, e)}><Highlight text={source.name} query={filters.q} /></button></h3><p className="source-purpose"><Highlight text={source.purpose} query={filters.q} /></p><div className="source-meta"><span><IconFileText size={17} />{labels.sourceType[source.sourceType]}</span>{source.access !== 'free' && <span>{labels.access[source.access]}</span>}</div>{hasHiddenMatch(source) && <p className="match-reason">{getMatchReason(source, filters.q, effectiveFilters)?.label || '匹配内容'}：<Highlight text={getMatchReason(source, filters.q, effectiveFilters)?.text || source.aliases.join('、')} query={filters.q} /></p>}{mobileLayout && <SourcePreview source={source} filters={effectiveFilters} />}</div>{!mobileLayout && <div className="source-preview-column"><SourcePreview source={source} filters={effectiveFilters} compact /></div>}
-        <div className="row-actions"><OutLink href={source.entryUrl} className="button primary visit-button">访问原站</OutLink><button className="button secondary" onClick={e => openSource(source, e)}>查看详情</button></div>
-      </article>)}</div>}
+      {!discoveryMode && !companyId && (batchMode || companyMode) && resultTools}
+      {discoveryMode ? <DiscoveryWorkspace recent={recent} resultTools={resultTools} onFilterChange={update} data={reportCatalog} sources={sources} filters={effectiveFilters} navigation={navigation} onNavigate={changes=>setNavigation(previous=>({...previous,...changes}))} onBack={closeDiscovery} onCompany={openCompany} onReport={openDiscoveryReport} issues={issues} onIssues={setIssues} /> : companyId ? <CompanyDashboard data={data} sources={sources} companyId={companyId} eventId={navigation.event} rangeKey={navigation.companyRange} eventType={navigation.eventType} companyTab={navigation.companyTab} onTab={companyTab=>setNavigation(previous=>({...previous,companyTab}))} onCompany={company=>setNavigation(previous=>({...previous,company,event:null}))} onRange={companyRange=>setNavigation(previous=>({...previous,companyRange}))} onBack={backToSearch} onEventType={eventType=>setNavigation(previous=>({...previous,eventType}))} /> : batchMode ? <BatchView data={data} sources={sources} filters={effectiveFilters} onChange={update} onEvent={openEvent} /> : companyMode ? <CompanyBrowser data={data} sources={sources} filters={effectiveFilters} onCompany={openCompany} /> : <>
+      <div className="results-heading" id="results" tabIndex={-1}><h2>{reportsView ? '相关资料' : filtered ? '相关来源' : '全部来源'}<span className="result-count" role="status" aria-label={`${reportsView ? reports.length : results.length} ${reportsView ? '条资料' : '个来源'}`}>{reportsView ? reports.length : results.length}</span></h2><span className="result-hint">{filters.q && '文本匹配'}{filters.q && chips.some(c => c.key !== 'q') && ' + '}{chips.some(c => c.key !== 'q') && '条件筛选'}</span>{resultTools}<label className="sort-control"><span className="sr-only">排序方式</span><select value={filters.sort} onChange={e => update({ sort: e.target.value })}><option value="relevance">{reportsView ? (filters.q ? '相关性优先' : '发布日期优先') : '综合相关性'}</option>{(reportsView || filters.sort === 'published') && <option value="published">{reportsView ? '按原文发布时间从新到旧' : '资料日期排序已保留'}</option>}<option value="name">名称顺序</option><option value="verified">最近核查</option></select><IconChevronDown size={16} aria-hidden="true" /></label></div>
+      {!(reportsView ? reports : results).length ? <div className="empty-state"><IconSearch size={36} stroke={1.3} /><h3>当前范围暂无匹配收录</h3><p>可移除部分条件，放宽筛选。</p><div className="empty-actions">{topicOnlyCount > 0 && <button className="button primary" onClick={() => { setDraft(''); update(topicOnlyFilters); requestAnimationFrame(() => searchInput.current?.focus()); }}>仅按研究方向查看（{topicOnlyCount}）</button>}<button className={`button ${topicOnlyCount > 0 ? 'secondary' : 'primary'}`} onClick={reset}>{southeast ? '清空条件，查看本专题' : '清空条件，保留当前范围'}</button></div></div> : <DirectoryResults items={reportsView ? reports : results} filters={effectiveFilters} reportsView={reportsView} mobileLayout={mobileLayout} onSource={openSource} />}
       <RelatedReports reports={related} strictCount={reports.length} onRelax={()=>update({subcategory:null})} />
       </>}
       <footer className="results-footer"><span>{discoveryMode ? '发现与报告' : batchMode ? '批次变化' : companyId || companyMode ? '公司与事项' : `显示 ${reportsView ? reports.length : results.length} ${reportsView ? '条资料' : '个来源'}`}</span><span>更新日期 {data.maintainedAt}</span></footer>

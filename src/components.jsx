@@ -1,4 +1,4 @@
-import { useEffect, useId, useRef, useState } from 'react';
+import { memo, useMemo, useEffect, useId, useRef, useState } from 'react';
 import { IconX, IconChevronDown, IconChevronRight, IconArrowUpRight, IconBuilding } from '@tabler/icons-react';
 import data from '../public/assets/catalog.json';
 import logos from './logos.json';
@@ -56,19 +56,19 @@ export function SourceDetail({ source, showReference = false, onClose }) {
     </div>
   </dialog>;
 }
-export function ReportRow({ report, source, query = '', onSource, filters = {}, compact = false }) {
-  if (report.id === smmPriceReportId) return <article className="report-row" data-report-id={report.id}><SmmPricePreview /></article>;
+export const ReportRow = memo(function ReportRow({ report, source, query = '', onSource, filters = {}, compact = false }) {
+  if (report.id === smmPriceReportId) return <article data-result-row="" className="report-row" data-report-id={report.id}><SmmPricePreview /></article>;
   const reason = getReportMatchReason(report, source, query);
-  return <article className="report-row" data-report-id={report.id}>
+  return <article data-result-row="" className="report-row" data-report-id={report.id}>
     <h3><OutLink href={report.url} className="report-title"><Highlight text={report.title} query={query} /></OutLink></h3>
     <p className="report-byline"><time>{report.publishedAt || '发布日期未知'}</time><span> · {report.originalPublisher}</span><ReportRegion report={report} filters={filters} /></p>
-    {report.financial ? <FinancialPreview report={report} /> : compact ? <CompactSummary key={`${report.id}:${JSON.stringify(filters)}`} report={report} query={query} /> : <p className="report-summary"><Highlight text={report.summary} query={query} /></p>}
+    {report.financial ? <FinancialPreview report={report} compact={compact} /> : compact ? <CompactSummary key={report.id} report={report} query={query} /> : <p className="report-summary"><Highlight text={report.summary} query={query} /></p>}
     {(report.financial || !compact) && <ReadingLimit report={report} />}
     {reason && <p className="match-reason">{reason.label}：<Highlight text={reason.text} query={query} /></p>}
-    <div className="report-actions"><OutLink href={evidenceUrl(report)} className="text-link">访问原文</OutLink>{onSource && <button className="text-link" onClick={onSource}>来源详情</button>}</div>
+    <div className="report-actions"><OutLink href={evidenceUrl(report)} className="text-link">访问原文</OutLink>{onSource && <button className="text-link" onClick={event => onSource(source,event)}>来源详情</button>}</div>
     {(report.financial || !compact) && <ReportDetails report={report} />}
   </article>;
-}
+});
 
 function ReportRegion({ report, filters }) {
   const singleCountry = filters.regions?.length === 1 && report.regions.length === 1 && filters.regions[0] === report.regions[0];
@@ -83,14 +83,16 @@ function ReadingLimit({ report }) {
 }
 
 function ReportDetails({ report }) {
-  return <details className="report-note"><summary>查看详情<IconChevronDown size={14} /></summary>
-    <p>{TOPICS.find(topic => topic.id === report.primaryCategoryId)?.label} · {labels.kind[report.kind]}</p>
+  const [open, setOpen] = useState(false);
+  return <details className="report-note" onToggle={event => setOpen(event.currentTarget.open)}><summary>查看详情<IconChevronDown size={14} /></summary>
+    {open && <><p>{TOPICS.find(topic => topic.id === report.primaryCategoryId)?.label} · {labels.kind[report.kind]}</p>
     <ReportEvidence report={report} />{report.authorship && <p>作者身份：{{journalist:"媒体记者",brief:"未署名快讯",repost:"转载",platform:"平台作者",contributed:"机构供稿",sponsored:"商业推广"}[report.authorship.type]} · {report.authorship.author}</p>}
     {report.dataPeriod && <p>数据所属期：{report.dataPeriod}</p>}
     {report.regions.length > 0 && <p>资料地区：{report.regions.join(' / ')}</p>}
     {!!report.tags?.length && <p>主题标签：{report.tags.join('、')}</p>}
     {report.originalUrl && report.originalUrl !== report.url && <OutLink href={report.originalUrl} className="text-link">原始文件</OutLink>}
     {report.relatedLinks?.map(link => <p key={link.url}><OutLink href={link.url} className="text-link">{link.role} · {link.publisher}</OutLink>{link.publishedAt && ` · ${link.publishedAt}`}</p>)}
+    </>}
   </details>;
 }
 
@@ -99,24 +101,68 @@ function ReportEvidence({ report }) {
   return <div className="report-evidence">{report.judgmentTypes.length > 0 && <p>{report.judgmentTypes.map(type => judgmentLabels[type]).join(' / ')}</p>}{(report.documentStatus || report.jurisdiction) && <p>{report.documentStatus && `文件状态：${report.documentStatus}`}{report.jurisdiction && `${report.documentStatus ? ' · ' : ''}适用法域：${report.jurisdiction}`}</p>}{report.effectiveAt && <p>{report.effectiveAt > today ? '将于' : '文件载明生效日：'}{report.effectiveAt}{report.effectiveAt > today ? '生效' : ''}</p>}{report.deadlineAt && <p>截止日期：{report.deadlineAt}</p>}</div>;
 }
 
+const summaryChecks = new Map();
+const visibleSummaries = new Set();
+let summaryObserver, summaryFrame, resizeTimer;
+
+function scheduleSummaryCheck() {
+  if (summaryFrame) return;
+  summaryFrame = requestAnimationFrame(() => {
+    summaryFrame = null;
+    visibleSummaries.forEach(el => summaryChecks.get(el)(
+      el.scrollWidth > el.clientWidth + 1 || el.scrollHeight > el.clientHeight + 1
+    ));
+  });
+}
+
+function onSummaryResize() {
+  clearTimeout(resizeTimer);
+  resizeTimer = setTimeout(scheduleSummaryCheck, 100);
+}
+
+function watchSummary(el, setClipped) {
+  if (!summaryChecks.size) {
+    window.addEventListener('resize', onSummaryResize);
+    if (typeof IntersectionObserver !== 'undefined') {
+      summaryObserver = new IntersectionObserver(entries => {
+        for (const entry of entries) {
+          if (entry.isIntersecting && summaryChecks.has(entry.target)) visibleSummaries.add(entry.target);
+          else visibleSummaries.delete(entry.target);
+        }
+        scheduleSummaryCheck();
+      }, { rootMargin: '200px 0px' });
+    }
+  }
+  summaryChecks.set(el, setClipped);
+  if (summaryObserver) summaryObserver.observe(el);
+  else { visibleSummaries.add(el); scheduleSummaryCheck(); }
+  return () => {
+    summaryObserver?.unobserve(el);
+    summaryChecks.delete(el);
+    visibleSummaries.delete(el);
+    if (!summaryChecks.size) {
+      window.removeEventListener('resize', onSummaryResize);
+      summaryObserver?.disconnect();
+      summaryObserver = null;
+      clearTimeout(resizeTimer);
+      cancelAnimationFrame(summaryFrame);
+      summaryFrame = null;
+    }
+  };
+}
+
 function CompactSummary({ report, query }) {
-  const summary = useRef(null);
   const summaryId = useId();
+  const summary = useRef(null);
   const [expanded, setExpanded] = useState(false);
-  const [overflows, setOverflows] = useState(false);
+  const [clipped, setClipped] = useState(false);
   useEffect(() => {
-    const element = summary.current;
-    if (!element) return;
-    const measure = () => setOverflows(element.scrollHeight > parseFloat(getComputedStyle(element).lineHeight) * 2 + 1);
-    const observer = new ResizeObserver(measure);
-    observer.observe(element);
-    measure();
-    return () => observer.disconnect();
-  }, []);
+    if (!expanded) return watchSummary(summary.current, setClipped);
+  }, [expanded, report.summary, query]);
   return <>
     <p ref={summary} id={summaryId} className={`preview-summary ${expanded ? '' : 'summary-collapsed'}`}><Highlight text={report.summary} query={query} /></p>
     <div className="preview-tools">
-      {overflows && <button className="text-link summary-toggle" aria-expanded={expanded} aria-controls={summaryId} onClick={() => setExpanded(!expanded)}>{expanded ? '收起摘要' : '展开摘要'}<IconChevronDown size={14} aria-hidden="true" /></button>}
+      {(clipped || expanded) && <button className="text-link summary-toggle" aria-expanded={expanded} aria-controls={summaryId} onClick={() => setExpanded(!expanded)}>{expanded ? '收起摘要' : '展开摘要'}<IconChevronDown size={14} aria-hidden="true" /></button>}
       <ReadingLimit report={report} /><ReportDetails report={report} />
     </div>
   </>;
@@ -127,20 +173,25 @@ function PreviewArticle({ report, filters, compact = false }) {
   return <div data-news-id={report.id}>
     <OutLink href={report.url} className="preview-title"><Highlight text={report.title} query={filters.q} /></OutLink>
     <p className="report-byline">{report.publishedAt || '发布日期未知'}<ReportRegion report={report} filters={filters} /></p>
-    {compact && !report.financial ? <CompactSummary key={`${report.id}:${JSON.stringify(filters)}`} report={report} query={filters.q} /> : <>{report.financial ? <FinancialPreview report={report} compact /> : <p className="preview-summary"><Highlight text={report.summary} query={filters.q} /></p>}<ReadingLimit report={report} /><ReportDetails report={report} /></>}
+    {compact && !report.financial ? <CompactSummary key={report.id} report={report} query={filters.q} /> : <>{report.financial ? <FinancialPreview report={report} compact={compact} /> : <p className="preview-summary"><Highlight text={report.summary} query={filters.q} /></p>}<ReadingLimit report={report} /><ReportDetails report={report} /></>}
   </div>;
 }
 
 export function SourcePreview({ source, filters, compact = false }) {
-  const { report, reports, days } = getSourcePreviewSelection(source, { ...filters, dateWindow: 'all', asOf: null });
+  const { report, reports, days } = useMemo(() => getSourcePreviewSelection(source, { ...filters, dateWindow: 'all', asOf: null }), [source, filters]);
   if (!report) return <p className="source-preview-empty">{source.sourceType === 'media' ? '当前条件下近30天暂无收录资料。' : '当前条件下暂无收录资料'}</p>;
   const remaining = reports.slice(1);
   return <div className="source-preview" data-preview-id={report.id}>
     {days && <p className="report-byline">近{days}天 · 展示{reports.length}篇 · 按原文发布日期</p>}
     <PreviewArticle report={report} filters={filters} compact={compact} />
-    {remaining.length > 0 && <details className="media-news-fold" key={reports.map(item=>item.id).join(':')}>
-      <summary><span className="fold-closed-label">展开其余{remaining.length}篇</span><span className="fold-open-label">收起其余{remaining.length}篇</span><IconChevronDown size={16} aria-hidden="true" /></summary>
-      {remaining.map(item=><article className="media-news-item" key={item.id}><PreviewArticle report={item} filters={filters} compact={compact} /></article>)}
-    </details>}
+    {remaining.length > 0 && <RemainingNews key={reports.map(item => item.id).join(':')} remaining={remaining} filters={filters} compact={compact} />}
   </div>;
+}
+
+function RemainingNews({ remaining, filters, compact }) {
+  const [open, setOpen] = useState(false);
+  return <details className="media-news-fold" onToggle={event => setOpen(event.currentTarget.open)}>
+      <summary><span className="fold-closed-label">展开其余{remaining.length}篇</span><span className="fold-open-label">收起其余{remaining.length}篇</span><IconChevronDown size={16} aria-hidden="true" /></summary>
+      {open && remaining.map(item=><article className="media-news-item" key={item.id}><PreviewArticle report={item} filters={filters} compact={compact} /></article>)}
+    </details>;
 }

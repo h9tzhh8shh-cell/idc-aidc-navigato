@@ -1,10 +1,10 @@
 import { useEffect, useRef } from 'react';
-import { IconStarFilled, IconBuildingSkyscraper, IconNews, IconCalendar, IconChartBar, IconChevronRight, IconX } from '@tabler/icons-react';
+import { IconX } from '@tabler/icons-react';
 import { OutLink, Highlight, SourceLogo, trapDialogFocus } from './components.jsx';
 import { TOPICS, filterReports } from './catalog.js';
 import { latestFinancial } from './domain/financial.js';
 import { FinancialAmounts } from './financial-components.jsx';
-import { availableIssues, discoveryBatch, recentDiscoveries, industryDiscoveryReports, generateIssue, saveIssue, validateDiscovery } from './domain/discovery.js';
+import { availableIssues, discoveryBatch, industryDiscoveryReports, generateIssue, saveIssue, validateDiscovery } from './domain/discovery.js';
 import { WEEKLY_FORMAT } from './domain/weekly.js';
 import { BriefReader } from './brief-reader.jsx';
 import { DateControls } from './update-components.jsx';
@@ -23,25 +23,29 @@ export function readSavedIssues(data) {
     }).reduce(saveIssue, data.discovery?.issues || []);
   } catch { return data.discovery?.issues || []; }
 }
-export function DiscoveryBar({ data, mode, issues, onOpen }) {
+export function DiscoveryBar({ data, recent, mode, issues, onOpen }) {
   const batch = discoveryBatch(data);
   if (!batch) return null;
-  const recent = recentDiscoveries(data);
   const latest = kind => availableIssues(issues, kind)[0];
-  return <section className="discovery-strip" aria-label="近期发现">
-    <div className="discovery-intro"><IconStarFilled size={30} /><div><h2>近期发现 <span>{batch.cutoffAt.slice(0, 10)}</span></h2><p>企业发现保留21天，普通新闻保留两周</p></div></div>
-    {[
-      { id: 'companies', label: '新企业', value: recent.companies.length, icon: IconBuildingSkyscraper },
-      { id: 'articles', label: '行业报道', value: industryDiscoveryReports(data, recent.reports).length, icon: IconNews },
-      { id: 'daily', label: '每日快报', value: latest('daily') ? <>最近一期 <time>{latest('daily').date}</time><small>最近生成 {latest('daily').generatedAt.slice(0, 10)}</small></> : '尚未生成', icon: IconCalendar },
-      { id: 'weekly', label: '周报', value: latest('weekly') ? <time>{latest('weekly').periodStart.slice(5)} — {latest('weekly').periodEnd.slice(5)}</time> : '尚未生成', icon: IconChartBar },
-    ].map(({ id, label, value, icon: Icon }) => <button key={id} className={`discovery-entry entry-${id}`} aria-pressed={mode === id} onClick={() => onOpen(id)}><Icon size={29} /><span><strong>{label}</strong><span className="discovery-value">{value}</span></span><IconChevronRight size={19} /></button>)}
+  const daily = latest('daily'), weekly = latest('weekly');
+  const entries = [
+    ['daily', '每日快报', daily?.date || '尚未生成'],
+    ['weekly', '行业周报', weekly ? weekly.periodStart.slice(5) + ' — ' + weekly.periodEnd.slice(5) : '尚未生成'],
+    ['articles', '行业报道', industryDiscoveryReports(data, recent.reports).length],
+  ];
+  if (recent.companies.length) entries.push(['companies', '新企业', recent.companies.length]);
+  return <section className="intelligence-strip" aria-label="近期情报">
+    <h2>近期情报 <span>·</span> <time>{batch.cutoffAt.slice(0, 10)}</time></h2>
+    <div className="intelligence-links">{entries.map(([id, label, value]) =>
+      <button key={id} className={'entry-' + id} aria-pressed={mode === id} onClick={() => onOpen(id)}>{label}<span>{value}</span></button>
+    )}</div>
   </section>;
 }
-export function DiscoveryHighlights({ data, sources, filters, mode, onReport }) {
+export function DiscoveryHighlights({ data, recent, sources, filters, mode, onReport }) {
   const batch = discoveryBatch(data);
-  const recent = recentDiscoveries(data).reports;
-  const reports = filterReports(mode === 'articles' ? industryDiscoveryReports(data, recent) : recent, sources, filters).filter(report => batch?.highlightReportIds.includes(report.id));
+  if (!batch?.highlightReportIds.length) return null;
+  const highlighted = recent.reports.filter(report => batch.highlightReportIds.includes(report.id));
+  const reports = filterReports(mode === 'articles' ? industryDiscoveryReports(data, highlighted) : highlighted, sources, filters);
   return reports.length ? <aside className="discovery-highlights" aria-label="本次重点情报"><strong>本次重点情报</strong>{reports.map(report => <button className="text-link" key={report.id} onClick={event => onReport(report, event)}>{report.title}</button>)}</aside> : null;
 }
 function FinancialCell({ data, company, metric }) {
@@ -50,17 +54,16 @@ function FinancialCell({ data, company, metric }) {
   return <div className="discovery-financial"><span className="mobile-column-label">{metric === 'revenue' ? '营业收入' : '净利润'}</span>{value ? <><FinancialAmounts metric={value} /><p>{report.financial.period.label.split('｜').map(line => <span key={line}>{line}</span>)}</p><small>{value.label} · {value.attribution}</small><small>披露 {report.publishedAt}</small><OutLink href={report.financial.evidence.url} className="text-link">财报原文</OutLink></> : <strong>—</strong>}</div>;
 }
 function TextIdentity({ name }) { return <span className="discovery-wordmark" aria-label={`${name}文字标识`}>{name}</span>; }
-export function DiscoveryWorkspace({ data, sources, filters, navigation, onNavigate, onBack, onCompany, onReport, issues, onIssues, onFilterChange }) {
+export function DiscoveryWorkspace({ data, recent, sources, filters, navigation, onNavigate, onBack, onCompany, onReport, issues, onIssues, onFilterChange, resultTools }) {
   const mode = navigation.discovery;
   if (['daily', 'weekly'].includes(mode)) return <BriefReader data={data} kind={mode} navigation={navigation} onNavigate={onNavigate} issues={issues} onIssues={onIssues} onReport={onReport} onBack={onBack} />;
-  const recent = recentDiscoveries(data);
   const feed = mode === 'articles' ? industryDiscoveryReports(data, recent.reports) : recent.reports;
   const matched = filterReports(feed, sources, filters);
   const matchingIds = new Set(matched.map(report => report.id));
   const reports = filters.sort === 'published' ? matched : feed.filter(report => matchingIds.has(report.id));
   const companies = recent.companies.filter(company => reports.some(report => report.companyIds.includes(company.id)));
   return <section className="discovery-workspace" id="results" tabIndex={-1}>
-    <div className="discovery-heading"><div><h2>{mode === 'companies' ? '企业发现' : '行业报道'} <span>{mode === 'companies' ? companies.length : reports.length}</span></h2><p className="time-caption">{mode === 'companies' ? '近21天收录的企业及其资料' : '普通新闻按原文发布日期保留两周'} · 当前筛选在此范围内生效</p></div><div className="discovery-toolbar"><button className="button secondary" onClick={onBack}>返回原检索</button></div></div>
+    <div className="discovery-heading"><div><h2>{mode === 'companies' ? '企业发现' : '行业报道'} <span>{mode === 'companies' ? companies.length : reports.length}</span></h2><p className="time-caption">{mode === 'companies' ? '近21天收录的企业及其资料' : '普通新闻按原文发布日期保留两周'} · 当前筛选在此范围内生效</p></div><div className="discovery-toolbar">{resultTools}<button className="button secondary" onClick={onBack}>返回原检索</button></div></div>
     <div className="discovery-search-controls"><DateControls filters={filters} onChange={onFilterChange} />{mode === 'articles' && <label className="sort-control">文章排序<select aria-label="行业报道排序" value={filters.sort === 'published' ? 'published' : 'relevance'} onChange={event => onFilterChange({ sort: event.target.value })}><option value="relevance">新增收录优先</option><option value="published">按原文发布时间从新到旧</option></select></label>}</div>
     {!(mode === 'companies' ? companies : reports).length ? <div className="discovery-empty"><p>{mode === 'articles' ? '当前报道范围暂无匹配资料，可切换“具体资料”搜索全部已收录文章。' : '当前条件暂无企业结果，可调整筛选或返回原检索。'}</p></div> : mode === 'companies' ? <div className="discovery-company-list">
       <div className="discovery-table-head company-grid"><span>企业名称与业务身份</span><span>营业收入</span><span>净利润</span><span>重大动作与简要概括</span><span>操作</span></div>

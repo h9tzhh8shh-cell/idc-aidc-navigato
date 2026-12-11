@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState } from 'react';
+import { useEffect, useMemo, useRef, useState } from 'react';
 import { createPortal } from 'react-dom';
 import { IconArrowLeft, IconArrowRight, IconGripHorizontal, IconBuildingFactory2, IconUsers, IconArrowsExchange, IconCpu, IconBuildingBank, IconShieldCheck, IconDatabase, IconChartBar } from '@tabler/icons-react';
 import { OutLink, SourceLogo } from './components.jsx';
@@ -84,18 +84,21 @@ export function CompanyDashboard({ data, sources, companyId, eventId, rangeKey =
   const track = useRef(null);
   const company = data.companies.find(company => company.id === companyId);
   const companies = trackedCompanies(data);
+  const quickIds = ['sinnet', 'xingyun', 'vnet', 'sharetronic', 'gds', 'hec'];
+  const quickCompanies = companies.filter(item => quickIds.includes(item.id));
+  const otherCompanies = companies.filter(item => !quickIds.includes(item.id));
   const range = companyRange(rangeKey);
   const mediaRange = companyMediaRange(undefined, range);
   const displayedMediaRange = mediaRange || range;
-  const mediaReports = companyMediaReports(data, companyId, mediaRange);
   const readingMedia = companyTab === 'media';
-  const actions = companyDashboardActions(data, companyId, range, eventType);
+  const mediaReports = readingMedia ? companyMediaReports(data, companyId, mediaRange) : [];
+  const actions = useMemo(() => readingMedia ? [] : companyDashboardActions(data, companyId, range, eventType), [data, companyId, range.start, range.end, eventType, readingMedia]);
   const highlights = showAll ? actions : companyHighlights(actions);
-  const financial = companyFinancialAt(data, companyId, range.end);
+  const financial = useMemo(() => companyFinancialAt(data, companyId, range.end), [data, companyId, range.end]);
   const source = sources.find(source => source.sourceType === 'company' && source.companyIds?.includes(companyId));
   const website = company?.discoveryProfile?.website || source?.entryUrl;
   useEffect(() => { setShowAll(false); track.current?.scrollTo({ left: 0 }); }, [companyId, rangeKey, eventType]);
-  useEffect(() => { title.current?.focus(); }, [companyId]);
+  useEffect(() => { title.current?.focus({ preventScroll: true }); }, [companyId]);
   useEffect(() => { setMediaHeight(null); setMediaExpanded(false); }, [companyId, rangeKey]);
   function changeTabByKey(event, index) {
     const next = { ArrowRight: 1 - index, ArrowLeft: 1 - index, Home: 0, End: 1 }[event.key];
@@ -105,7 +108,10 @@ export function CompanyDashboard({ data, sources, companyId, eventId, rangeKey =
   if (eventId && !data.events.some(event => event.id === eventId && event.companyIds.includes(companyId))) return <section className="empty-state"><h2>未找到该公司的事项</h2><button className="button secondary" onClick={onBack}>返回检索</button></section>;
   return <section className="company-dashboard" id="results" tabIndex={-1} aria-label="同行公司看板">
     <div className="company-dashboard-controls">
-      {companies.some(item => item.id === companyId) ? <label><span>公司选择</span><select aria-label="公司选择" value={companyId} onChange={e => onCompany(e.target.value)}>{companies.map(company => <option key={company.id} value={company.id}>{company.name}{securityName(company) && `（${securityName(company)}）`}</option>)}</select></label> : <span className="company-detail-name">{company.name}</span>}
+      {companies.some(item => item.id === companyId) ? <div className="company-switcher" role="group" aria-label="公司选择">{quickCompanies.map(item =>
+        <button key={item.id} aria-pressed={item.id === companyId} onClick={() => onCompany(item.id)}>{item.name}<small>{securityName(item)}</small></button>
+      )}</div> : <span className="company-detail-name">{company.name}</span>}
+      {otherCompanies.length > 0 && <select className="more-companies" aria-label="更多同行公司" value={otherCompanies.some(item => item.id === companyId) ? companyId : ''} onChange={event => onCompany(event.target.value)}><option value="" disabled>更多同行</option>{otherCompanies.map(item => <option key={item.id} value={item.id}>{item.name}</option>)}</select>}
       <label><span>时间范围</span><select aria-label="时间范围" value={rangeKey} onChange={e => onRange(e.target.value)}>
         <option value="2026">2026-01-01 至今</option><option value="90">近90天</option><option value="30">近30天</option><option value="2026-h1">2026年上半年</option>
       </select></label>

@@ -1,0 +1,191 @@
+/* Shared palette, typography and surfaces for the research workspace. */
+:root, .horizontal-directory {
+  --paper: #faf9f5; --surface: #fff; --well: #f2efe9; --hover: #eae5dc;
+  --text: #112031; --text-2: #334559; --muted: #64748b;
+  --line: #e3dfd7; --line-strong: #d2ccc0;
+  --brand: #0f2942; --brand-hover: #183b5e; --blue: #1d4ed8; --blue-dark: #183b5e; --soft: #eef3ff;
+  --up: #b91c1c; --down: #15803d;
+  --font-serif: "Source Han Serif SC", "Noto Serif SC", "Songti SC", "STSong", Georgia, "SimSun", serif;
+  --font-sans: "PingFang SC", "Hiragino Sans GB", "Noto Sans SC", "Microsoft YaHei", system-ui, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Consolas, monospace;
+}
+body { font-family: var(--font-sans); color: var(--text); background: var(--paper); font-variant-numeric: tabular-nums; }
+button, input, select { font-family: inherit; }
+.workspace, .main-panel { background: var(--paper); }
+.brand strong, .page-heading h1, .results-heading h2, .source-copy h3, .report-row h3, .company-dashboard-identity h2, .detail-identity h2, .brief-paper :is(h2,h3,h4) { font-family: var(--font-serif); }
+time, .header-meta, .result-count, .brand small, .company-metric-value, .company-switcher small, .company-dashboard-identity h2 small, .company-timeline-month, .company-range-label, .financial-current strong, .smm-quote, .brief-citations, .brief-paper header p, .report-byline { font-family: var(--font-mono), var(--font-sans); }
+.app-header { border-top: 3px solid var(--brand); background: var(--surface); }
+.brand { color: var(--brand); }
+.brand > svg { color: var(--brand); }
+.brand strong { letter-spacing: .03em; }
+.brand small { color: var(--muted); font-size: 10px; letter-spacing: .1em; text-transform: uppercase; }
+.app-header nav button.active { color: var(--brand); }
+.app-header nav button.active:after { background: var(--brand); }
+.button.primary { background: var(--brand); }
+.button.primary:hover { background: var(--brand-hover); }
+.button.secondary, .row-actions .button, .discovery-row-actions .button, .report-actions .text-link {
+  background: var(--surface); border: 1px solid var(--line-strong); color: var(--text-2);
+}
+.row-actions .button:hover, .discovery-row-actions .button:hover, .report-actions .text-link:hover, .button.secondary:hover { border-color: var(--brand); color: var(--brand); background: var(--paper); }
+.report-actions .text-link { padding: 4px 9px; border-radius: 4px; font-size: 12px; }
+.intelligence-strip, .intelligence-links, .intelligence-links button { display: flex; align-items: center; }
+.intelligence-strip { justify-content: space-between; gap: 10px; flex-wrap: wrap; padding: 8px 14px; background: var(--well); border-left: 3px solid var(--brand); margin-bottom: 10px; }
+.intelligence-strip h2 { font: 650 13px var(--font-mono), var(--font-sans); color: var(--brand); }
+.intelligence-strip h2 span { margin-inline: 4px; }
+.intelligence-links { gap: 5px 10px; flex-wrap: wrap; }
+.intelligence-links button, .company-switcher button { gap: 7px; border: 1px solid var(--line-strong); background: var(--surface); color: var(--brand); border-radius: 20px; padding: 5px 10px; font-size: 12px; white-space: nowrap; }
+.intelligence-links button span { font: 11px var(--font-mono); color: var(--muted); }
+.intelligence-links button:hover, .company-switcher button:hover { border-color: var(--brand); }
+.intelligence-links button[aria-pressed=true], .company-switcher button[aria-pressed=true] { background: var(--brand); color: white; border-color: var(--brand); }
+.intelligence-links button[aria-pressed=true] span, .company-switcher button[aria-pressed=true] small { color: #e1e7ed; }
+.search-workbench { border: 1px solid var(--line-strong); background: var(--surface); border-radius: 6px; padding: 10px 12px; }
+.search-workbench :is(.scope-tabs, .research-result-types) { display: flex; align-items: center; flex-wrap: nowrap; gap: 1px; margin: 0; padding: 3px; background: var(--well); border-radius: 5px; width: fit-content; max-width: 100%; }
+.search-workbench :is(.scope-tabs, .research-result-types) button { height: auto; min-height: 28px; padding: 3px 10px; background: transparent; border: 1px solid transparent; border-radius: 3px; color: var(--text-2); font-size: 12px; white-space: nowrap; }
+.search-workbench :is(.scope-tabs, .research-result-types) button[aria-pressed=true] { background: white; border-color: var(--line-strong); color: var(--brand); font-weight: 650; }
+.horizontal-directory .page-heading { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+.horizontal-directory .main-panel { padding-top: 14px; }
+.horizontal-directory .directory-query-row { grid-template-columns: auto auto minmax(190px,1fr); gap: 12px; margin: 0; }
+.horizontal-directory .search-input, .horizontal-directory .search-button { height: 34px; border-radius: 4px; }
+.horizontal-directory .search-input { border-color: var(--line-strong); }
+.horizontal-directory .directory-filters { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 10px; margin-top: 8px; padding-top: 6px; border: 0; border-top: 1px solid var(--line); background: none; border-radius: 0; }
+.horizontal-directory :is(.directory-topics,.directory-secondary) { border: 0; padding: 0; gap: 3px; }
+.horizontal-directory .directory-secondary { margin-left: auto; }
+.horizontal-directory .directory-topic { border-radius: 15px; border: 1px solid var(--line); }
+.horizontal-directory .directory-topic .check-option { min-height: 25px; padding: 3px 8px; font-size: 12px; cursor: pointer; }
+.directory-topic input { position: absolute; opacity: 0; }
+.directory-topic:focus-within { outline: 2px solid var(--blue); outline-offset: 2px; }
+.horizontal-directory .directory-topic.is-selected, .directory-topic.is-selected .checked { background: var(--brand); color: white; }
+.horizontal-directory .directory-topic-arrow { width: 24px; height: 24px; color: white; border-color: #fff5; }
+.horizontal-directory .directory-topic-arrow:hover { background: var(--brand-hover); }
+.horizontal-directory .directory-filter-label { font-size: 12px; }
+.horizontal-directory .directory-filter-trigger { gap: 3px; min-height: 28px; padding: 3px 5px; font-size: 12px; }
+.directory-filter-value:empty { display: none; }
+.directory-secondary > .check-option, .directory-secondary .text-link { font-size: 12px; }
+.horizontal-directory .directory-filter-trigger:hover, .check-option:hover { background: var(--well); }
+.directory-popover, .detail-dialog, .mobile-filter-dialog { background: var(--surface); border-color: var(--line-strong); }
+.active-filters { min-height: auto; padding: 8px 0; }
+.main-panel .results-heading { top: 0; background: var(--paper); min-height: 46px; border-bottom: 2px solid var(--brand); flex-wrap: wrap; }
+.results-heading .sort-control { margin-left: 0; }
+.result-tools { display: flex; align-items: center; justify-content: flex-end; gap: 12px; margin-left: auto; position: relative; }
+.result-tools button { font-size: 12px; color: var(--text-2); }
+.result-tools p { position: absolute; top: 100%; right: 0; width: min(240px,80vw); z-index: 2; background: white; border: 1px solid var(--line-strong); padding: 10px; font-size: 12px; }
+.result-count { background: var(--well); color: var(--text-2); }
+.source-list,.report-list { background: white; }
+.source-row:hover,.report-row:hover { background: var(--paper); }
+.horizontal-directory .source-row { gap: 16px; padding: 8px 12px; align-items: center; }
+.horizontal-directory .source-copy h3 { font-size: 16px; }
+.source-copy .source-title { font-family: inherit; }
+.source-preview, .horizontal-directory .source-preview { background: var(--surface); border: 1px solid var(--line); border-left: 2.5px solid var(--brand); }
+.horizontal-directory .source-preview { padding: 4px 10px; }
+.preview-title, .report-title { color: var(--brand); }
+.discovery-highlights { background: var(--paper); line-height: 1.4; }
+.company-search-links, .topic-tabs, .report-reading-controls, .date-controls { background-color: var(--paper); }
+.discovery-article-list, .discovery-company-list { background: var(--surface); }
+.discovery-table-head { background: var(--well); color: var(--text-2); border-bottom: 1.5px solid var(--brand); border-radius: 0; }
+.discovery-title, .discovery-heading h2 { font-family: var(--font-serif); color: var(--brand); }
+.discovery-tag, .discovery-wordmark, .discovery-heading h2 > span { background: var(--well); color: var(--text-2); }
+.discovery-heading h2 > span { font-family: var(--font-mono); padding: 1px 6px; border-radius: 3px; }
+.discovery-search-controls .sort-control select { appearance: auto; border: 1px solid var(--line-strong); border-radius: 4px; background: var(--surface); padding: 5px 8px; }
+.company-switcher { display: flex; flex-wrap: wrap; gap: 5px; min-width: 0; }
+.company-switcher button { display: flex; flex-direction: column; align-items: flex-start; gap: 2px; padding: 5px 12px; border-radius: 5px; font-weight: 650; }
+.company-switcher small { font-size: 10px; font-weight: normal; color: var(--muted); }
+.company-dashboard-controls { gap: 10px; }
+.company-dashboard-controls label { margin-left: auto; border-color: var(--line); }
+.company-dashboard-controls select { min-height: 34px; border-color: var(--line); color: var(--brand); }
+.company-dashboard-back { margin-left: 0; }
+.company-dashboard-overview, .company-timeline-section, .company-metric, .company-metric-profit { background: var(--surface); border-color: var(--line); }
+.company-metric { background: var(--paper); }
+.company-metric-heading, .company-metric-profit .company-metric-heading, .company-metric-value, .company-metric-profit .company-metric-value { color: var(--brand); }
+.company-dashboard .financial-change-up, .smm-change.up { color: var(--up); background: #fef2f2; }
+.company-dashboard .financial-change-down, .smm-change.down { color: var(--down); background: #f0fdf4; }
+.company-dashboard [data-type="project"] { --action-color: #b45309; }
+.company-dashboard [data-type="contract"] { --action-color: #0f766e; }
+.company-dashboard [data-type="acquisition"] { --action-color: #5b21b6; }
+.company-dashboard [data-type="technology"] { --action-color: #9f1239; }
+.company-dashboard [data-type="capital"] { --action-color: #1e40af; }
+.company-dashboard [data-type="risk"] { --action-color: #475569; }
+.company-timeline-card { background: white; color: var(--text-2); border: 1px solid var(--line); border-top: 3px solid var(--action-color); }
+.company-timeline-item:after { height: 1.5px; background: var(--line-strong); }
+.company-research-tabs button[aria-selected=true] { color: var(--brand); border-bottom-color: var(--brand); }
+.company-event-filters button[aria-pressed=true] { background: var(--brand); border-color: var(--brand); color: white; }
+.smm-preview-trigger, .smm-quote, .smm-quote.is-down { background: var(--paper); border-color: var(--line); color: var(--text); }
+.smm-preview-trigger:hover, .smm-preview-trigger[aria-expanded=true] { background: var(--well); border-color: var(--brand); }
+.smm-popover, .smm-board-header, .smm-group-heading { border-color: var(--line-strong); }
+.smm-group-heading { border-left-color: var(--brand); }
+.smm-board-header h3 svg { color: var(--brand); }
+.brief-reading .brief-paper { border-color: var(--line); }
+.brief-paper header { border-bottom: 3px double var(--brand); }
+.brief-masthead { color: var(--brand); font: 600 11px var(--font-mono), var(--font-sans); letter-spacing: .1em; }
+.brief-reading .brief-paper header h2 { font-size: clamp(25px,2.5vw,38px); color: var(--brand); }
+.brief-reading .brief-reading-summary { background: white; border: 0; border-block: 1px solid var(--line); padding: 15px 0; border-radius: 0; }
+.brief-summary-columns > div { border-left: 2px solid var(--line-strong); padding-left: 12px; }
+.brief-summary-columns > div:first-child { border-color: var(--brand); }
+.brief-summary-columns h4 { color: var(--brand); }
+.brief-evidence-label { background: var(--well); color: var(--text-2); border-color: var(--line); border-radius: 9px; }
+.brief-citations { font-size: .75em; vertical-align: super; }
+@media (max-width: 800px) {
+  .intelligence-strip { padding: 8px 10px; gap: 6px; }
+  .intelligence-links { gap: 4px; }
+  .intelligence-links button { font-size: 11px; padding: 5px 7px; }
+  .intelligence-links button span { font-size: 10px; }
+  .page-heading h1 { font-size: 18px; }
+  .page-heading { margin: 8px 0; }
+  .directory-query-row { display: flex; flex-wrap: wrap; gap: 6px; }
+  .directory-query-row .search-form { flex-basis: 100%; }
+  .main-panel .results-heading { position: static; padding: 8px 0; gap: 5px 8px; }
+  .results-heading .result-hint:empty { display: none; }
+  .result-tools { gap: 7px; }
+  .company-switcher { flex-wrap: nowrap; width: 100%; overflow-x: auto; padding: 3px; }
+  .company-switcher button { flex-shrink: 0; }
+  .company-dashboard-controls label { flex: 0 1 auto; margin-left: 0; }
+  .company-dashboard-controls select { padding-right: 8px; }
+  .company-dashboard-back { margin-left: auto; }
+}
+@media print {
+  @page { size: A4; margin: 16mm; }
+  body, .workspace, .main-panel { background: white; }
+  .brief-reading .brief-paper header h2 { font-size: 20pt; }
+  .brief-masthead { font-size: 8pt; }
+}
+
+
+.more-companies { border: 1px solid var(--line-strong); border-radius: 5px; background: white; }
+.company-dashboard-controls > .more-companies { font: 12px var(--font-sans); color: var(--text-2); padding: 4px; }
+.financial-fold > summary { cursor: pointer; color: var(--text-2); font-size: 12px; }
+.financial-fold > summary span { color: var(--blue); margin-left: 8px; white-space: nowrap; }
+.horizontal-directory .report-list .report-actions .text-link { background: var(--surface); color: var(--text-2); border: 1px solid var(--line-strong); }
+.horizontal-directory .report-list .report-actions .text-link:hover { background: var(--paper); border-color: var(--brand); color: var(--brand); }
+.horizontal-directory .intelligence-strip { margin-bottom: 6px; padding-block: 6px; }
+.horizontal-directory .search-workbench { padding-block: 7px; }
+.horizontal-directory .directory-filters { margin-top: 5px; padding-top: 4px; }
+.horizontal-directory .results-heading { min-height: 40px; }
+.horizontal-directory .source-row, .horizontal-directory .report-list .report-row { --summary-lines: 1; padding: 7px 12px; }
+.horizontal-directory .summary-collapsed { -webkit-line-clamp: var(--summary-lines,2); }
+.horizontal-directory :is(.source-preview,.report-row) .preview-tools { margin: 0; }
+.horizontal-directory :is(.source-preview,.report-row) :is(.summary-toggle,.report-note summary) { min-height: 22px; padding-block: 0; }
+.horizontal-directory .report-reading-controls { padding: 5px 0; }
+.horizontal-directory .source-preview .preview-summary, .horizontal-directory .report-row .preview-summary { margin: 1px 0; }
+.horizontal-directory .report-row h3,.horizontal-directory .source-preview .report-byline { margin-block: 0; }
+.topic-tabs button[aria-pressed=true] { background: var(--well); color: var(--brand); border: 1px solid var(--line-strong); }
+.brief-contents a[aria-current="location"] { background: var(--well); color: var(--brand); border-color: var(--brand); }
+
+.main-panel.company-reading { background: var(--paper); }
+.company-timeline-title h4 { color: var(--brand); }
+.company-dashboard-controls > .more-companies { border: 1px solid var(--line-strong); }
+@media (max-width: 800px) {
+  .intelligence-links { display: flex; width: 100%; }
+  .intelligence-links button { flex-direction: column; align-items: flex-start; gap: 1px; padding: 3px 8px; border-radius: 5px; }
+  .search-workbench :is(.scope-tabs, .research-result-types) button { padding-inline: 6px; font-size: 11px; }
+  .source-preview .summary-collapsed { display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; overflow: hidden; }
+  .company-dashboard-controls { display: grid; grid-template-columns: auto minmax(0,1fr) auto; gap: 7px; }
+  .company-switcher, .company-detail-name { grid-column: 1 / -1; }
+  .company-dashboard-controls > .more-companies { width: 79px; height: 36px; }
+  .company-dashboard-controls label > span { position: absolute; clip-path: inset(50%); }
+  .company-dashboard-controls label select { width: 100%; padding: 4px 6px; border: 0; font-size: 12px; }
+  .company-dashboard-back { font-size: 12px; }
+}
+@media screen {
+  .source-list > .source-row:nth-child(n+9), .report-list .report-row:nth-child(n+9) { content-visibility: auto; contain-intrinsic-block-size: auto 110px; }
+}
+
+.horizontal-directory :is(.source-row,.report-list .report-row) .summary-collapsed { display: block; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }

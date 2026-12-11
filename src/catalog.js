@@ -51,7 +51,8 @@ const scopes = ['domestic', 'sea', 'overseas', 'all'];
 const extraViews = ['reports', 'southeast', 'southeast-reports'];
 const isSeaView = view => view === 'southeast' || view === 'southeast-reports';
 
-export const beijingToday = (now = new Date()) => now.toLocaleDateString('sv-SE', { timeZone: 'Asia/Shanghai' });
+const beijingCalendar = new Intl.DateTimeFormat('sv-SE', { timeZone: 'Asia/Shanghai' });
+export const beijingToday = (now = new Date()) => beijingCalendar.format(now);
 export function validDay(value) {
   return typeof value === 'string' && /^\d{4}-\d{2}-\d{2}$/.test(value) && Number.isFinite(Date.parse(value)) && new Date(value).toISOString().slice(0,10) === value;
 }
@@ -125,12 +126,25 @@ function companyTerms(record, source) {
   });
 }
 
-function matchesText(text, companyNames, terms) {
-  const normalized = text.toLocaleLowerCase();
-  return terms.every(term => normalized.includes(term) || companyNames.some(name => {
-    const value = name.toLocaleLowerCase();
-    return /^[a-z0-9.:_-]+$/i.test(term) ? value === term || value.split(/\s+/u).includes(term) : value.includes(term);
-  }));
+// A record's issuer vocabulary depends on the decorated source and its catalog.
+const searchIndexes = new WeakMap();
+function matchesSearch(record, source, terms) {
+  if (!terms.length) return true;
+  let index = searchIndexes.get(source);
+  if (!index) { index = new WeakMap(); searchIndexes.set(source, index); }
+  let fields = index.get(record);
+  if (!fields) {
+    const text = record === source ? sourceText(source) : reportText(record, source);
+    fields = { text: text.toLocaleLowerCase(), names: companyTerms(record, source).map(name => name.toLocaleLowerCase()) };
+    index.set(record, fields);
+  }
+  return terms.every(term => fields.text.includes(term) || fields.names.some(name =>
+    /^[a-z0-9.:_-]+$/i.test(term) ? name === term || name.split(/\s+/u).includes(term) : name.includes(term)));
+}
+
+function matchFilters(filters, view) {
+  const clean = normalizeFilters(filters, view);
+  return { ...clean, terms: termsOf(clean.q), today: beijingToday() };
 }
 
 function sourceText(source) {
@@ -159,14 +173,14 @@ export function decorateSources(data) {
 
 function matchesReport(report, source, filters) {
   return isVisible(report, filters) &&
-    matchesPublishedDate(report, filters) &&
+    matchesPublishedDate(report, filters, filters.today) &&
     matchesAny([report.primaryCategoryId], filters.topics) &&
     (!filters.subcategory || report.primarySubcategoryId === filters.subcategory) &&
     matchesAny(report.companyIds, filters.companies) &&
     matchesScope(report.regions, filters.scope) && matchesRegion(report.regions, filters.regions) &&
     matchesAny([report.kind], filters.types) && matchesAny([report.access], filters.access) &&
     matchesAny([source.frequency], filters.frequency) &&
-    matchesText(reportText(report, source), companyTerms(report, source), termsOf(filters.q));
+    matchesSearch(report, source, filters.terms);
 }
 
 function matchesSource(source, filters) {
@@ -176,10 +190,11 @@ function matchesSource(source, filters) {
     matchesAny(source.companyIds, filters.companies) &&
     matchesScope(source.regions, filters.scope) && matchesRegion(source.regions, filters.regions) &&
     matchesAny([source.access], filters.access) && matchesAny([source.frequency], filters.frequency) &&
-    matchesText(sourceText(source), companyTerms(source, source), termsOf(filters.q));
+    matchesSearch(source, source, filters.terms);
 }
 
 function relevance(item, terms) {
+  if (!terms.length) return 0;
   const name = (item.name || item.title || '').toLocaleLowerCase();
   const purpose = (item.purpose || item.summary || '').toLocaleLowerCase();
   return terms.reduce((score, term) => score + (name.includes(term) ? 5 : 0) + (purpose.includes(term) ? 2 : 0), 0);
@@ -201,7 +216,7 @@ function sortItems(items, filters, byReportDate = false) {
 }
 
 export function filterSources(sources, filters = {}) {
-  const clean = normalizeFilters({ ...filters, dateWindow: 'all', asOf: null });
+  const clean = matchFilters({ ...filters, dateWindow: 'all', asOf: null });
   const seen = new Set();
   return sortItems(sources.filter(source => {
     if (seen.has(source.id) || !isVisible(source, clean)) return false;
@@ -211,7 +226,7 @@ export function filterSources(sources, filters = {}) {
 }
 
 export function filterReports(reports, sources, filters = {}) {
-  const clean = normalizeFilters(filters);
+  const clean = matchFilters(filters);
   const sourcesById = new Map(sources.map(source => [source.id, source]));
   const seen = new Set();
   return sortItems(reports.filter(report => {
@@ -224,7 +239,7 @@ export function filterReports(reports, sources, filters = {}) {
 }
 
 export function getSourceReports(source, filters = {}) {
-  const clean = normalizeFilters(filters);
+  const clean = matchFilters(filters);
   return sortReportsByDate((source.relatedReports || []).filter(report => matchesReport(report, source, clean)));
 }
 
@@ -250,7 +265,7 @@ export function getSourcePreview(source, filters = {}, today = beijingToday()) {
 }
 
 export function getSeaSources(sources, filters = {}) {
-  const clean = normalizeFilters(filters, 'southeast');
+  const clean = matchFilters(filters, 'southeast');
   const candidates = sources.filter(source => source.tags?.includes('东南亚专题') ||
     (source.relatedReports || []).some(report => matchesReport(report, source, clean)));
   return filterSources(candidates, clean);
@@ -296,8 +311,9 @@ export function getMatchReason(source, q, filters = {}) {
 
 export function getReportMatchReason(report, source, q) {
   const terms = termsOf(q);
+  if (!terms.length) return null;
   const visible = textOf([report.title, report.summary, report.dataPeriod, report.stage, report.regions || [], source.name]);
-  if (!terms.length || includesAll(visible, terms)) return null;
+  if (includesAll(visible, terms)) return null;
   const tags = (report.tags || []).filter(tag => terms.some(term => tag.toLocaleLowerCase().includes(term)));
   if (tags.length) return { label: '主题标签匹配', text: tags.join(' · ') };
   const companyNames = companyTerms(report, source);
@@ -376,8 +392,8 @@ export function subcategoryNotice(filters, view = 'sources') {
     : '子方向不属于当前单一研究方向或已失效，已清除；其他筛选条件保留。';
 }
 
-export function subcategoryCounts(data, sources, filters, reportsView = false) {
-  return Object.fromEntries(SUBCATEGORIES.map(sub => {
+export function subcategoryCounts(data, sources, filters, reportsView = false, subcategories = SUBCATEGORIES) {
+  return Object.fromEntries(subcategories.map(sub => {
     const scoped = { ...filters, topics: [sub.parentCategoryId], subcategory: sub.id };
     return [sub.id, (reportsView ? filterReports(data.reports, sources, scoped) : filterSources(sources, scoped)).length];
   }));

@@ -1,4 +1,4 @@
-import { useEffect, useLayoutEffect, useRef, useState } from 'react';
+import { useEffect, useLayoutEffect, useMemo, useRef, useState } from 'react';
 import { createPortal } from 'react-dom';
 import { IconChevronDown, IconX } from '@tabler/icons-react';
 import data from '../public/assets/catalog.json';
@@ -6,8 +6,9 @@ import { TOPICS, SUBCATEGORIES, INFO_TYPES } from './catalog.js';
 import { CheckOption } from './components.jsx';
 import { companyRegistry } from './domain/company-research.js';
 
-export function HorizontalFilters({ filters, update, toggle, subCounts, regionOptions, companyId, reportsView }) {
+export function HorizontalFilters({ filters, update, toggle, getSubCounts, regionOptions, companyId, reportsView }) {
   const [open, setOpen] = useState(null);
+  const subCounts = useMemo(() => open === 'subcategory' ? getSubCounts() : {}, [open, getSubCounts]);
   const panel = useRef(null);
   const trigger = useRef(null);
   const activeTopic = filters.topics.length === 1 ? TOPICS.find(topic => topic.id === filters.topics[0]) : null;
@@ -100,9 +101,9 @@ export function HorizontalFilters({ filters, update, toggle, subCounts, regionOp
     </div>
     <div className="directory-secondary">
       {['regions', 'types', 'companies', 'access', 'frequency'].filter(key => key !== 'companies' || !companyId).map(key => <button key={key} className={`directory-filter-trigger ${filters[key].length ? 'has-selection' : ''}`} aria-expanded={open === key} aria-controls={open === key ? 'directory-filter-panel' : undefined} onClick={event => openPanel(key, event)}>
-        <span>{labels[key]}</span><span className="directory-filter-value">{filters[key].length ? `已选 ${filters[key].length} 项` : '不限'}</span><IconChevronDown size={14} aria-hidden="true" />
+        <span>{labels[key]}</span><span className="directory-filter-value">{filters[key].length || ''}</span><IconChevronDown size={14} aria-hidden="true" />
       </button>)}
-      <CheckOption label="显示补充参考资料" checked={filters.showReference} onChange={() => update({ showReference: !filters.showReference })} />
+      <CheckOption label="补充参考" checked={filters.showReference} onChange={() => update({ showReference: !filters.showReference })} />
       <button className="text-link directory-rules-trigger" aria-expanded={open === 'rules'} aria-controls={open === 'rules' ? 'directory-filter-panel' : undefined} onClick={event => openPanel('rules', event)}>筛选规则<IconChevronDown size={14} aria-hidden="true" /></button>
     </div>
     {filters.topics.length > 1 && <p className="directory-multi-note">多方向联合检索 · 暂不细分子方向</p>}
