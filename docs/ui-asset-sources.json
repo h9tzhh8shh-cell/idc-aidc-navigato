@@ -1176,8 +1176,80 @@
       "sha256": "b031c4f664ab2bc1ce6f3b0a893dc33226ce624c745f423d41a8b9b3c9361676",
       "width": 512,
       "height": 512
+    },
+    "ercot-grid": {
+      "file": "ercot-grid.png",
+      "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/18/ERCOT-logo-122x45.svg/250px-ERCOT-logo-122x45.svg.png",
+      "officialPage": "https://www.ercot.com/about/legal/data-center-impact-report",
+      "provenance": "ERCOT logo by ERCOT. PNG rendering per Wikimedia Commons File:ERCOT-logo-122x45.svg. CC BY-SA 4.0, https://creativecommons.org/licenses/by-sa/4.0/.",
+      "retrievedAt": "2026-12-11",
+      "bytes": 8457,
+      "mime": "image/png",
+      "sha256": "50da03158c6d78149a508d8369d679af90dc89d55e2dfb4732fcb70f94f619c6",
+      "width": 250,
+      "height": 92
+    },
+    "wv-metronews": {
+      "file": "wv-metronews.png",
+      "url": "https://wvmetronews.com/wp-content/themes/wvmn/img/metronews-logo-2.png",
+      "officialPage": "https://wvmetronews.com/",
+      "provenance": "Official publisher website identity.",
+      "retrievedAt": "2026-12-11",
+      "bytes": 24879,
+      "mime": "image/png",
+      "sha256": "b77eaec2a29baa630b9127e3f1d2fffa9f84add4abe62901172844c5526799b8",
+      "width": 512,
+      "height": 87
+    },
+    "airjoule-news": {
+      "file": "airjoule-news.png",
+      "url": "https://ml.globenewswire.com/Resource/Download/0dc26aaf-6439-4845-8414-acd9eb675a8a?size=2",
+      "officialPage": "https://airjouletech.com/newsroom/",
+      "provenance": "AirJoule Technologies Corporation corporate logo supplied with its GlobeNewswire releases.",
+      "retrievedAt": "2026-12-11",
+      "bytes": 42369,
+      "mime": "image/png",
+      "sha256": "920fa0a234ceae602461406f65e19edd560761825fa7ce06ffd1eae3d8fdcc1e",
+      "width": 300,
+      "height": 103
+    },
+    "jtc-singapore": {
+      "file": "jtc-singapore.png",
+      "url": "https://www.jtc.gov.sg/-/media/project/jtc-cx/corpweb/_components/header/favicon.png",
+      "officialPage": "https://www.jtc.gov.sg/about-jtc/news-and-stories",
+      "provenance": "Official publisher website identity.",
+      "retrievedAt": "2026-12-11",
+      "bytes": 1953,
+      "mime": "image/png",
+      "sha256": "f9f2b6666cb3969e1f4a4d934ee73cb564fa634c445f16da5663c75f0aadeaa3",
+      "width": 64,
+      "height": 64
+    },
+    "boc-procurement": {
+      "file": "boc-procurement.png",
+      "url": "https://www.boc.cn/images/boc2013_logo.png",
+      "officialPage": "https://www.boc.cn/aboutboc/bi6/",
+      "provenance": "Official publisher website identity.",
+      "retrievedAt": "2026-12-11",
+      "bytes": 5376,
+      "mime": "image/png",
+      "sha256": "df5a9445392bdb1ab116b59c238813c2a867a144fa7ff4604e33067da296fe24",
+      "width": 175,
+      "height": 49
+    },
+    "lingang-administration": {
+      "file": "lingang-administration.png",
+      "url": "https://www.lingang.gov.cn/template/1/lg/public/img/header/shlogo.png",
+      "officialPage": "https://www.lingang.gov.cn/html/website/lg/index/news/list/",
+      "provenance": "Official publisher website identity.",
+      "retrievedAt": "2026-12-11",
+      "bytes": 52680,
+      "mime": "image/png",
+      "sha256": "4c533572c29facfc435a85254c3d29f61a5132cf2b7dcded164705438ae7f4fb",
+      "width": 166,
+      "height": 154
     }
   },
   "missing": [],
-  "lastUpdatedAt": "2026-12-10"
+  "lastUpdatedAt": "2026-12-11"
 }
