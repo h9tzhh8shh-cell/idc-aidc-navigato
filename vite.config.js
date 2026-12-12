@@ -46,6 +46,31 @@ export default defineConfig({
   },
   plugins: [
     writeVersionPlugin(),
+    {
+      name: "navigator-browser-data",
+      enforce: "pre",
+      transform(raw, id) {
+        const [filename, query] = id.split("?");
+        if (!filename.endsWith("/public/assets/catalog.json")) return;
+        const data = JSON.parse(raw);
+        if (query === "issues") return JSON.stringify(data.discovery.issues);
+        // Keep audit trails in the canonical file. Only the reader needs full issues.
+        data.discovery.issues = data.discovery.issues.map(
+          ({ id, kind, date, periodStart, periodEnd, partial, generatedAt }) =>
+            ({ id, kind, date, periodStart, periodEnd, partial, generatedAt }),
+        );
+        for (const batch of data.changeBatches) {
+          delete batch.checks;
+          for (const change of batch.changes) delete change.note;
+        }
+        for (const event of data.events) if (event.review) delete event.review.checks;
+        for (const company of data.companies) {
+          const review = company.disclosureReview;
+          if (review?.checks) review.checks = review.checks.map(({ channel }) => ({ channel }));
+        }
+        return JSON.stringify(data);
+      },
+    },
     // Custom plugin to serve dummy-data JSON files without sourcemap injection
     {
       name: "dummy-data-json-handler",

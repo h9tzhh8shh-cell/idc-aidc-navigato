@@ -8,19 +8,21 @@ export const smmPriceReportId = prices.reportId;
 
 function PriceRange({ quote, scale }) {
   const x = value => 18 + (value - scale[0]) / (scale[1] - scale[0]) * 344;
-  const ticks = Array.from({ length: 4 }, (_, i) => scale[0] + i);
-  return <svg className="smm-range" viewBox="0 0 380 70" role="img" aria-label={`价格区间 ${quote.low.toFixed(2)} 至 ${quote.high.toFixed(2)}，均价 ${quote.mean.toFixed(2)} 元每卡时`}>
+  const ticks = Array.from({ length: 4 }, (_, i) => scale[0] + i*(scale[1]-scale[0])/3);
+  return <div className="range-box">
+    <div className="quote-bounds"><span>最低 <b>{quote.low.toFixed(2)}</b></span><span>最高 <b>{quote.high.toFixed(2)}</b></span></div>
+    <svg className="smm-range" viewBox="0 18 380 48" role="img" aria-label={`价格区间 ${quote.low.toFixed(2)} 至 ${quote.high.toFixed(2)}，均价 ${quote.mean.toFixed(2)} 元每卡时`}>
     <line className="smm-axis" x1="18" x2="362" y1="35" y2="35" />
     {ticks.map(value => <g key={value}><line className="smm-axis" x1={x(value)} x2={x(value)} y1="30" y2="40" /><text className="smm-tick" x={x(value)} y="59">{value}</text></g>)}
     <line className="smm-interval" x1={x(quote.low)} x2={x(quote.high)} y1="35" y2="35" />
     <circle className="smm-mean-dot" cx={x(quote.mean)} cy="35" r="5.5" />
-    {[quote.low, quote.mean, quote.high].map((value, i) => <text className="smm-point-label" key={i} x={x(value)} y="17">{value.toFixed(2)}</text>)}
-  </svg>;
+    </svg>
+  </div>;
 }
 
-function PriceBoard({ titleId, onClose }) {
+export function PriceBoard({ titleId, onClose }) {
   return <>
-    <header className="smm-board-header"><div><h3 id={titleId}><IconChartBar size={23} aria-hidden="true" />SMM 算力租赁价格</h3><p>来源：SMM · 人工核对<span>原站发布：{prices.sourceCadence}</span></p></div><div className="smm-board-actions"><a href={prices.sourceUrl} target="_blank" rel="noopener noreferrer">访问原站<IconArrowUpRight size={17} aria-hidden="true" /></a><button className="icon-button" aria-label="关闭算力行情看板" onClick={onClose}><IconX size={19} /></button></div></header>
+    <header className="smm-board-header"><div><h3 id={titleId}><IconChartBar size={23} aria-hidden="true" />SMM 算力租赁价格</h3><p>来源：SMM · 人工核对<span>原站发布：{prices.sourceCadence}</span></p></div><div className="smm-board-actions"><a href={prices.sourceUrl} target="_blank" rel="noopener noreferrer">访问原站<IconArrowUpRight size={17} aria-hidden="true" /></a>{onClose && <button className="icon-button" aria-label="关闭算力行情看板" onClick={onClose}><IconX size={19} /></button>}</div></header>
     <div className="smm-groups">{prices.groups.map(group => <section className="smm-group" key={group.model} aria-label={group.model}>
       <div className="smm-group-heading"><h4>{group.model}</h4><span className={`smm-price-type ${group.type === '零售价' ? 'retail' : ''}`}>{group.type}</span></div>
       {group.quotes.map(quote => {

@@ -3,16 +3,21 @@ import { kindLabels, SEA_REGIONS } from './domain/catalog.js';
 import { companyRegistry, companySearchTerms, companyMatchesQuery, trackedCompanies } from './domain/company-research.js';
 
 export const DOMESTIC_REGIONS = ['中国', '中国香港'];
-export const FOREIGN_REGIONS = [...SEA_REGIONS, '东南亚', '美国', '北美', '欧洲', '拉丁美洲'];
+const regionOptions = ids=>ids.map(id=>({id,label:id}));
+const canonicalRegion = region=>region==='印度尼西亚' ? '印尼' : region;
 export const REGION_TREE = [
-  { id: '全球', label: '全球' },
-  { id: '北美', label: '北美', children: [{id:'美国',label:'美国'}] },
-  { id: '欧洲', label: '欧洲' },
-  { id: '亚太', label: '亚太', children: [
-    ...DOMESTIC_REGIONS.map(id => ({ id, label: id })),
-    { id: '东南亚', label: '东南亚', children: SEA_REGIONS.map(id => ({ id, label: id })) },
-  ] },
-  { id: '拉丁美洲', label: '拉丁美洲' },
+  {id:'全球',label:'全球'},
+  {id:'亚太',label:'亚太',children:[
+    ...regionOptions([...DOMESTIC_REGIONS,'中国台湾']),
+    {id:'东南亚',label:'东南亚',children:regionOptions(SEA_REGIONS)},
+    ...regionOptions(['日本','韩国','印度','澳大利亚','新西兰']),
+  ]},
+  {id:'北美',label:'北美',children:regionOptions(['美国','加拿大'])},
+  {id:'欧洲',label:'欧洲',children:regionOptions(['欧盟','英国','法国','德国','荷兰','比利时','西班牙','葡萄牙','瑞典','挪威','芬兰','希腊'])},
+  {id:'拉丁美洲',label:'拉丁美洲',children:regionOptions(['巴西','智利','巴拉圭'])},
+  {id:'中东',label:'中东',children:regionOptions(['沙特阿拉伯','阿联酋','阿曼','以色列'])},
+  {id:'非洲',label:'非洲',children:regionOptions(['埃及'])},
+  ...regionOptions(['土耳其','格鲁吉亚','俄罗斯','海外']),
 ];
 
 // The maintained catalog owns the business categories; labels are never inferred.
@@ -26,6 +31,7 @@ const termsOf = q => String(q || '').trim().toLocaleLowerCase().split(/\s+/).fil
 const includesAll = (text, terms) => terms.every(term => text.toLocaleLowerCase().includes(term));
 const flattenRegions = nodes => nodes.flatMap(node => [node.id, ...flattenRegions(node.children || [])]);
 const regionIds = flattenRegions(REGION_TREE);
+export const FOREIGN_REGIONS = regionIds.filter(id=>![...DOMESTIC_REGIONS,'全球','亚太','中国台湾'].includes(id));
 const regionCoverage = new Map();
 function indexRegions(nodes) {
   nodes.forEach(node => {
@@ -37,6 +43,8 @@ indexRegions(REGION_TREE);
 
 const allowed = {
   topics: TOPICS.map(topic => topic.id),
+  sourceTypes: Object.keys(catalog.labelMaps.sourceType),
+  sourceIds: catalog.sources.map(source => source.id),
   regions: regionIds,
   types: INFO_TYPES.map(type => type.id),
   access: ['free', 'registration', 'mixed', 'paid', 'unknown'],
@@ -62,6 +70,7 @@ export function dateRange(window, asOf) {
 }
 export function matchesPublishedDate(report, filters, today = beijingToday()) {
   if (report.publishedAt && (!validDay(report.publishedAt) || report.publishedAt > today)) return false;
+  if (filters.dateWindow === 'day') return report.publishedAt === filters.asOf;
   if (filters.dateWindow === 'unknown') return report.publishedAt === null;
   const range = dateRange(filters.dateWindow, filters.asOf);
   return !range || Boolean(report.publishedAt && report.publishedAt >= range.from && report.publishedAt <= range.through);
@@ -73,18 +82,19 @@ export function normalizeFilters(filters = {}, view = 'sources') {
     sort: ['relevance', 'name', 'verified', 'published'].includes(filters.sort) ? filters.sort : 'relevance',
     scope: scopes.includes(filters.scope) ? filters.scope : 'all',
     showReference: filters.showReference === true,
-    dateWindow: ['7','30','unknown'].includes(filters.dateWindow) ? filters.dateWindow : 'all',
+    dateWindow: ['day','7','30','unknown'].includes(filters.dateWindow) ? filters.dateWindow : 'all',
     asOf: null,
     readingMode: filters.readingMode === 'batches' ? 'batches' : 'original',
     batchId: /^[a-z0-9]+(?:-[a-z0-9]+)*$/.test(filters.batchId || '') ? filters.batchId : null,
   };
-  if (['7','30'].includes(clean.dateWindow)) {
+  if (['day','7','30'].includes(clean.dateWindow)) {
     if (validDay(filters.asOf) && filters.asOf <= beijingToday()) clean.asOf = filters.asOf;
     else clean.dateWindow = 'all';
   }
   for (const [key, values] of Object.entries(allowed)) {
     const selected = Array.isArray(filters[key]) ? filters[key] : [];
-    const mapped = key === 'topics' ? selected.flatMap(value => oldTopics[value] || [value]) : selected;
+    const mapped = key === 'topics' ? selected.flatMap(value => oldTopics[value] || [value])
+      : key === 'regions' ? selected.map(canonicalRegion) : selected;
     clean[key] = unique(mapped.filter(value => values.includes(value)));
   }
   clean.regions = clean.regions.filter(region => !clean.regions.some(parent => parent !== region && regionCoverage.get(parent)?.has(region)));
@@ -109,12 +119,12 @@ export function isVisible(item, filters = {}) {
 export function matchesRegion(recordedRegions = [], selectedRegions = []) {
   if (!selectedRegions.length) return true;
   return selectedRegions.some(selected => recordedRegions.some(region =>
-    region === selected || regionCoverage.get(selected)?.has(region)
+    canonicalRegion(region) === canonicalRegion(selected) || regionCoverage.get(selected)?.has(canonicalRegion(region))
   ));
 }
 
 function matchesScope(regions = [], scope = 'all') {
-  return scope === 'all' || regions.some(region => (scope === 'domestic' ? DOMESTIC_REGIONS : scope === 'overseas' ? FOREIGN_REGIONS : SEA_REGIONS).includes(region));
+  return scope === 'all' || regions.some(region => (scope === 'domestic' ? DOMESTIC_REGIONS : scope === 'overseas' ? FOREIGN_REGIONS : SEA_REGIONS).includes(canonicalRegion(region)));
 }
 const matchesAny = (values = [], selected = []) => !selected.length || selected.some(value => values.includes(value));
 
@@ -158,8 +168,13 @@ function reportText(report, source) {
 
 export function decorateSources(data) {
   const companyLookup = Object.fromEntries(companyRegistry(data).map(company => [company.id, company]));
+  const reportsBySource = new Map();
+  for (const report of data.reports) {
+    if (!reportsBySource.has(report.sourceId)) reportsBySource.set(report.sourceId, []);
+    reportsBySource.get(report.sourceId).push(report);
+  }
   return data.sources.map(source => {
-    const relatedReports = data.reports.filter(report => report.sourceId === source.id);
+    const relatedReports = reportsBySource.get(source.id) || [];
     return {
       ...source,
       types: unique(relatedReports.filter(report => isVisible(report)).map(report => report.kind)),
@@ -171,8 +186,13 @@ export function decorateSources(data) {
   });
 }
 
+function matchesPublisher(source, filters) {
+  return (!filters.sourceTypes.length || filters.sourceTypes.includes(source.sourceType)) &&
+    (!filters.sourceIds.length || filters.sourceIds.includes(source.id));
+}
+
 function matchesReport(report, source, filters) {
-  return isVisible(report, filters) &&
+  return matchesPublisher(source, filters) && isVisible(report, filters) &&
     matchesPublishedDate(report, filters, filters.today) &&
     matchesAny([report.primaryCategoryId], filters.topics) &&
     (!filters.subcategory || report.primarySubcategoryId === filters.subcategory) &&
@@ -219,7 +239,7 @@ export function filterSources(sources, filters = {}) {
   const clean = matchFilters({ ...filters, dateWindow: 'all', asOf: null });
   const seen = new Set();
   return sortItems(sources.filter(source => {
-    if (seen.has(source.id) || !isVisible(source, clean)) return false;
+    if (seen.has(source.id) || !isVisible(source, clean) || !matchesPublisher(source, clean)) return false;
     seen.add(source.id);
     return matchesSource(source, clean) || (source.relatedReports || []).some(report => matchesReport(report, source, clean));
   }), clean);
@@ -287,7 +307,7 @@ export function groupReportsByRegion(reports) {
     seen.add(report.id);
     const regions = report.regions || [];
     const group = regions.length && regions.every(region => DOMESTIC_REGIONS.includes(region)) ? 0
-      : regions.length && regions.every(region => SEA_REGIONS.includes(region)) ? 1 : 2;
+      : regions.length && regions.every(region => SEA_REGIONS.includes(canonicalRegion(region))) ? 1 : 2;
     groups[group].items.push(report);
   }
   return groups.filter(group => group.items.length);
@@ -312,7 +332,7 @@ export function getMatchReason(source, q, filters = {}) {
 export function getReportMatchReason(report, source, q) {
   const terms = termsOf(q);
   if (!terms.length) return null;
-  const visible = textOf([report.title, report.summary, report.dataPeriod, report.stage, report.regions || [], source.name]);
+  const visible = textOf([report.title, report.summary, report.dataPeriod, report.stage, report.regions || [], source.name, source.organization, report.originalPublisher]);
   if (includesAll(visible, terms)) return null;
   const tags = (report.tags || []).filter(tag => terms.some(term => tag.toLocaleLowerCase().includes(term)));
   if (tags.length) return { label: '主题标签匹配', text: tags.join(' · ') };
@@ -341,7 +361,7 @@ export function writeQuery(filters, view = 'sources', selectedId = null, navigat
   }
   for (const key of ['company', 'event']) if (navigation[key] && /^[a-z0-9][a-z0-9-]{0,100}$/.test(navigation[key])) params.set(key, navigation[key]);
   if (['90','30','2026-h1'].includes(navigation.companyRange)) params.set('companyRange', navigation.companyRange);
-  if (navigation.companyTab === 'media') params.set('companyTab', 'media');
+  if (['media','compare'].includes(navigation.companyTab)) params.set('companyTab', navigation.companyTab);
   if (navigation.listedMode === 'sources') params.set('listedMode', 'sources');
   if (['acquisition','capital','contract','risk','project','technology'].includes(navigation.eventType)) params.set('eventType',navigation.eventType);
   if (navigation.returnQuery && navigation.returnQuery.length < 4000) params.set('return',navigation.returnQuery);
@@ -368,14 +388,14 @@ export function readQuery(search = '') {
   const state = { filters: normalizeFilters(filters, view), view, selectedId };
   const notice = subcategoryNotice(filters, view);
   if (notice) state.notice = notice;
-  if ((params.has('dateWindow') && !['all','7','30','unknown'].includes(params.get('dateWindow'))) ||
-      (['7','30'].includes(filters.dateWindow) && state.filters.dateWindow === 'all') ||
+  if ((params.has('dateWindow') && !['all','day','7','30','unknown'].includes(params.get('dateWindow'))) ||
+      (['day','7','30'].includes(filters.dateWindow) && state.filters.dateWindow === 'all') ||
       (params.has('asOf') && (!validDay(params.get('asOf')) || params.get('asOf') > beijingToday()))) state.notice = '日期条件无效，已恢复全部时间。';
   if (params.has('company') || params.has('event') || params.has('listedMode') || params.has('return') || params.has('eventType') || params.has('discover') || params.has('issue') || params.has('report')) {
     state.navigation = {};
     for (const key of ['company', 'event']) if (params.has(key)) state.navigation[key] = /^[a-z0-9][a-z0-9-]{0,100}$/.test(params.get(key)) ? params.get(key) : 'invalid-record';
     if (['2026','90','30','2026-h1'].includes(params.get('companyRange'))) state.navigation.companyRange=params.get('companyRange');
-    if (params.get('companyTab') === 'media') state.navigation.companyTab = 'media';
+    if (['media','compare'].includes(params.get('companyTab'))) state.navigation.companyTab = params.get('companyTab');
     if (params.get('listedMode') === 'sources') state.navigation.listedMode = 'sources';
     if (['acquisition','capital','contract','risk','project','technology'].includes(params.get('eventType'))) state.navigation.eventType=params.get('eventType');
     if (params.get('return') && params.get('return').length < 4000) state.navigation.returnQuery=params.get('return');

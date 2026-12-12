@@ -1,5 +1,5 @@
 import { isVerifiedMilestone } from './catalog.js';
-import { latestFinancial } from './financial.js';
+import { baseAmount, latestFinancial } from './financial.js';
 
 export const dashboardTypes = { project: '项目建设', contract: '客户合作', acquisition: '投资并购', technology: '技术升级', capital: '融资与资产', risk: '监管事项' };
 
@@ -35,6 +35,21 @@ export function companyHighlights(actions, limit = 8) {
 
 export function companyFinancialAt(data, companyId, date) {
   return latestFinancial({ reports: data.reports.filter(report => report.publishedAt && report.publishedAt <= date && (!report.financial || report.financial.period.end <= date)) }, companyId).report;
+}
+
+// Compare like reporting periods only, also when a newer release exists for a peer.
+export function comparablePeers(data, companies, selected, through, field) {
+  if (!selected) return [];
+  const { period, [field]: benchmark } = selected.financial;
+  const eligible = data.reports.filter(({financial:f}) => f?.status==='verified' &&
+    f.period.type===period.type && f.period.start===period.start && f.period.end===period.end &&
+    f.period.basis===period.basis && f[field].currency===benchmark.currency);
+  return companies.flatMap(company=>{
+    const report = companyFinancialAt({reports:eligible},company.id,through);
+    if (!report) return [];
+    const metric = report.financial[field];
+    return [{company,report,metric,value:baseAmount(metric)}];
+  }).sort((a,b)=>b.value-a.value);
 }
 
 export function companyMediaRange(today = new Date().toLocaleDateString('en-CA', { timeZone: 'Asia/Shanghai' }), selectedRange) {

@@ -1,115 +1,128 @@
-import { useEffect, useLayoutEffect, useMemo, useRef, useState } from 'react';
-import { createPortal } from 'react-dom';
-import { IconChevronDown, IconX } from '@tabler/icons-react';
+import { useMemo, useState } from 'react';
+import { IconAdjustmentsHorizontal, IconChevronDown, IconX } from '@tabler/icons-react';
+import { CheckOption, Facet } from './components.jsx';
+import { Drawer } from './library.jsx';
+import { REGION_TREE, TOPICS, INFO_TYPES, SUBCATEGORIES, normalizeFilters, subcategoryCounts, dateRange, beijingToday } from './catalog.js';
+import { sourceKinds, documentKinds, matchesKinds, sourceName } from './domain/source-browser.js';
 import data from '../public/assets/catalog.json';
-import { TOPICS, SUBCATEGORIES, INFO_TYPES } from './catalog.js';
-import { CheckOption } from './components.jsx';
-import { companyRegistry } from './domain/company-research.js';
 
-export function HorizontalFilters({ filters, update, toggle, getSubCounts, regionOptions, companyId, reportsView }) {
-  const [open, setOpen] = useState(null);
-  const subCounts = useMemo(() => open === 'subcategory' ? getSubCounts() : {}, [open, getSubCounts]);
-  const panel = useRef(null);
-  const trigger = useRef(null);
-  const activeTopic = filters.topics.length === 1 ? TOPICS.find(topic => topic.id === filters.topics[0]) : null;
-  const children = SUBCATEGORIES.filter(sub => sub.parentCategoryId === activeTopic?.id);
-  const labels = { regions: '覆盖地区', types: '信息类型', companies: '关联公司', access: '获取条件', frequency: '更新频率', rules: '筛选规则', subcategory: activeTopic?.label };
-
-  function close(restoreFocus = false) {
-    setOpen(null);
-    if (restoreFocus && trigger.current?.isConnected) trigger.current.focus();
+const labels = {
+  sourceTypes: '来源类型', sourceIds:'指定来源', topics: '研究方向', regions: '覆盖地区', types:'信息类型',
+  companies:'关联公司', access:'获取条件', frequency:'更新频率'
+};
+const names = items => Object.fromEntries(items.map(x => [x.id,x.label || x.name]));
+const options = {
+  sourceTypes:Object.fromEntries(sourceKinds), sourceIds:Object.fromEntries(data.sources.filter(s=>s.visibility==='active').map(s=>[s.id,sourceName(s)])),
+  topics:names(TOPICS.filter(t=>t.id!=='listed-companies')), types:names(INFO_TYPES), companies:names(data.companies),
+  access:data.labelMaps.access, frequency:data.labelMaps.frequency, subcategory:names(SUBCATEGORIES)
+};
+const regions = new Map();
+function index(nodes, parents = []) {
+  for (const node of nodes) {
+    regions.set(node.id,{...node,parents});
+    if (node.children) index(node.children,[...parents,node.id]);
   }
-  function openPanel(key, event) {
-    trigger.current = event.currentTarget;
-    setOpen(previous => previous === key ? null : key);
+}
+index(REGION_TREE);
+const leaves = node => node.children ? node.children.flatMap(leaves) : [node.id];
+const toggle = (ids, id) => ids.includes(id) ? ids.filter(i=>i!==id) : [...ids,id];
+
+function Filters({ initial, view, onChange, onClose, previewCount, reportsView }) {
+  const [filters, setFilters] = useState(initial);
+  const [companyText, setCompanyText] = useState('');
+  const [sourceText, setSourceText]=useState('');
+  const matches=useMemo(()=>previewCount(filters),[filters,previewCount]);
+  function change(values) { setFilters(normalizeFilters({...filters,...values},view)); }
+  function region(node) {
+    const parent = regions.get(node.id).parents.find(id=>filters.regions.includes(id));
+    function select() {
+      if (parent) {
+        const excluded = leaves(node);
+        change({regions:[...filters.regions.filter(r=>r!==parent), ...leaves(regions.get(parent)).filter(r=>!excluded.includes(r))]});
+      } else change({regions:toggle(filters.regions,node.id)});
+    }
+    return <div key={node.id}>
+      <CheckOption label={node.label} checked={Boolean(parent)||filters.regions.includes(node.id)} onChange={select}/>
+      {node.children && <div className="children">{node.children.map(region)}</div>}
+    </div>;
   }
-  useEffect(() => {
-    if (open === 'subcategory' && (!activeTopic || !children.length)) setOpen(null);
-  }, [open, activeTopic?.id, children.length]);
-
-  useLayoutEffect(() => {
-    if (!open || !panel.current) return;
-    function position() {
-      if (window.innerWidth <= 800 || !trigger.current?.isConnected) { setOpen(null); return; }
-      const anchor = trigger.current.getBoundingClientRect();
-      const menu = panel.current;
-      if (!menu) return;
-      menu.style.maxHeight = `${Math.min(440, window.innerHeight - 32)}px`;
-      const menuHeight = menu.offsetHeight;
-      const above = anchor.bottom + 8 + menuHeight > window.innerHeight - 16 && anchor.top - 8 >= menuHeight;
-      const top = above ? anchor.top - 8 - menuHeight : anchor.bottom + 8;
-      menu.style.top = `${Math.max(16, top)}px`;
-      menu.style.left = `${Math.max(16, Math.min(anchor.left, window.innerWidth - menu.offsetWidth - 16))}px`;
-      menu.style.maxHeight = `${Math.min(440, window.innerHeight - Math.max(16, top) - 16)}px`;
-    }
-    function outside(event) {
-      if (!panel.current?.contains(event.target) && !trigger.current?.contains(event.target)) close();
-    }
-    function escape(event) {
-      if (event.key === 'Escape') { event.preventDefault(); close(true); }
-    }
-    position();
-    panel.current.querySelector('input, summary, button')?.focus({ preventScroll: true });
-    const observer = new ResizeObserver(position);
-    observer.observe(panel.current);
-    window.addEventListener('resize', position);
-    document.addEventListener('scroll', position, true);
-    document.addEventListener('pointerdown', outside);
-    document.addEventListener('keydown', escape);
-    return () => {
-      observer.disconnect();
-      window.removeEventListener('resize', position);
-      document.removeEventListener('scroll', position, true);
-      document.removeEventListener('pointerdown', outside);
-      document.removeEventListener('keydown', escape);
-    };
-  }, [open]);
-
-  function leavePanel(event) {
-    if (event.key !== 'Tab') return;
-    const controls = [...panel.current.querySelectorAll('input, button, summary, a[href]')].filter(el => !el.disabled && el.getClientRects().length);
-    if (event.shiftKey && document.activeElement === controls[0]) { event.preventDefault(); close(true); }
-    else if (!event.shiftKey && document.activeElement === controls.at(-1)) {
-      event.preventDefault();
-      const pageControls = [...document.querySelectorAll('button, input, select, a[href], summary')].filter(el => !panel.current.contains(el) && !el.disabled && el.getClientRects().length);
-      const next = pageControls[pageControls.indexOf(trigger.current) + 1];
-      close(); (next || trigger.current)?.focus();
-    }
+  function apply() { onChange(filters); onClose(); }
+  function clear() {
+    change({sourceTypes:[],sourceIds:[],topics:[],subcategory:null,regions:[],types:[],companies:[],access:[],frequency:[],showReference:false,scope:initial.scope});
+    setCompanyText('');setSourceText('');
   }
-  const listOptions = key => {
-    const options = key === 'types' ? INFO_TYPES.map(item => [item.id, item.label])
-      : key === 'companies' ? companyRegistry(data).map(company => [company.id, company.name])
-      : Object.entries(data.labelMaps[key]);
-    return options.map(([id, label]) => <CheckOption key={id} label={label} checked={filters[key].includes(id)} onChange={() => toggle(key, id)} />);
-  };
-  const panelBody = open === 'subcategory' ? <div className="directory-sub-options" role="radiogroup" aria-label={`${activeTopic?.label}子方向`}>
-    <label className={!filters.subcategory ? 'selected' : ''}><input type="radio" name="horizontal-subcategory" checked={!filters.subcategory} onChange={() => { update({ subcategory: null }); close(true); }} /><span>全部子方向</span></label>
-    {children.map(sub => <label className={filters.subcategory === sub.id ? 'selected' : ''} key={sub.id}><input type="radio" name="horizontal-subcategory" checked={filters.subcategory === sub.id} onChange={() => { update({ subcategory: sub.id }); close(true); }} /><span>{sub.name}</span><small>{subCounts[sub.id]}</small></label>)}
-  </div> : open === 'regions' ? regionOptions : open === 'rules' ? <div className="directory-rules">
-    <p>父级包含已列子地区；全球、亚太等概览标签不自动代表具体国家。来源按覆盖地区筛选，资料按自身涉及地区筛选。</p>
-    <p>同维条件取并集（OR），跨维条件同时满足（AND）。类型和获取条件按实际资料判断，频率表示来源发布节奏；来源目录不使用原文日期窗口。</p>
-    <p>单一研究方向可细分；多方向联合检索暂不细分，已选子方向会清除。</p>
-  </div> : open ? listOptions(open) : null;
-
-  return <div className="directory-filters" aria-label={reportsView ? '资料筛选' : '来源目录筛选'}>
-    <div className="directory-topics" role="group" aria-label="研究方向">
-      <span className="directory-filter-label">研究方向</span>
-      {TOPICS.filter(topic => topic.id !== 'listed-companies').map(topic => <div className={`directory-topic ${filters.topics.includes(topic.id) ? 'is-selected' : ''}`} key={topic.id}>
-        <CheckOption label={topic.label} checked={filters.topics.includes(topic.id)} onChange={() => toggle('topics', topic.id)} />
-        {activeTopic?.id === topic.id && children.length > 0 && <button className="directory-topic-arrow" aria-label={`${open === 'subcategory' ? '收起' : '展开'}${topic.label}子方向`} aria-expanded={open === 'subcategory'} aria-controls={open === 'subcategory' ? 'directory-filter-panel' : undefined} onClick={event => openPanel('subcategory', event)}><IconChevronDown size={16} aria-hidden="true" /></button>}
-      </div>)}
+  return <Drawer title="组合筛选" onClose={onClose} className="filter-drawer">
+    <div className="filter-scroll">
+      <p className="time-caption">同组可多选，不同组的条件需同时满足。</p>
+      <Facet title="覆盖地区" initialOpen={filters.regions.length>0}>{(view.startsWith('southeast') ? regions.get('东南亚').children : REGION_TREE).map(region)}</Facet>
+      {['sourceTypes','sourceIds','types','topics','companies','access','frequency'].map(field=>
+        <Facet title={labels[field]+(filters[field].length ? '（'+filters[field].length+'）':'')} key={field}
+          initialOpen={['sourceTypes','types'].includes(field)||(field!=='sourceIds'&&filters[field].length>0)}>
+          {field==='sourceIds' && <input type="search" value={sourceText} aria-label="筛选来源名称" placeholder="搜媒体、机构或企业" onChange={e=>setSourceText(e.target.value)}/>}
+          {field === 'companies' && <input type="search" value={companyText} aria-label="筛选公司名称" placeholder="查找公司" onChange={e=>setCompanyText(e.target.value)}/>}
+          {Object.entries(options[field]).filter(([,label])=>(field!=='companies' && field!=='sourceIds') || label.toLowerCase().includes((field==='companies'?companyText:sourceText).trim().toLowerCase())).map(([id,label])=>
+            <CheckOption key={id} label={label} checked={filters[field].includes(id)} onChange={()=>change({[field]:toggle(filters[field],id)})}/>)}
+        </Facet>)}
+      <CheckOption label="包含补充参考资料" checked={filters.showReference} onChange={()=>change({showReference:!filters.showReference})}/>
     </div>
-    <div className="directory-secondary">
-      {['regions', 'types', 'companies', 'access', 'frequency'].filter(key => key !== 'companies' || !companyId).map(key => <button key={key} className={`directory-filter-trigger ${filters[key].length ? 'has-selection' : ''}`} aria-expanded={open === key} aria-controls={open === key ? 'directory-filter-panel' : undefined} onClick={event => openPanel(key, event)}>
-        <span>{labels[key]}</span><span className="directory-filter-value">{filters[key].length || ''}</span><IconChevronDown size={14} aria-hidden="true" />
-      </button>)}
-      <CheckOption label="补充参考" checked={filters.showReference} onChange={() => update({ showReference: !filters.showReference })} />
-      <button className="text-link directory-rules-trigger" aria-expanded={open === 'rules'} aria-controls={open === 'rules' ? 'directory-filter-panel' : undefined} onClick={event => openPanel('rules', event)}>筛选规则<IconChevronDown size={14} aria-hidden="true" /></button>
+    <div className="filter-actions"><button className="button secondary" onClick={clear}>重置面板</button><button className="button primary" onClick={apply}>查看 {matches} {reportsView?'篇资料':'个来源'}</button></div>
+  </Drawer>;
+}
+
+export function HorizontalFilters({ filters, view, update, sources, catalog, reportsView, reset, previewCount, showTime, kindTabs, children }) {
+  const [open, setOpen] = useState(false);
+  const subs = useMemo(()=>filters.topics.length!==1?[]:SUBCATEGORIES.filter(sub=>sub.parentCategoryId===filters.topics[0]),[filters]);
+  const counts = useMemo(()=>subs.length ? subcategoryCounts(catalog,sources,filters,reportsView,subs) : {},[subs,catalog,sources,filters,reportsView]);
+  const named = filters.sourceIds;
+  const fields=['sourceTypes','types','regions','companies','access','frequency','topics'].filter(field=>{
+    if (field==='types' && kindTabs && documentKinds.some(([,kinds])=>matchesKinds(filters.types,kinds))) return false;
+    if (field==='sourceTypes' && !reportsView && filters.sourceTypes.length===1) return false;
+    return true;
+  });
+  const chips = fields.flatMap(field=>filters[field].map(id=>({
+    name:options[field]?.[id]||id, remove:{[field]:toggle(filters[field],id)}
+  })));
+  if (filters.showReference) chips.push({name:'补充参考',remove:{showReference:false}});
+  const advanced = chips.length;
+  if (filters.q) chips.unshift({name:'“'+filters.q+'”',remove:{q:''}});
+  if (named.length>4) chips.unshift({name:'已选 '+named.length+' 个来源',remove:{sourceIds:[]}});
+  else chips.unshift(...named.map(id=>({name:options.sourceIds[id]||id,remove:{sourceIds:toggle(named,id)}})));
+  return <div className="filters">
+    <div className="filter-line">
+      {children}
+      <div className="filter-fields">
+        <label className="picker topic-picker">
+          <select aria-label="研究方向" value={filters.topics.length>1?'many':filters.topics[0]||''}
+            onChange={event=>update({topics:event.target.value?[event.target.value]:[],subcategory:null})}>
+            <option value="">全部方向</option>
+            {filters.topics.length>1 && <option value="many" disabled>多个方向</option>}
+            {TOPICS.filter(t=>t.id!=='listed-companies'||filters.topics.includes(t.id)).map(t=><option key={t.id} value={t.id}>{t.label}</option>)}
+          </select><IconChevronDown size={14}/>
+        </label>
+        {showTime && <label className="picker time-picker">
+          <select aria-label="原文发布时间" value={filters.dateWindow} onChange={event=>{
+            const value=event.target.value;
+            update({dateWindow:value,asOf:value==='day'?catalog.maintainedAt:['7','30'].includes(value)?beijingToday():null});
+          }}>
+            <option value="all">全部时间</option><option value="7">近 7 天</option><option value="30">近 30 天</option>
+            <option value="day">指定日期</option><option value="unknown">日期未知</option>
+          </select><IconChevronDown size={14}/>
+        </label>}
+        <button className="open-filter" aria-label="组合筛选" aria-haspopup="dialog" onClick={()=>setOpen(true)}><IconAdjustmentsHorizontal size={16}/><span>筛选</span>{advanced>0 && <b>{advanced}</b>}</button>
+      </div>
     </div>
-    {filters.topics.length > 1 && <p className="directory-multi-note">多方向联合检索 · 暂不细分子方向</p>}
-    {open && createPortal(<div className={`directory-popover ${open === 'regions' ? 'directory-region-popover' : ''}`} id="directory-filter-panel" role="dialog" aria-modal="false" aria-labelledby="directory-panel-title" ref={panel} onKeyDown={leavePanel}>
-      <div className="directory-popover-heading"><strong id="directory-panel-title">{labels[open]}</strong><span>{open === 'subcategory' ? '单选' : open === 'rules' ? '' : '可多选'}</span><button className="icon-button" aria-label="关闭筛选面板" onClick={() => close(true)}><IconX size={18} /></button></div>
-      <div className="directory-popover-body">{panelBody}</div>
-    </div>, document.body)}
+    {subs.length>0 && <div className="subtopics" role="group" aria-label="细分方向">
+      <button aria-pressed={!filters.subcategory} onClick={()=>update({subcategory:null})}>全部细分</button>
+      {subs.map(sub=><button key={sub.id} aria-pressed={filters.subcategory===sub.id} onClick={()=>update({subcategory:sub.id})}>{sub.name} <small>{counts[sub.id]}</small></button>)}
+    </div>}
+    {(chips.length>0 || (showTime && filters.dateWindow!=='all')) && <div className="active-filters">
+      {showTime && filters.dateWindow==='day' && <label className="day-picker">发布日期<input type="date" aria-label="指定发布日期" value={filters.asOf} max={beijingToday()}
+        onChange={event=>{if (event.target.value) update({asOf:event.target.value});}}/></label>}
+      {showTime && dateRange(filters.dateWindow,filters.asOf) && <button className="filter-chip" onClick={()=>update({dateWindow:'all',asOf:null})}>
+        {dateRange(filters.dateWindow,filters.asOf).from} 至 {filters.asOf}<IconX size={14}/></button>}
+      {chips.map(({name,remove},i)=><button className="filter-chip" aria-label={'移除'+name} key={i} onClick={()=>update(remove)}>{name}<IconX size={14}/></button>)}
+      <button className="text-link" onClick={reset}>清空条件</button>
+    </div>}
+    {open && <Filters initial={filters} view={view} onChange={update} onClose={()=>setOpen(false)} previewCount={previewCount} reportsView={reportsView}/>}
   </div>;
 }

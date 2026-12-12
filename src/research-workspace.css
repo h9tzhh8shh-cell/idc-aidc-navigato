@@ -1,18 +1,58 @@
-.research-result-types { display:flex; align-items:center; flex-wrap:wrap; gap:8px; margin:12px 0; }
-.research-result-types button { min-height:36px; padding:7px 16px; border:1px solid #dce5f0; border-radius:6px; background:white; color:#456080; font:inherit; font-size:13px; cursor:pointer; }
-.research-result-types button[aria-pressed="true"] { color:#095ec9; background:#edf5ff; border-color:#9cc4f6; font-weight:650; }
-.research-result-types > span { margin-left:8px; color:#60738c; font-size:12px; }
-.company-search-links { display:flex; flex-wrap:wrap; gap:10px 20px; padding:14px 16px; margin:12px 0; background:#f5f8fc; border-radius:6px; font-size:13px; }
-.company-search-links strong { color:#4b617c; }
-.discovery-search-controls { display:flex; justify-content:space-between; align-items:flex-start; flex-wrap:wrap; gap:12px; margin:14px 0; }
-.discovery-search-controls .sort-control { gap:8px; font-size:13px; }
-.discovery-search-controls .sort-control select { max-width:100%; }
-.retained-date { display:flex; align-items:center; gap:18px; flex-wrap:wrap; color:#60738c; font-size:12px; margin:14px 0; }
-.reading-brief { padding-top:24px !important; }
-@media (max-width:800px) {
-  .research-result-types > span { flex-basis:100%; margin-left:0; line-height:1.7; }
-  .research-result-types button { min-height:44px; }
-  .discovery-search-controls { display:block; }
-  .discovery-search-controls .sort-control { display:flex; margin:14px 0; }
-  .reading-brief { padding-top:16px !important; }
+.insight {padding:20px 22px}
+.insight-head,.insight-head h2,.price-cap,.quote-group h3 {display:flex;align-items:center}
+.insight-head {justify-content:space-between;gap:8px}
+.insight-head h2 {font-size:17px;font-weight:650;gap:8px;white-space:nowrap}
+.insight-head h2 svg {color:var(--blue);width:21px;height:21px;stroke-width:1.9}
+.insight-head .text-link {gap:0;font-size:12px}
+.insight-head>span,.price-cap,.axis-note {font-size:12px;color:var(--muted)}
+.axis-note {font-size:12px;margin-top:12px;line-height:1.6}
+.price-cap {margin:12px 0 10px}
+.quote-group {border-block-start:1px solid var(--line);padding-top:11px}
+.quote-group+.quote-group {margin-top:10px}
+.quote-group h3 {font-size:15px;gap:9px;margin-bottom:3px}
+.quote-group h3 span {font-size:11px;font-weight:500;color:#2958b6;background:#eaf2ff;border-radius:4px;padding:1px 6px}
+.quote-group+.quote-group h3 span {color:#0a7465;background:#e3f7f2}
+.quote-line {display:grid;grid-template-columns:1fr 48px 76px;gap:4px;align-items:center;text-align:right;color:var(--muted);padding:5px 0 7px;width:100%;font-size:13px}
+.quote-line:hover {color:var(--blue)}
+.quote-line b {font-size:15px;color:var(--text);font-weight:600}
+.quote-line>span:first-child {text-align:left}
+.rise {color:#d53144}
+.fall {color:#017558}
+.detail-dialog.market {inset:0;margin:auto;width:min(930px,95%);height:max-content;max-height:92dvh;border-radius:14px}
+.market .detail-header {border:none}
+.market-body {padding:0 26px 24px}
+.market .smm-board-header {position:static;margin:0 0 14px;padding:0 0 14px}
+.market .smm-board-header h3 {font-size:20px;display:flex;gap:8px;align-items:center}
+.market .smm-board-header p {font-size:13px;color:var(--muted);margin-top:6px}
+.market .smm-board-header p span {margin-left:12px}
+.market .smm-group-heading h4 {font-size:18px}
+.market .smm-quote-status {font-size:12px;color:#90550b}
+.market .smm-price {margin:6px 0;display:flex;align-items:baseline;gap:8px}
+.quote-bounds {display:flex;justify-content:space-between;margin-top:12px;font-size:13px;color:#5d7290}
+.quote-bounds b {color:var(--text);font-size:14px}
+.market .smm-quote-source,.market .smm-quote-dates {font-size:12px}
+.market .smm-quote-dates {margin:6px 0}
+.market .smm-quote-dates dd {margin:0}
+.market .smm-quote {padding:14px}
+@media(max-width:1320px) {
+ .insight {padding:17px}
+ .insight-head h2 {font-size:16px;gap:6px}
 }
+
+@media(max-width:540px) {
+ .market-body {padding:0 14px 18px}
+ .market .smm-board-header h3 {font-size:16px}
+ .market .smm-board-header p span {display:block;margin:3px 0}
+}
+
+
+
+.quote-range {grid-column:1/-1;display:flex;align-items:center;gap:9px;font-size:11px;color:var(--muted);line-height:1.25}
+.quote-track {height:4px;flex:1;position:relative;border-radius:2px;background:#eaf0fa}
+.quote-track i,.quote-track b {display:block;position:absolute;border-radius:4px}
+.quote-track i {background:#8eb5ff;height:100%}
+.quote-track b {background:var(--blue);width:8px;height:8px;top:-2px;translate:-50%;box-shadow:0 0 0 1px white}
+.quote-line:hover .quote-track i {background:#598cf2}
+.quote-line>span {min-width:0}
+.quote-group h3 {font-weight:650}
+.price-cap {padding-top:1px}

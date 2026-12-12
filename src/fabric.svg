@@ -1,0 +1,110 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 260" fill="none">
+  <defs>
+    <linearGradient id="cover" x2=".85" y2=".6">
+      <stop stop-color="#2671ff"/><stop offset=".54" stop-color="#174dc9"/><stop offset="1" stop-color="#428dff"/>
+    </linearGradient>
+    <linearGradient id="left">
+      <stop stop-color="#1758d3"/><stop offset=".13" stop-color="#0d399d"/><stop offset=".97" stop-color="#092b83"/><stop offset="1" stop-color="#478dff"/>
+    </linearGradient>
+    <linearGradient id="right">
+      <stop stop-color="#1456da"/><stop offset=".2" stop-color="#0e44b1"/><stop offset="1" stop-color="#031c67"/>
+    </linearGradient>
+    <linearGradient id="aisle">
+      <stop stop-color="#006dff"/><stop offset=".39" stop-color="#2fe8ff"/><stop offset=".66" stop-color="#b6fbff"/><stop offset="1" stop-color="#3374ff"/>
+    </linearGradient>
+    <radialGradient id="aura">
+      <stop stop-color="#31edff" stop-opacity=".85"/><stop offset=".42" stop-color="#00afff" stop-opacity=".35"/><stop offset="1" stop-color="#007eff" stop-opacity="0"/>
+    </radialGradient>
+    <pattern id="floor" width="114" height="56" patternUnits="userSpaceOnUse">
+      <path d="m0 0 114 56M0 56 114 0" stroke="#5c9aff" stroke-opacity=".32" stroke-width=".7"/>
+      <path d="M54 28h6m-3-3v6" stroke="#87c8ff" stroke-opacity=".55"/>
+    </pattern>
+    <pattern id="mesh" width="3" height="3" patternUnits="userSpaceOnUse">
+      <path d="M1 1h1.3" stroke="#0a185e" stroke-width="1.6"/>
+    </pattern>
+    <pattern id="fins" width="4" height="4" patternUnits="userSpaceOnUse">
+      <path d="M2 0v4" stroke="#427aff" stroke-width=".65"/>
+    </pattern>
+    <filter id="bloom" x="-30%" y="-100%" width="160%" height="300%">
+      <feGaussianBlur stdDeviation="3"/>
+    </filter>
+    <path id="slab" d="M0 0 82-41l74 37-82 41Z"/>
+    <g id="board">
+      <rect width="68" height="10.5" rx="1" fill="#061f68" stroke="#628fff" stroke-width=".6"/>
+      <path d="M3 2h42v7H3z" fill="#12348b"/><path d="M3 2h42v7H3z" fill="url(#mesh)"/>
+      <path d="M48 4h2m2 0h2m2 0h2m2 0h4" stroke="#3de9ff" stroke-width="1.7"/>
+      <path d="M48 7h8m3 0h4" stroke="#277aff" stroke-width="1.5"/>
+    </g>
+    <g id="bank">
+      <use href="#board"/><use href="#board" y="12"/><use href="#board" y="24"/>
+      <path d="M3 37h62" stroke="url(#aisle)" stroke-width="1.4"/>
+    </g>
+    <g id="cabinet" stroke-linejoin="round">
+      <use href="#slab" y="137" fill="#03154d" stroke="#2976ff" stroke-width="10"/>
+      <use href="#slab" y="134" stroke="#16ddff" stroke-width="8" filter="url(#bloom)"/>
+      <use href="#slab" y="134" fill="#0b2a80" stroke="#76f4ff" stroke-width="2"/>
+      <use href="#slab" y="129" fill="#0a308f" stroke="#478dff" stroke-width="3"/>
+      <path d="M0 0 74 37v128L0 128Z" fill="url(#left)" stroke="#468dff"/>
+      <path d="M74 37 156-4v128l-82 41Z" fill="url(#right)" stroke="#4285ff"/>
+      <g transform="matrix(1 .5 0 1 3 6)">
+        <use href="#bank"/><use href="#bank" y="40"/><use href="#bank" y="80"/>
+        <path d="M50 16h5m6 12h5m-17 35h8m0 33h7m-14 13h6" stroke="#94ffff" stroke-width="2"/>
+      </g>
+      <g transform="matrix(1 -.5 0 1 76 39)">
+        <rect width="78" height="120" fill="url(#fins)" stroke="#3a75ff"/>
+        <rect x="4" y="4" width="69" height="112" fill="url(#mesh)" opacity=".7"/>
+        <path d="M6 4v112m64 0V4M37 0v120M41 0v120" stroke="#1750c7" stroke-width="1.8"/>
+        <path d="M2 1v115m74-115v115" stroke="#5aa6ff" stroke-width="1.3"/>
+        <path d="M5 11v40m63 39v22" stroke="#25dfff" stroke-width="1.5"/>
+        <path d="M5 11v40m63 39v22" stroke="#25dfff" stroke-width="5" filter="url(#bloom)"/>
+      </g>
+      <use href="#slab" stroke="#83ceff" stroke-width="1.3" fill="url(#cover)"/>
+      <g transform="matrix(1 -.5 1 .5 8 0)">
+        <rect width="74" height="66" rx="1" fill="#2861dd" stroke="#73b9ff"/>
+        <rect x="5" y="5" width="64" height="56" fill="url(#mesh)" opacity=".7"/>
+        <path d="M8 8h58v50H8z" stroke="#3181ff" stroke-width="2"/>
+        <path d="M12 12h11m29 42h10" stroke="#c0feff" stroke-width="2"/>
+      </g>
+      <path d="M0 1 74 38 156-3M74 38v124" stroke="#8fe9ff" stroke-width="1.1"/>
+    </g>
+    <path id="track" d="M-15 195 145 115h96l148 74h72l132-66h54l145 72"/>
+    <path id="circuit" d="M99 258 305 155l113 56h90l97-48h68l125-63"/>
+    <g id="node">
+      <circle r="19" fill="url(#aura)"/>
+      <circle r="3" fill="#d9ffff" stroke="#48e5ff"/>
+    </g>
+    <g id="distant" stroke="#66a8ff" stroke-width=".8" opacity=".64">
+      <path d="M0 0 54-27 97-5 43 22Zm0 0v96l43 22 54-27V-5M43 22v96" fill="#1341a8" fill-opacity=".28"/>
+      <path d="m0 80 43 22 54-27M0 75l43 22 54-27M0 10l43 22 54-27M8 4v93M35 19v86M91-2v95"/>
+    </g>
+  </defs>
+  <rect width="760" height="260" fill="url(#floor)"/>
+  <ellipse cx="470" cy="141" rx="326" ry="195" fill="url(#aura)" opacity=".44"/>
+  <use href="#distant" x="146" y="2" opacity=".3"/><use href="#distant" x="251" y="50" opacity=".68"/>
+  <use href="#distant" x="670" y="-32"/><use href="#distant" x="732" y="7"/>
+  <g stroke="#3d91ff" stroke-width=".95">
+    <use href="#track" y="8"/><use href="#track" y="16"/><use href="#track" y="24"/>
+    <use href="#circuit"/><use href="#circuit" y="7"/><use href="#circuit" y="14"/>
+    <path d="M0 230 202 129V65l161-81M0 71l183 91v57l112 57M262 268l153-76h141l143-71V43l120-60M554 268l82-41h86l98-49M0 21l178 89h77l137-68h95l88-44"/>
+  </g>
+  <g stroke="url(#aisle)" stroke-width="1.6">
+    <use href="#track"/><use href="#circuit" y="21"/>
+    <path d="m128 288 130-65v-69l142-71h70l167-83M529 225l83-41h86l107-54"/>
+  </g>
+  <g stroke="#43eaff" stroke-width="3" filter="url(#bloom)">
+    <use href="#track"/><use href="#circuit" y="21"/>
+  </g>
+  <use href="#node" x="241" y="115"/><use href="#node" x="258" y="223"/>
+  <use href="#node" x="698" y="184"/><use href="#node" x="699" y="43"/>
+  <use href="#node" x="636" y="227"/><use href="#node" x="202" y="65"/>
+  <use href="#cabinet" transform="translate(541 55) scale(.69)" opacity=".85"/>
+  <use href="#cabinet" transform="translate(291 97) scale(.76)"/>
+  <use href="#cabinet" transform="translate(379 49) scale(1.03)"/>
+  <use href="#cabinet" transform="translate(491 121) scale(.78)"/>
+  <g stroke="#7deeff" stroke-width=".9" stroke-dasharray="2 4" opacity=".7">
+    <path d="M347 89V9m200 94V-5m-241 179v78M623 96V12m-204 166v95m170-88v80"/>
+  </g>
+  <path d="M1 218 186 125h42l99 49M290 273l69-34h76l82 41m66-5 126-63h47" stroke="#49ceff" stroke-width="1.4"/>
+  <use href="#node" x="435" y="239"/><use href="#node" x="709" y="212"/>
+  <use href="#node" x="347" y="37"/><use href="#node" x="623" y="67"/>
+</svg>

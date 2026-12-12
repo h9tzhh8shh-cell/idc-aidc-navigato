@@ -49,8 +49,12 @@ export function validateFinancial(f, report, today) {
   if (f.operatingChange!==undefined)text(f.operatingChange,'operatingChange');
   return errors;
 }
+export function baseAmount(metric,value=metric.value) {
+  return value*units[metric.unit];
+}
+
 export function amount(metric,value=metric.value) {
-  const raw=value*units[metric.unit], currency={CNY:'人民币',USD:'美元',HKD:'港元',SGD:'新加坡元',MYR:'林吉特',EUR:'欧元',PHP:'菲律宾比索'}[metric.currency];
+  const raw=baseAmount(metric,value), currency={CNY:'人民币',USD:'美元',HKD:'港元',SGD:'新加坡元',MYR:'林吉特',EUR:'欧元',PHP:'菲律宾比索'}[metric.currency];
   return `${(Math.abs(raw)>=1e8?raw/1e8:raw/1e4).toLocaleString('zh-CN',{minimumFractionDigits:2,maximumFractionDigits:2})}${Math.abs(raw)>=1e8?'亿':'万'}${metric.currency==='CNY'?'元人民币':currency}`;
 }
 export function changeText(m) {
