@@ -9,7 +9,7 @@ import { companyRange, companyDashboardActions, companyFinancialAt, comparablePe
 import './company-dashboard.css';
 
 const eventIcons = { project: IconBuildingFactory2, contract: IconUsers, acquisition: IconArrowsExchange, technology: IconCpu, capital: IconBuildingBank, risk: IconShieldCheck };
-const securityName = company => company.securities.map(s => ['SZSE','深交所'].includes(s.exchange) ? `${s.code}.SZ` : ['SSE','上交所'].includes(s.exchange) ? `${s.code}.SH` : `${s.exchange}:${s.code}`).join(' / ');
+export const securityName = company => company.securities.map(s => ['SZSE','深交所'].includes(s.exchange) ? `${s.code}.SZ` : ['SSE','上交所'].includes(s.exchange) ? `${s.code}.SH` : `${s.exchange}:${s.code}`).join(' / ');
 
 function PeerComparison({ data, company, companies, financial, through, onCompany }) {
   const [field,setField] = useState('revenue');
@@ -157,7 +157,10 @@ export function CompanyDashboard({ data, sources, companyId, eventId, rangeKey =
       <button className="text-link company-dashboard-back" onClick={onBack}><IconArrowLeft size={16} aria-hidden="true"/>返回检索</button>
     </div>
     <div className="company-dashboard-overview">
-      <div className="company-dashboard-identity">{source && <SourceLogo source={source} large/>}<div><h2 ref={title} tabIndex={-1}>{company.name}<small>{securityName(company)}</small></h2><p>{company.discoveryProfile?.businessIdentity || company.legalName}</p><div className="company-links">{reportCount>0 && <button className="text-link" onClick={()=>onRead(company.id)}>全部关联资料 {reportCount} 篇<IconArrowRight size={14}/></button>}{website && <OutLink className="text-link" href={website}>公司官网</OutLink>}</div></div></div>
+      <div className="company-dashboard-identity">{source && <SourceLogo source={source} large/>}<div><h2 ref={title} tabIndex={-1}>{company.name}<small>{securityName(company)}</small></h2><p>{company.discoveryProfile?.businessIdentity || company.legalName}</p><div className="company-links">{companies.includes(company) && <>
+        <button className="fin-entry" onClick={()=>onTab('finance')}><IconChartBar size={16}/>财务看板</button>
+        <button className="fin-entry fin-entry-compare" onClick={()=>onTab('finance',true)}>同行财务对比<IconArrowRight size={14}/></button>
+      </>}{reportCount>0 && <button className="text-link" onClick={()=>onRead(company.id)}>全部关联资料 {reportCount} 篇<IconArrowRight size={14}/></button>}{website && <OutLink className="text-link" href={website}>公司官网</OutLink>}</div></div></div>
       <div className="company-dashboard-financial" aria-label="公司财务">
         {['revenue', 'profit'].map((key, index) => { const metric = financial?.financial[key]; const formatted = metric && amount(metric).match(/^([-\d,.]+)(.+)$/); const Icon = index ? IconChartBar : IconDatabase; return <article className={`company-metric company-metric-${key}`} key={key} data-financial-id={financial?.id}>
           <div className="company-metric-heading"><Icon size={22} aria-hidden="true"/><h3>{index ? '净利润' : '营业收入'}</h3>{financial && <OutLink className="company-metric-source" href={financial.financial.evidence.url}>财报</OutLink>}</div>

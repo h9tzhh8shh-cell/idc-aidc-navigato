@@ -1,4 +1,4 @@
-import { createContext, useContext, useEffect, useRef, useState } from 'react';
+import { createContext, useContext, useEffect, useLayoutEffect, useRef, useState } from 'react';
 import { IconBookmark, IconBookmarkFilled, IconX, IconArrowRight } from '@tabler/icons-react';
 
 const key = 'aidc-library-v1';
@@ -6,7 +6,7 @@ const Library = createContext(null);
 
 export function Drawer({ title, children, onClose, actions, className = '' }) {
   const ref = useRef(null);
-  useEffect(() => {
+  useLayoutEffect(() => {
     const dialog = ref.current;
     dialog.showModal();
     return () => dialog.close();

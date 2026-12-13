@@ -1,4 +1,5 @@
 import catalog from '../public/assets/catalog.json' with { type: 'json' };
+import { comparisonParams } from './domain/finance-comparison.js';
 import { kindLabels, SEA_REGIONS } from './domain/catalog.js';
 import { companyRegistry, companySearchTerms, companyMatchesQuery, trackedCompanies } from './domain/company-research.js';
 
@@ -361,7 +362,13 @@ export function writeQuery(filters, view = 'sources', selectedId = null, navigat
   }
   for (const key of ['company', 'event']) if (navigation[key] && /^[a-z0-9][a-z0-9-]{0,100}$/.test(navigation[key])) params.set(key, navigation[key]);
   if (['90','30','2026-h1'].includes(navigation.companyRange)) params.set('companyRange', navigation.companyRange);
-  if (['media','compare'].includes(navigation.companyTab)) params.set('companyTab', navigation.companyTab);
+  if (['media','compare','finance'].includes(navigation.companyTab)) params.set('companyTab', navigation.companyTab);
+  if (navigation.companyTab==='finance') {
+    if (/^\d{4}Q[1-4]$/.test(navigation.period)) params.set('period',navigation.period);
+    if (navigation.basis==='single') params.set('basis','single');
+    if (navigation.peers) params.set('peers','1');
+    if (navigation.peers) for (const [key,value] of Object.entries(comparisonParams(navigation))) params.set(key,value);
+  }
   if (navigation.listedMode === 'sources') params.set('listedMode', 'sources');
   if (['acquisition','capital','contract','risk','project','technology'].includes(navigation.eventType)) params.set('eventType',navigation.eventType);
   if (navigation.returnQuery && navigation.returnQuery.length < 4000) params.set('return',navigation.returnQuery);
@@ -395,7 +402,13 @@ export function readQuery(search = '') {
     state.navigation = {};
     for (const key of ['company', 'event']) if (params.has(key)) state.navigation[key] = /^[a-z0-9][a-z0-9-]{0,100}$/.test(params.get(key)) ? params.get(key) : 'invalid-record';
     if (['2026','90','30','2026-h1'].includes(params.get('companyRange'))) state.navigation.companyRange=params.get('companyRange');
-    if (['media','compare'].includes(params.get('companyTab'))) state.navigation.companyTab = params.get('companyTab');
+    if (['media','compare','finance'].includes(params.get('companyTab'))) state.navigation.companyTab = params.get('companyTab');
+    if (state.navigation.companyTab==='finance') {
+      if (/^\d{4}Q[1-4]$/.test(params.get('period'))) state.navigation.period=params.get('period');
+      if (params.get('basis')==='single') state.navigation.basis='single';
+      if (params.get('peers')==='1') state.navigation.peers=true;
+      if (state.navigation.peers) Object.assign(state.navigation,comparisonParams(Object.fromEntries(params)));
+    }
     if (params.get('listedMode') === 'sources') state.navigation.listedMode = 'sources';
     if (['acquisition','capital','contract','risk','project','technology'].includes(params.get('eventType'))) state.navigation.eventType=params.get('eventType');
     if (params.get('return') && params.get('return').length < 4000) state.navigation.returnQuery=params.get('return');

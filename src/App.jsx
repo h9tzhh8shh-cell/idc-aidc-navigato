@@ -1,4 +1,4 @@
-import { memo, useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState } from 'react';
+import { lazy, memo, Suspense, useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState } from 'react';
 import { IconArrowUp, IconBookmark, IconCheck, IconChevronDown, IconChevronRight, IconClock, IconHelpCircle, IconLink, IconSearch, IconMenu2, IconX, IconArrowsSort, IconLayoutGrid, IconList, IconListDetails, IconArrowLeft, IconDots } from '@tabler/icons-react';
 import archive from '../public/assets/catalog.json';
 import { newsDirectory, recentDiscoveries, industryDiscoveryReports } from './domain/discovery.js';
@@ -7,6 +7,7 @@ import { Highlight, SourceLogo, OutLink, SourceDetail, FeedEntry, SourcePreview,
 import { BatchView, RelatedReports } from './update-components.jsx';
 import { CompanyBrowser } from './company-components.jsx';
 import { CompanyDashboard } from './company-dashboard.jsx';
+import './finance.css';
 import { HorizontalFilters } from './horizontal-filters.jsx';
 import { companyMatchesQuery, trackedCompanies } from './domain/company-research.js';
 import { DiscoveryHighlights, DiscoveryWorkspace } from './discovery-components.jsx';
@@ -19,6 +20,7 @@ import './horizontal.css';
 import './research-workspace.css';
 import './reading.css';
 
+const FinanceDashboard=lazy(()=>import('./finance-dashboard.jsx'));
 const data = newsDirectory(archive);
 const sources = decorateSources(data);
 const tracked = trackedCompanies(data);
@@ -191,6 +193,7 @@ export function App() {
   const readingBrief = ['daily','weekly'].includes(discoveryMode);
   const selectedEvent = navigation.event && data.events.find(e=>e.id===navigation.event);
   const companyId = navigation.company || (navigation.event ? selectedEvent?.companyIds[0] || 'invalid-record' : null);
+  const financeCompany = navigation.companyTab==='finance' && tracked.find(c=>c.id===companyId);
   const southeast = view.startsWith('southeast');
   const reportsView = view.endsWith('reports');
   const listedOnly = filters.topics.length===1 && filters.topics[0]==='listed-companies';
@@ -351,11 +354,15 @@ export function App() {
     const key=navigation.returnQuery || homeQuery;
     go({...readQuery(key),position:locations.current.get(key),returning:true});
   }
+  function closeFinance() {
+    go({filters,view,navigation:{...navigation,companyTab:null,period:null,basis:null,peers:null,board:null,group:null,screen:null,rank:null}});
+  }
   function navigate(key) {
     if (key==='home') go(readQuery(homeQuery));
     else if (key==='sources') openFolder();
     else if (key==='companies') {
-      if (companyId) main.current.scrollTo({top:0}); else openCompany(tracked[0].id);
+      if (financeCompany) closeFinance();
+      else if (companyId) main.current.scrollTo({top:0}); else openCompany(tracked[0].id);
     } else if (key==='southeast') {
       go({view:'southeast-reports',filters:normalizeFilters({},'southeast-reports')});
     } else discover(key);
@@ -446,10 +453,18 @@ export function App() {
     <Header current={activeNav} navigate={navigate} panel={setPanel}/>
     <main ref={main} className={'main-panel'+(readingBrief?' reading-brief':'')+(companyId?' company-reading':'')}>
       <div className="wrap">
-        {readingBrief ? discovery : companyId ?
+        {readingBrief ? discovery : financeCompany ?
+          <Suspense fallback={<p role="status" className="finance-loading">正在读取财报…</p>}>
+          <FinanceDashboard company={financeCompany} companies={tracked} sources={sources} peers={navigation.peers}
+            board={navigation.board} group={navigation.group} screen={navigation.screen} rank={navigation.rank}
+            onCompare={changes=>setRoute({...route,navigation:{...navigation,...changes}})}
+            period={navigation.period} single={navigation.basis==='single'} onBack={closeFinance}
+            onOpen={(company,peers,period,single)=>go({filters,view,navigation:{...navigation,company,peers,period,basis:single?'single':null,event:null}})}
+            onPeriod={(period,single)=>setRoute({...route,navigation:{...navigation,period,basis:single?'single':null}})}/>
+          </Suspense> : companyId ?
           <CompanyDashboard data={data} sources={sources} companyId={companyId} onRead={readCompany} eventId={navigation.event}
             rangeKey={navigation.companyRange} eventType={navigation.eventType} companyTab={navigation.companyTab}
-            onTab={companyTab=>setRoute({...route,navigation:{...navigation,companyTab}})}
+            onTab={(companyTab,peers)=>companyTab==='finance' ? go({filters,view,navigation:{...navigation,companyTab,peers,period:navigation.companyRange==='2026-h1'?'2026Q2':undefined}}) : setRoute({...route,navigation:{...navigation,companyTab}})}
             onCompany={company=>setRoute({...route,navigation:{...navigation,company,event:null}})}
             onRange={companyRange=>setRoute({...route,navigation:{...navigation,companyRange}})}
             onBack={back} onEventType={eventType=>setRoute({...route,navigation:{...navigation,eventType}})}/>
