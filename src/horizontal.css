@@ -2,6 +2,10 @@
   margin-bottom:var(--gap);border-radius:var(--radius);position:relative;color:white;
   background:radial-gradient(ellipse 57% 160% at 80% 110%,#184dc0,transparent 85%),linear-gradient(110deg,#102a56 0%,#0f337a 55%,#0d3284 100%);
 }
+.rack-aisle {
+  position:absolute;inset:0;pointer-events:none;border-radius:inherit;
+  background:url('./rack-aisle.webp') center 40% / cover no-repeat;
+}
 .fabric {
   position:absolute;inset:0 0 0 auto;width:min(62%,620px);pointer-events:none;border-radius:inherit;
   background:url('./fabric.svg') right center / auto 102% no-repeat;
@@ -175,6 +179,7 @@
  .directory {--first:40%;--column-gap:22px}
 }
 @media(max-width:820px) {
+ .rack-aisle {mask-image:linear-gradient(black 45%,rgba(0,0,0,.15) 80%)}
  .source-identity h3 {font-size:15px}
  .source-meta {gap:6px}
  .directory {--column-gap:16px}

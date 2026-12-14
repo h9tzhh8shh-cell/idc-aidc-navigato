@@ -4,7 +4,7 @@ import { Highlight } from './components.jsx';
 import { companyMatchesQuery } from './domain/company-research.js';
 import { SEA_REGIONS } from './domain/catalog.js';
 
-export function Search({ input, query, sources, reports, companies, onSubmit, onSource, onReport, onCompany, countries, onCountry, title, directory, onMedia, onPrices }) {
+export function Search({ input, query, sources, reports, companies, onSubmit, onSource, onReport, onCompany, countries, onCountry, title, directory, rackAisle, onMedia, onPrices }) {
   const [draft, setDraft] = useState(query);
   const [focused, setFocused] = useState(false);
   const [active, setActive] = useState(-1);
@@ -50,7 +50,7 @@ export function Search({ input, query, sources, reports, companies, onSubmit, on
   }
   const shortcuts = ['算力租赁','智算中心','液冷','光模块','电力'];
   return <section className={directory?'hero directory-hero':'hero'} aria-label="资料检索">
-    <div className="fabric" aria-hidden="true"/>
+    <div className={rackAisle?'rack-aisle':'fabric'} aria-hidden="true"/>
     <div className="hero-content">
       <div className="hero-line"><h1>{title}</h1></div>
       <form role="search" onSubmit={e => {

@@ -474,7 +474,7 @@ export function App() {
             onMedia={()=>openFolder('media')} onPrices={pricesRelevant?onPrices:null}
             countries={filters.scope==='sea' ? filters.regions : null}
             onCountry={country=>update({regions:filters.regions.length===1 && filters.regions[0]===country ? [] : [country]})}
-            title={title}/>
+            title={title} rackAisle={activeNav==='home' && !industry}/>
           <div className={'workspace'+(showDirectory?' browsing':hasList?' reading':' wide')}>
             {showDirectory && <aside className="folder-rail">
               <SourceFolders sources={folderSources} active={filters.sourceTypes} onSelect={selectFolder}/>
