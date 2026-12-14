@@ -111,7 +111,6 @@
   body:has(.brief-reading) .app-header, body:has(.brief-reading) .filter-rail,
   body:has(.brief-reading) .skip-link, body:has(.brief-reading) .toast { display:none !important; }
   body:has(.brief-reading) .workspace, body:has(.brief-reading) .main-panel { display:block !important; height:auto !important; overflow:visible !important; padding:0 !important; margin:0 !important; width:auto !important; }
-  body:has(.brief-reading) .main-panel > :not(.brief-reading) { display:none !important; }
   .brief-reading .brief-reading-toolbar, .brief-reading .brief-generate, .brief-reading .brief-notice,
   .brief-reading .brief-copy-fallback, .brief-reading .brief-contents, .brief-reading .brief-open-detail { display:none !important; }
   .brief-reading-layout { display:block; margin:0; }

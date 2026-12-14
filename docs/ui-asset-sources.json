@@ -1248,8 +1248,32 @@
       "sha256": "4c533572c29facfc435a85254c3d29f61a5132cf2b7dcded164705438ae7f4fb",
       "width": 166,
       "height": 154
+    },
+    "cscec-news": {
+      "file": "cscec-news.png",
+      "url": "https://www.cscec.com/images/P020201228373005410587.png",
+      "officialPage": "https://www.cscec.com/xwzx_new/gsyw_new/",
+      "provenance": "Official publisher website identity.",
+      "retrievedAt": "2026-12-14",
+      "bytes": 13679,
+      "mime": "image/png",
+      "sha256": "b1b8d1090552ddac9f95a41c789e7d6a8fe86bbf983bbbef9a07c62c1eca05f7",
+      "width": 305,
+      "height": 56
+    },
+    "gmw-daily": {
+      "file": "gmw-daily.png",
+      "url": "https://img.gmw.cn/pic/contentlogo/4108.gif",
+      "officialPage": "https://news.gmw.cn/node_4108.htm",
+      "provenance": "Official publisher website identity.",
+      "retrievedAt": "2026-12-14",
+      "bytes": 2031,
+      "mime": "image/png",
+      "sha256": "57ae8036c722ce3fedb545ffcfb96a517fed3490822774c39c839cb6555280c7",
+      "width": 100,
+      "height": 45
     }
   },
   "missing": [],
-  "lastUpdatedAt": "2026-12-11"
+  "lastUpdatedAt": "2026-12-14"
 }
