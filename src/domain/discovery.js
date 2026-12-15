@@ -8,6 +8,7 @@ export function beijingTimestamp(now = new Date()) {
 }
 export function newsDirectory(data, asOf = beijingTimestamp().slice(0, 10)) {
   const cutoff = new Date(Date.parse(asOf) - 14 * 86400000).toISOString().slice(0, 10);
+  const researchStart = new Date(Date.parse(asOf) - 13 * 86400000).toISOString().slice(0, 10);
   const media = new Set(data.sources.filter(source => source.sourceType === 'media').map(source => source.id));
   const evidence = new Set();
   for (const event of data.events) {
@@ -17,6 +18,10 @@ export function newsDirectory(data, asOf = beijingTimestamp().slice(0, 10)) {
     }
   }
   const reports = data.reports.filter(report => {
+    if (report.kind === 'report' || report.kind === 'broker-report') {
+      const published = weeklyDay(report)?.slice(0, 10);
+      return day(published) && published >= researchStart && published <= asOf;
+    }
     if (report.kind !== 'news' || evidence.has(report.id) || report.importantAction || report.financial) return true;
     if (report.companyIds?.length && media.has(report.sourceId)) return true;
     const published = weeklyDay(report)?.slice(0, 10);

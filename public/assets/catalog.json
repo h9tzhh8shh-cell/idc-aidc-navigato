@@ -10794,6 +10794,273 @@
       "lastCheckAttemptAt": "2026-12-15",
       "companyIds": [],
       "verificationNote": "已核实本期公开原件和日期，目录历史覆盖有限。"
+    },
+    {
+      "id": "epoch-ai-research",
+      "name": "Epoch AI 算力研究",
+      "organization": "Epoch AI",
+      "sourceType": "research",
+      "entryUrl": "https://epoch.ai/data-insights",
+      "entryType": "栏目",
+      "regions": [
+        "全球",
+        "美国",
+        "中国",
+        "马来西亚",
+        "阿联酋",
+        "葡萄牙"
+      ],
+      "categoryIds": [
+        "industry"
+      ],
+      "subcategoryIds": [
+        "project-delivery"
+      ],
+      "purpose": "比较大型智算中心从开工到具备可用算力的时间。",
+      "questions": [
+        "多大比例的园区能按期交付，扩建和新建的工期相差多少？"
+      ],
+      "metrics": [
+        "开工至投运月数",
+        "可用 IT 功率",
+        "样本数量"
+      ],
+      "aliases": [
+        "Epoch AI"
+      ],
+      "tags": [],
+      "frequency": "irregular",
+      "frequencyNote": "随专题研究发布或数据修订更新。",
+      "accessNote": "研究机构公开栏目及报告。",
+      "methodologyUrl": "https://epoch.ai/data/ai-data-centers",
+      "caveats": [],
+      "featured": false,
+      "visibility": "active",
+      "verifiedAt": "2026-12-15",
+      "lastCheckAttemptAt": "2026-12-15",
+      "access": "free",
+      "verificationStatus": "partial",
+      "companyIds": [],
+      "verificationNote": "核对公开栏目及本次收录的研究原件。"
+    },
+    {
+      "id": "openrouter-research",
+      "name": "OpenRouter 推理市场研究",
+      "organization": "OpenRouter",
+      "sourceType": "research",
+      "entryUrl": "https://openrouter.ai/data",
+      "entryType": "栏目",
+      "regions": [
+        "全球",
+        "中国",
+        "美国"
+      ],
+      "categoryIds": [
+        "industry"
+      ],
+      "subcategoryIds": [
+        "market-supply-demand"
+      ],
+      "purpose": "跟踪模型调用、缓存和推理费用的变化。",
+      "questions": [
+        "付费用量的增长有多少能转化为推理收入？"
+      ],
+      "metrics": [
+        "付费词元量",
+        "每百万词元均价",
+        "推理支出"
+      ],
+      "aliases": [
+        "OpenRouter"
+      ],
+      "tags": [],
+      "frequency": "irregular",
+      "frequencyNote": "随专题研究发布或数据修订更新。",
+      "accessNote": "研究机构公开栏目及报告。",
+      "methodologyUrl": null,
+      "caveats": [],
+      "featured": false,
+      "visibility": "active",
+      "verifiedAt": "2026-12-15",
+      "lastCheckAttemptAt": "2026-12-15",
+      "access": "free",
+      "verificationStatus": "partial",
+      "companyIds": [],
+      "verificationNote": "核对公开栏目及本次收录的研究原件。"
+    },
+    {
+      "id": "cts-compute",
+      "name": "CTS 中美算力研究",
+      "organization": "Center for Technology & Statecraft",
+      "sourceType": "research",
+      "entryUrl": "https://techstatecraft.org/research/",
+      "entryType": "栏目",
+      "regions": [
+        "中国",
+        "美国",
+        "全球"
+      ],
+      "categoryIds": [
+        "industry"
+      ],
+      "subcategoryIds": [
+        "market-supply-demand"
+      ],
+      "purpose": "比较各经济体的芯片供给、装机规模及企业可使用的算力。",
+      "questions": [
+        "把跨境租用纳入计算后，企业可调用算力的差距有何变化？"
+      ],
+      "metrics": [
+        "等效芯片算力",
+        "境内装机量",
+        "企业可用算力"
+      ],
+      "aliases": [
+        "Center for Technology & Statecraft"
+      ],
+      "tags": [],
+      "frequency": "irregular",
+      "frequencyNote": "随专题研究发布或数据修订更新。",
+      "accessNote": "研究机构公开栏目及报告。",
+      "methodologyUrl": null,
+      "caveats": [],
+      "featured": false,
+      "visibility": "active",
+      "verifiedAt": "2026-12-15",
+      "lastCheckAttemptAt": "2026-12-15",
+      "access": "free",
+      "verificationStatus": "partial",
+      "companyIds": [],
+      "verificationNote": "核对公开栏目及本次收录的研究原件。"
+    },
+    {
+      "id": "dagong-industry",
+      "name": "大公国际行业研究",
+      "organization": "大公国际资信评估有限公司",
+      "sourceType": "research",
+      "entryUrl": "https://www.dagongcredit.com/dggj/creditResearch/industry/A009004003index_1.htm",
+      "entryType": "栏目",
+      "regions": [
+        "中国"
+      ],
+      "categoryIds": [
+        "industry"
+      ],
+      "subcategoryIds": [
+        "market-supply-demand"
+      ],
+      "purpose": "分析算力租赁与设备供应商的项目交付、资金占用和偿债能力。",
+      "questions": [
+        "订单在何时转化为计费收入和实际回款？"
+      ],
+      "metrics": [
+        "上架率",
+        "存货周转天数",
+        "经营现金流"
+      ],
+      "aliases": [
+        "大公国际",
+        "Dagong"
+      ],
+      "tags": [],
+      "frequency": "irregular",
+      "frequencyNote": "随专题研究发布或数据修订更新。",
+      "accessNote": "研究机构公开栏目及报告。",
+      "methodologyUrl": null,
+      "caveats": [],
+      "featured": false,
+      "visibility": "active",
+      "verifiedAt": "2026-12-15",
+      "lastCheckAttemptAt": "2026-12-15",
+      "access": "free",
+      "verificationStatus": "partial",
+      "companyIds": [],
+      "verificationNote": "核对公开栏目及本次收录的研究原件。"
+    },
+    {
+      "id": "aixenergy-research",
+      "name": "AIxEnergy 数据中心电力研究",
+      "organization": "AIxEnergy",
+      "sourceType": "research",
+      "entryUrl": "https://www.aixenergy.io/reports/",
+      "entryType": "栏目",
+      "regions": [
+        "美国"
+      ],
+      "categoryIds": [
+        "industry"
+      ],
+      "subcategoryIds": [
+        "power-resources"
+      ],
+      "purpose": "从美国园区和电网申请记录估算实际投运规模。",
+      "questions": [
+        "剔除重复申报后，还有多少项目有望按期并网？"
+      ],
+      "metrics": [
+        "去重后申报容量",
+        "预计投运容量",
+        "预计兑现比例"
+      ],
+      "aliases": [
+        "AIxEnergy"
+      ],
+      "tags": [],
+      "frequency": "irregular",
+      "frequencyNote": "随专题研究发布或数据修订更新。",
+      "accessNote": "研究机构公开栏目及报告。",
+      "methodologyUrl": null,
+      "caveats": [],
+      "featured": false,
+      "visibility": "active",
+      "verifiedAt": "2026-12-15",
+      "lastCheckAttemptAt": "2026-12-15",
+      "access": "free",
+      "verificationStatus": "partial",
+      "companyIds": [],
+      "verificationNote": "核对公开栏目及本次收录的研究原件。"
+    },
+    {
+      "id": "woodmac-dc-research",
+      "name": "伍德麦肯兹数据中心研究",
+      "organization": "Wood Mackenzie",
+      "sourceType": "research",
+      "entryUrl": "https://www.woodmac.com/press-releases/",
+      "entryType": "栏目",
+      "regions": [
+        "亚太"
+      ],
+      "categoryIds": [
+        "industry"
+      ],
+      "subcategoryIds": [
+        "power-resources"
+      ],
+      "purpose": "跟踪亚太地区数据中心项目储备与新增用电需求。",
+      "questions": [
+        "电网接入和电源建设能否匹配园区投产计划？"
+      ],
+      "metrics": [
+        "储备项目IT容量",
+        "数据中心用电量"
+      ],
+      "aliases": [
+        "Wood Mackenzie"
+      ],
+      "tags": [],
+      "frequency": "irregular",
+      "frequencyNote": "随专题研究发布或数据修订更新。",
+      "accessNote": "可阅读公开研究摘要，全文按机构订阅条件提供。",
+      "methodologyUrl": null,
+      "caveats": [],
+      "featured": false,
+      "visibility": "active",
+      "verifiedAt": "2026-12-15",
+      "lastCheckAttemptAt": "2026-12-15",
+      "access": "mixed",
+      "verificationStatus": "partial",
+      "companyIds": [],
+      "verificationNote": "核对公开栏目及本次收录的研究原件。"
     }
   ],
   "reports": [
@@ -66304,6 +66571,424 @@
         "followupId": "blackstone-aws-jan-campus-20261214-followup"
       },
       "verificationNote": "核对source-public-originals.json中的原文及日期。"
+    },
+    {
+      "id": "epoch-ai-time-to-100mw-20261214",
+      "sourceId": "epoch-ai-research",
+      "title": "65个智算中心样本显示，从开工到100兆瓦可用IT功率的中位时间约31个月",
+      "originalTitle": "Large AI data centers reach 100 MW in a median of 2.5 years, but timelines vary widely",
+      "url": "https://epoch.ai/data-insights/ai-data-center-build-times",
+      "originalUrl": "https://epoch.ai/data-insights/ai-data-center-build-times",
+      "originalPublisher": "Epoch AI",
+      "publishedAt": "2026-12-14",
+      "dailyDateUncertain": true,
+      "kind": "report",
+      "primaryCategoryId": "industry",
+      "primarySubcategoryId": "project-delivery",
+      "regions": [
+        "美国",
+        "中国",
+        "马来西亚",
+        "阿联酋",
+        "葡萄牙"
+      ],
+      "companyIds": [],
+      "summary": "Epoch AI 跟踪了2022年起开工、计划达到100兆瓦的65个智算中心，其中54个位于美国。截至2026年12月1日，42个已达标。将其余23个已观察到的工期也纳入估计后，中位数为31个月，90%置信区间为28至33个月。IT功率只计服务器等设备，不含制冷用电。",
+      "dataPeriod": "2022年及以后开工，截至2026年12月1日。",
+      "visibility": "active",
+      "verifiedAt": "2026-12-15",
+      "lastCheckAttemptAt": "2026-12-15",
+      "access": "free",
+      "contentScope": "full",
+      "verificationStatus": "verified",
+      "judgmentTypes": [
+        "fact",
+        "opinion"
+      ],
+      "evidenceLevel": "official-body",
+      "tags": [
+        "智算中心",
+        "工期",
+        "投运",
+        "IT功率"
+      ],
+      "authorship": {
+        "type": "platform",
+        "author": "Henry Mann"
+      },
+      "verificationNote": "研究正文 Data、Analysis、Limitations 及65个项目明细。Kaplan–Meier 估计保留未达标样本，指标为可用IT功率。",
+      "intelligence": {
+        "importance": 9,
+        "overview": "交付最快的三个项目中，有两个利用了既有设施。评估新建园区的起租时间时，应把改造项目单列，并核实首批机柜和后续扩容各自的通电时间。",
+        "followupId": "epoch-ai-time-to-100mw-20261214-followup",
+        "followup": "按月对比土建开工、首批上电、达到约定IT功率和客户起租四个节点。"
+      }
+    },
+    {
+      "id": "openrouter-state-of-ai-20261208",
+      "sourceId": "openrouter-research",
+      "title": "OpenRouter 付费词元用量升至年初的52倍，支出升至8.4倍",
+      "originalTitle": "State of AI, 2026",
+      "url": "https://openrouter.ai/state-of-ai/2026/",
+      "originalUrl": "https://openrouter.ai/state-of-ai/2026/",
+      "originalPublisher": "OpenRouter",
+      "publishedAt": "2026-12-08",
+      "dailyDateUncertain": true,
+      "kind": "report",
+      "primaryCategoryId": "industry",
+      "primarySubcategoryId": "market-supply-demand",
+      "regions": [
+        "全球",
+        "中国",
+        "美国"
+      ],
+      "companyIds": [],
+      "summary": "从2026年1月5日当周到11月23日当周，OpenRouter 平台每百万付费词元的综合均价由0.88美元降至0.14美元，降幅约84%。缓存复用和模型选择变化拉低了平均费用。报告期内，按开放权重模型调用量排名前十的开发机构中，七家来自中国。",
+      "dataPeriod": "报告覆盖2025年12月至2026年11月。价格与支出比较2026年1月5日和11月23日所在周。",
+      "visibility": "active",
+      "verifiedAt": "2026-12-15",
+      "lastCheckAttemptAt": "2026-12-15",
+      "access": "free",
+      "contentScope": "partial",
+      "verificationStatus": "verified",
+      "judgmentTypes": [
+        "fact",
+        "opinion"
+      ],
+      "evidenceLevel": "official-body",
+      "tags": [
+        "推理成本",
+        "词元价格",
+        "Token",
+        "缓存"
+      ],
+      "authorship": {
+        "type": "platform",
+        "author": "OpenRouter"
+      },
+      "verificationNote": "报告导言、开放权重模型章节及图V.1、V.2、V.11。首发日由Stripe 12月8日发布说明及平台12月10日周报相互印证。开发机构所在国与推理部署地点分开。",
+      "relatedLinks": [
+        {
+          "publisher": "Stripe",
+          "role": "年度报告发布说明",
+          "url": "https://stripe.com/blog/analyzing-quadrillions-of-tokens-processed-on-openrouter-2026",
+          "publishedAt": "2026-12-08"
+        }
+      ],
+      "intelligence": {
+        "importance": 9,
+        "overview": "按词元收费的项目，用量和收入增速可能相差很大。测算推理业务毛利时，要拆开缓存命中、输入和输出的收费，再与实际占用的卡时成本比较。",
+        "followupId": "openrouter-state-of-ai-20261208-followup",
+        "followup": "对同一客户按月跟踪每百万词元实收、缓存命中率、每卡时处理量和毛利。"
+      }
+    },
+    {
+      "id": "synergy-colocation-q3-20261208",
+      "sourceId": "synergy-cloud",
+      "title": "全球数据中心托管季度收入达203亿美元，超大规模客户占42%",
+      "originalTitle": "Hyperscale Demand Pushes Quarterly Colocation Revenues Past $20 Billion",
+      "url": "https://www.srgresearch.com/articles/hyperscale-demand-pushes-quarterly-colocation-revenues-past-20-billion",
+      "originalUrl": "https://www.srgresearch.com/articles/hyperscale-demand-pushes-quarterly-colocation-revenues-past-20-billion",
+      "originalPublisher": "Synergy Research Group",
+      "publishedAt": "2026-12-08",
+      "dailyDateUncertain": true,
+      "kind": "report",
+      "primaryCategoryId": "industry",
+      "primarySubcategoryId": "market-supply-demand",
+      "regions": [
+        "全球",
+        "美国",
+        "马来西亚",
+        "泰国",
+        "澳大利亚",
+        "墨西哥"
+      ],
+      "companyIds": [],
+      "summary": "Synergy 估算，2026年第三季度全球批发和零售托管收入合计203亿美元，同比增长18%。最近四个季度的同比增速平均为17%，此前四季为11%。柔佛、吉隆坡和曼谷进入美国以外增长较快的市场之列。",
+      "dataPeriod": "2026年第三季度，另比较最近四季和此前四季的平均同比增速。",
+      "visibility": "active",
+      "verifiedAt": "2026-12-15",
+      "lastCheckAttemptAt": "2026-12-15",
+      "access": "free",
+      "contentScope": "abstract",
+      "verificationStatus": "verified",
+      "judgmentTypes": [
+        "fact",
+        "opinion"
+      ],
+      "evidenceLevel": "official-body",
+      "tags": [
+        "数据中心托管",
+        "预租",
+        "批发托管",
+        "柔佛"
+      ],
+      "authorship": {
+        "type": "platform",
+        "author": "Synergy Research Group"
+      },
+      "verificationNote": "Synergy 12月8日公布的市场跟踪结果，首段及末尾批发与零售合计数据。统计对象为托管收入，区别于三季度云基础设施服务收入。",
+      "intelligence": {
+        "importance": 8,
+        "overview": "超大规模客户偏好整栋或大面积长租。评估东南亚园区时，签约容量和分期起租安排比市场整体收入增速更能说明项目何时回款。",
+        "followupId": "synergy-colocation-q3-20261208-followup",
+        "followup": "核对批发与零售托管收入占比、大客户预租容量和分期起租进度。"
+      }
+    },
+    {
+      "id": "cts-us-china-ai-compute-20261203",
+      "sourceId": "cts-compute",
+      "title": "CTS 中美算力评估：预计2026年底美国装机为中国的11倍，企业可用算力为8.1倍",
+      "originalTitle": "A US-China Net Assessment in AI Compute",
+      "url": "https://techstatecraft.org/compute/",
+      "originalUrl": "https://techstatecraft.org/compute/",
+      "originalPublisher": "Center for Technology & Statecraft（CTS）",
+      "publishedAt": "2026-12-03",
+      "publishedAtBeijing": "2026-12-04T06:01:35+08:00",
+      "kind": "report",
+      "primaryCategoryId": "industry",
+      "primarySubcategoryId": "market-supply-demand",
+      "regions": [
+        "中国",
+        "美国"
+      ],
+      "companyIds": [],
+      "summary": "CTS 按英伟达 B300 等效算力测算，预计美国与中国的境内装机算力之比将从2025年的7.5倍升至2026年底的11倍。计入跨境租用后，美国企业与中国企业可用算力之比将从5.8倍升至8.1倍。两项预测的80%区间分别为7至17倍、5.2至12.1倍。按芯片产地比较，美国及其盟友所产芯片的合计算力约为中国的73倍。",
+      "dataPeriod": "2023至2025年历史估算，2026年底预测。",
+      "visibility": "active",
+      "verifiedAt": "2026-12-15",
+      "lastCheckAttemptAt": "2026-12-15",
+      "access": "free",
+      "contentScope": "partial",
+      "verificationStatus": "verified",
+      "judgmentTypes": [
+        "fact",
+        "opinion",
+        "forecast"
+      ],
+      "evidenceLevel": "official-body",
+      "tags": [
+        "中美算力差距",
+        "智库",
+        "AI芯片",
+        "算力租赁",
+        "B300"
+      ],
+      "authorship": {
+        "type": "platform",
+        "author": "Konstantin F. Pilz、Saif M. Khan"
+      },
+      "verificationNote": "原报告图1展开数据表、第五节及附录A、E。8位算力按B300折算。正文署期12月3日，发布元数据为22:01:35 UTC，换算北京时间为12月4日06:01:35。采用更新后的官方网页表格。",
+      "intelligence": {
+        "importance": 10,
+        "overview": "CTS 把企业跨境远程租用的算力计入使用端。判断国内租赁缺口时，应从客户需要的总算力中分清自有资源、可用的境外租约和仍需在境内交付的需求。",
+        "followupId": "cts-us-china-ai-compute-20261203-followup",
+        "followup": "对照客户实际可用的境外租赁卡时、境内新增上架量和长租价格，看供需缺口是否收窄。"
+      }
+    },
+    {
+      "id": "dagong-compute-rental-20261204",
+      "sourceId": "dagong-industry",
+      "title": "大公国际将新项目连续两季上架率低于50%列为算力租赁信用预警信号",
+      "originalTitle": "算力租赁行业前瞻：需求爆发与供给重构并行，信用分层加速显现",
+      "url": "https://www.dagongcredit.com/dggj/content_file/creditResearch/industry/2026/12/c5d6e7c2de424fc097564cc52050a31c.pdf",
+      "originalUrl": "https://www.dagongcredit.com/dggj/content_file/creditResearch/industry/2026/12/c5d6e7c2de424fc097564cc52050a31c.pdf",
+      "originalPublisher": "大公国际",
+      "publishedAt": "2026-12-04",
+      "publishedAtBeijing": "2026-12-04",
+      "kind": "report",
+      "primaryCategoryId": "industry",
+      "primarySubcategoryId": "market-supply-demand",
+      "regions": [
+        "中国"
+      ],
+      "companyIds": [],
+      "summary": "大公国际估计，数据中心建设通常需要12至18个月，上架爬坡还需6至12个月。该机构将新项目连续两个季度上架率低于50%列为预警信号，将上架率稳定在80%以上、长约能覆盖三年以上折旧和利息等列为正面信号。",
+      "dataPeriod": "报告署期2026年12月3日，大公国际官网12月4日发布。",
+      "visibility": "active",
+      "verifiedAt": "2026-12-15",
+      "lastCheckAttemptAt": "2026-12-15",
+      "access": "free",
+      "contentScope": "partial",
+      "verificationStatus": "verified",
+      "judgmentTypes": [
+        "fact",
+        "opinion"
+      ],
+      "evidenceLevel": "official-body",
+      "tags": [
+        "算力租赁",
+        "上架率",
+        "长约",
+        "信用风险",
+        "现金流"
+      ],
+      "authorship": {
+        "type": "platform",
+        "author": "吴雅菲"
+      },
+      "verificationNote": "官网行业研究目录发布时间12月4日，PDF第1页署期12月3日。第3页给出建设及上架周期，第11页为评级机构提出的预警与正面参考信号。",
+      "intelligence": {
+        "importance": 10,
+        "overview": "设备交付后，折旧和利息可能早于租金收入出现。评估扩容时，可把每期保底租金与同期固定成本对照，找出出租进度放缓时的资金缺口。",
+        "followupId": "dagong-compute-rental-20261204-followup",
+        "followup": "按投产季度跟踪新增机柜上架率、实际起租比例、租金回款及本息偿付。"
+      }
+    },
+    {
+      "id": "dagong-chip-equipment-20261211",
+      "sourceId": "dagong-industry",
+      "title": "大公国际分析15家半导体设备企业，存货周转天数中位数约438天",
+      "originalTitle": "半导体设备行业前瞻：AI算力扩产支撑需求，国产替代深化信用分层",
+      "url": "https://www.dagongcredit.com/dggj/content_file/creditResearch/industry/2026/12/5824d7780ed145a68ef7ad61bb892b7d.pdf",
+      "originalUrl": "https://www.dagongcredit.com/dggj/content_file/creditResearch/industry/2026/12/5824d7780ed145a68ef7ad61bb892b7d.pdf",
+      "originalPublisher": "大公国际",
+      "publishedAt": "2026-12-11",
+      "publishedAtBeijing": "2026-12-11",
+      "kind": "report",
+      "primaryCategoryId": "industry",
+      "primarySubcategoryId": "market-supply-demand",
+      "regions": [
+        "中国"
+      ],
+      "companyIds": [],
+      "summary": "大公国际选取半导体设备制造为第一大收入来源的15家A股企业。按报告表4的2025年数据，中微公司存货周转约339天，拓荆科技约638天，京仪装备约821天。报告将差异与产品类型、在制品占比及客户验收周期联系起来。",
+      "dataPeriod": "2026年12月11日发布，比较15家企业2025年财务数据。",
+      "visibility": "active",
+      "verifiedAt": "2026-12-15",
+      "lastCheckAttemptAt": "2026-12-15",
+      "access": "free",
+      "contentScope": "partial",
+      "verificationStatus": "verified",
+      "judgmentTypes": [
+        "fact",
+        "opinion"
+      ],
+      "evidenceLevel": "official-body",
+      "tags": [
+        "AI芯片",
+        "半导体设备",
+        "存货周转",
+        "设备验收",
+        "国产算力"
+      ],
+      "authorship": {
+        "type": "platform",
+        "author": "程春晓"
+      },
+      "verificationNote": "官网行业研究目录发布日12月11日，PDF封面署期12月8日。第9页样本定义，第11页表4逐行重算，15个样本中位数438.26天。",
+      "intelligence": {
+        "importance": 7,
+        "overview": "评估国产算力上游扩产进度时，要看设备发出后多久通过客户验收。若库存主要是等待验收的设备，后续投产时间和供应商回款都取决于验证进度。",
+        "followupId": "dagong-chip-equipment-20261211-followup",
+        "followup": "将发出商品占比、验收周期和经营现金流放在一起比较，区分正常备货与验收推迟。"
+      }
+    },
+    {
+      "id": "aixenergy-us-outlook-20261214",
+      "sourceId": "aixenergy-research",
+      "title": "AIxEnergy 估算美国数据中心公告及电网申报容量中约76%重复",
+      "originalTitle": "2026 U.S. Data Center Outlook",
+      "url": "https://www.aixenergy.io/content/files/2026/12/2026_US_Data_Center_Outlook_TOC_Executive_Summary.pdf",
+      "originalUrl": "https://www.aixenergy.io/content/files/2026/12/2026_US_Data_Center_Outlook_TOC_Executive_Summary.pdf",
+      "originalPublisher": "AIxEnergy",
+      "publishedAt": "2026-12-14",
+      "publishedAtBeijing": "2026-12-15T07:26:21+08:00",
+      "kind": "report",
+      "primaryCategoryId": "industry",
+      "primarySubcategoryId": "power-resources",
+      "regions": [
+        "美国"
+      ],
+      "companyIds": [],
+      "summary": "AIxEnergy 汇总6008条记录，按容量估算，约1060吉瓦的项目公告和电网申报中有76%重复。剔除重复及撤销项目后，以2026年底为基准，2369个活跃项目尚有193.9吉瓦规划容量待投运。机构预计其中95.3吉瓦可在2027至2036年投运，占49.2%。",
+      "dataPeriod": "2026年12月14日数据版本，以2026年底估计在运容量为基准，预测2027至2036年新增容量。",
+      "visibility": "active",
+      "verifiedAt": "2026-12-15",
+      "lastCheckAttemptAt": "2026-12-15",
+      "access": "free",
+      "contentScope": "abstract",
+      "verificationStatus": "verified",
+      "judgmentTypes": [
+        "fact",
+        "opinion",
+        "forecast"
+      ],
+      "evidenceLevel": "official-body",
+      "tags": [
+        "数据中心供给",
+        "重复申报",
+        "电力",
+        "并网"
+      ],
+      "authorship": {
+        "type": "platform",
+        "author": "Brandon N. Owens"
+      },
+      "verificationNote": "12月版原始公开摘要第2、4、5页图1。重复容量为221595.0加581540.2兆瓦。95333.6÷193906.9约为49.2%。机构版本发布稿时间12月14日23:26:21 UTC。",
+      "relatedLinks": [
+        {
+          "publisher": "AIxEnergy",
+          "role": "12月版发布说明与估算方法",
+          "url": "https://www.aixenergy.io/2026-us-data-center-outlook-grid-sorts-the-boom/",
+          "publishedAt": "2026-12-14"
+        }
+      ],
+      "intelligence": {
+        "importance": 9,
+        "overview": "同一园区可能向多个变电站申请接入。评估竞争供给时，先按物理园区归并申请，再区分已通电、在建和仍待批复的部分，能减少对未来空置压力的高估。",
+        "followupId": "aixenergy-us-outlook-20261214-followup",
+        "followup": "按季度比较去重后的在建容量、已落实并网协议的容量和实际投运量。"
+      }
+    },
+    {
+      "id": "woodmac-apac-data-centres-20261204",
+      "sourceId": "woodmac-dc-research",
+      "title": "伍德麦肯兹追踪亚太超130吉瓦储备项目，预计数据中心用电五年内增至三倍",
+      "originalTitle": "APAC data centre quarterly update 2026 Q3",
+      "url": "https://www.woodmac.com/reports/power-markets-apac-data-centre-quarterly-update-2026-q3-150527252/",
+      "originalUrl": "https://www.woodmac.com/reports/power-markets-apac-data-centre-quarterly-update-2026-q3-150527252/",
+      "originalPublisher": "Wood Mackenzie（伍德麦肯兹）",
+      "publishedAt": "2026-12-04",
+      "dailyDateUncertain": true,
+      "kind": "report",
+      "primaryCategoryId": "industry",
+      "primarySubcategoryId": "power-resources",
+      "regions": [
+        "亚太"
+      ],
+      "companyIds": [],
+      "summary": "伍德麦肯兹在2026年第三季度亚太数据中心报告中统计，储备项目的IT容量超过130吉瓦。该机构预计未来五年区域数据中心用电量将增至目前的约三倍，并将电力采购方式和电网规划列为重点。",
+      "dataPeriod": "2026年第三季度市场跟踪及未来五年用电预测。",
+      "visibility": "active",
+      "verifiedAt": "2026-12-15",
+      "lastCheckAttemptAt": "2026-12-15",
+      "access": "mixed",
+      "contentScope": "abstract",
+      "verificationStatus": "verified",
+      "judgmentTypes": [
+        "fact",
+        "opinion",
+        "forecast"
+      ],
+      "evidenceLevel": "official-body",
+      "tags": [
+        "亚太",
+        "电力采购",
+        "电网",
+        "项目储备"
+      ],
+      "authorship": {
+        "type": "platform",
+        "author": "Wood Mackenzie（伍德麦肯兹）"
+      },
+      "verificationNote": "原报告页标注12月4日发布。只采用公开 Report summary 的储备IT容量与用电预测。11月25日另一篇研究的137吉瓦和53吉瓦未纳入。",
+      "intelligence": {
+        "importance": 7,
+        "overview": "项目储备以功率计，用电量取决于实际投运时间和负载率。比较园区时，可用分期并网承诺和客户起租安排估算每年需要采购的电量。",
+        "followupId": "woodmac-apac-data-centres-20261204-followup",
+        "followup": "跟踪已获接电批复的项目比例、分期上电时间与签约电价。"
+      }
     }
   ],
   "labelMaps": {
@@ -304155,6 +304840,255 @@
           "channel": "巨潮公告索引及新披露",
           "result": "partial",
           "note": "本轮取得的公开资料未确认该事项新增节点。12月11至15日巨潮索引返回0条公告。第二批超节点开标为媒体信息，成交金额和厂商份额待补。",
+          "attemptedAt": "2026-12-15",
+          "checkedFrom": null,
+          "checkedThrough": null
+        }
+      ]
+    },
+    {
+      "batchId": "research-reports-20261215",
+      "recordedAt": "2026-12-15T16:18:51+08:00",
+      "scope": "研究报告专项更新，按北京时间筛选12月2日至15日的机构首发原件",
+      "summary": "近两周补录8份研究，涉及中美算力、租赁回款、推理价格、托管市场、项目交付及用电。",
+      "periodStart": "2026-12-02",
+      "inputHash": "a9f9f9ca53636e4fcf375f4cf691c810b5939065eefac8c4ed92c85c1106d619",
+      "previousBatchId": "discovery-20261215",
+      "changes": [
+        {
+          "objectType": "report",
+          "objectId": "epoch-ai-time-to-100mw-20261214",
+          "kinds": [
+            "new-record"
+          ],
+          "beforeRefs": [],
+          "afterRefs": [
+            "epoch-ai-time-to-100mw-20261214"
+          ],
+          "note": "补入：65个智算中心样本显示，从开工到100兆瓦可用IT功率的中位时间约31个月"
+        },
+        {
+          "objectType": "report",
+          "objectId": "openrouter-state-of-ai-20261208",
+          "kinds": [
+            "new-record"
+          ],
+          "beforeRefs": [],
+          "afterRefs": [
+            "openrouter-state-of-ai-20261208"
+          ],
+          "note": "补入：OpenRouter 付费词元用量升至年初的52倍，支出升至8.4倍"
+        },
+        {
+          "objectType": "report",
+          "objectId": "synergy-colocation-q3-20261208",
+          "kinds": [
+            "new-record"
+          ],
+          "beforeRefs": [],
+          "afterRefs": [
+            "synergy-colocation-q3-20261208"
+          ],
+          "note": "补入：全球数据中心托管季度收入达203亿美元，超大规模客户占42%"
+        },
+        {
+          "objectType": "report",
+          "objectId": "cts-us-china-ai-compute-20261203",
+          "kinds": [
+            "new-record"
+          ],
+          "beforeRefs": [],
+          "afterRefs": [
+            "cts-us-china-ai-compute-20261203"
+          ],
+          "note": "补入：CTS 中美算力评估：预计2026年底美国装机为中国的11倍，企业可用算力为8.1倍"
+        },
+        {
+          "objectType": "report",
+          "objectId": "dagong-compute-rental-20261204",
+          "kinds": [
+            "new-record"
+          ],
+          "beforeRefs": [],
+          "afterRefs": [
+            "dagong-compute-rental-20261204"
+          ],
+          "note": "补入：大公国际将新项目连续两季上架率低于50%列为算力租赁信用预警信号"
+        },
+        {
+          "objectType": "report",
+          "objectId": "dagong-chip-equipment-20261211",
+          "kinds": [
+            "new-record"
+          ],
+          "beforeRefs": [],
+          "afterRefs": [
+            "dagong-chip-equipment-20261211"
+          ],
+          "note": "补入：大公国际分析15家半导体设备企业，存货周转天数中位数约438天"
+        },
+        {
+          "objectType": "report",
+          "objectId": "aixenergy-us-outlook-20261214",
+          "kinds": [
+            "new-record"
+          ],
+          "beforeRefs": [],
+          "afterRefs": [
+            "aixenergy-us-outlook-20261214"
+          ],
+          "note": "补入：AIxEnergy 估算美国数据中心公告及电网申报容量中约76%重复"
+        },
+        {
+          "objectType": "report",
+          "objectId": "woodmac-apac-data-centres-20261204",
+          "kinds": [
+            "new-record"
+          ],
+          "beforeRefs": [],
+          "afterRefs": [
+            "woodmac-apac-data-centres-20261204"
+          ],
+          "note": "补入：伍德麦肯兹追踪亚太超130吉瓦储备项目，预计数据中心用电五年内增至三倍"
+        },
+        {
+          "objectType": "source",
+          "objectId": "epoch-ai-research",
+          "kinds": [
+            "source"
+          ],
+          "beforeRefs": [],
+          "afterRefs": [],
+          "note": "补入：Epoch AI 算力研究"
+        },
+        {
+          "objectType": "source",
+          "objectId": "openrouter-research",
+          "kinds": [
+            "source"
+          ],
+          "beforeRefs": [],
+          "afterRefs": [],
+          "note": "补入：OpenRouter 推理市场研究"
+        },
+        {
+          "objectType": "source",
+          "objectId": "cts-compute",
+          "kinds": [
+            "source"
+          ],
+          "beforeRefs": [],
+          "afterRefs": [],
+          "note": "补入：CTS 中美算力研究"
+        },
+        {
+          "objectType": "source",
+          "objectId": "dagong-industry",
+          "kinds": [
+            "source"
+          ],
+          "beforeRefs": [],
+          "afterRefs": [],
+          "note": "补入：大公国际行业研究"
+        },
+        {
+          "objectType": "source",
+          "objectId": "aixenergy-research",
+          "kinds": [
+            "source"
+          ],
+          "beforeRefs": [],
+          "afterRefs": [],
+          "note": "补入：AIxEnergy 数据中心电力研究"
+        },
+        {
+          "objectType": "source",
+          "objectId": "woodmac-dc-research",
+          "kinds": [
+            "source"
+          ],
+          "beforeRefs": [],
+          "afterRefs": [],
+          "note": "补入：伍德麦肯兹数据中心研究"
+        }
+      ],
+      "checks": [
+        {
+          "id": "original-epoch-ai-time-to-100mw-20261214-20261215",
+          "url": "https://epoch.ai/data-insights/ai-data-center-build-times",
+          "channel": "机构研究原文",
+          "result": "partial",
+          "note": "研究正文 Data、Analysis、Limitations 及65个项目明细。Kaplan–Meier 估计保留未达标样本，指标为可用IT功率。",
+          "attemptedAt": "2026-12-15",
+          "checkedFrom": null,
+          "checkedThrough": null
+        },
+        {
+          "id": "original-openrouter-state-of-ai-20261208-20261215",
+          "url": "https://openrouter.ai/state-of-ai/2026/",
+          "channel": "机构研究原文",
+          "result": "partial",
+          "note": "报告导言、开放权重模型章节及图V.1、V.2、V.11。首发日由Stripe 12月8日发布说明及平台12月10日周报相互印证。开发机构所在国与推理部署地点分开。",
+          "attemptedAt": "2026-12-15",
+          "checkedFrom": null,
+          "checkedThrough": null
+        },
+        {
+          "id": "original-synergy-colocation-q3-20261208-20261215",
+          "url": "https://www.srgresearch.com/articles/hyperscale-demand-pushes-quarterly-colocation-revenues-past-20-billion",
+          "channel": "机构研究原文",
+          "result": "partial",
+          "note": "Synergy 12月8日公布的市场跟踪结果，首段及末尾批发与零售合计数据。统计对象为托管收入，区别于三季度云基础设施服务收入。",
+          "attemptedAt": "2026-12-15",
+          "checkedFrom": null,
+          "checkedThrough": null
+        },
+        {
+          "id": "original-cts-us-china-ai-compute-20261203-20261215",
+          "url": "https://techstatecraft.org/compute/",
+          "channel": "机构研究原文",
+          "result": "partial",
+          "note": "原报告图1展开数据表、第五节及附录A、E。8位算力按B300折算。正文署期12月3日，发布元数据为22:01:35 UTC，换算北京时间为12月4日06:01:35。采用更新后的官方网页表格。",
+          "attemptedAt": "2026-12-15",
+          "checkedFrom": null,
+          "checkedThrough": null
+        },
+        {
+          "id": "original-dagong-compute-rental-20261204-20261215",
+          "url": "https://www.dagongcredit.com/dggj/content_file/creditResearch/industry/2026/12/c5d6e7c2de424fc097564cc52050a31c.pdf",
+          "channel": "机构研究原文",
+          "result": "partial",
+          "note": "官网行业研究目录发布时间12月4日，PDF第1页署期12月3日。第3页给出建设及上架周期，第11页为评级机构提出的预警与正面参考信号。",
+          "attemptedAt": "2026-12-15",
+          "checkedFrom": null,
+          "checkedThrough": null
+        },
+        {
+          "id": "original-dagong-chip-equipment-20261211-20261215",
+          "url": "https://www.dagongcredit.com/dggj/content_file/creditResearch/industry/2026/12/5824d7780ed145a68ef7ad61bb892b7d.pdf",
+          "channel": "机构研究原文",
+          "result": "partial",
+          "note": "官网行业研究目录发布日12月11日，PDF封面署期12月8日。第9页样本定义，第11页表4逐行重算，15个样本中位数438.26天。",
+          "attemptedAt": "2026-12-15",
+          "checkedFrom": null,
+          "checkedThrough": null
+        },
+        {
+          "id": "original-aixenergy-us-outlook-20261214-20261215",
+          "url": "https://www.aixenergy.io/content/files/2026/12/2026_US_Data_Center_Outlook_TOC_Executive_Summary.pdf",
+          "channel": "机构研究原文",
+          "result": "partial",
+          "note": "12月版原始公开摘要第2、4、5页图1。重复容量为221595.0加581540.2兆瓦。95333.6÷193906.9约为49.2%。机构版本发布稿时间12月14日23:26:21 UTC。",
+          "attemptedAt": "2026-12-15",
+          "checkedFrom": null,
+          "checkedThrough": null
+        },
+        {
+          "id": "original-woodmac-apac-data-centres-20261204-20261215",
+          "url": "https://www.woodmac.com/reports/power-markets-apac-data-centre-quarterly-update-2026-q3-150527252/",
+          "channel": "机构研究原文",
+          "result": "partial",
+          "note": "原报告页标注12月4日发布。只采用公开 Report summary 的储备IT容量与用电预测。11月25日另一篇研究的137吉瓦和53吉瓦未纳入。",
           "attemptedAt": "2026-12-15",
           "checkedFrom": null,
           "checkedThrough": null
