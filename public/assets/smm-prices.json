@@ -2,7 +2,7 @@
   "reportId": "smm-h100-observation-20261009",
   "sourceUrl": "https://aidc.smm.cn/price",
   "sourceCadence": "工作日11:30前",
-  "evidence": "SMM长三角和西部H100包月采用12月11日与10日基准价，全国4090短租采用12月14日与11日零售价。",
+  "evidence": "12月14日与11日同口径比较。长三角和西部采用H100整机包月基准价，全国采用4090短期单卡和整机零售价。",
   "groups": [
     {
       "model": "H100 80G",
@@ -19,15 +19,15 @@
           "low": 16.15,
           "high": 16.49,
           "unit": "元/卡·时",
-          "quoteDate": "2026-12-11",
-          "checkedAt": "2026-12-14T11:39:47+08:00",
+          "quoteDate": "2026-12-14",
+          "checkedAt": "2026-12-15T09:07:33+08:00",
           "sourceUrl": "https://aidc.smm.cn/price",
           "sourceChange": {
             "percent": 0.0,
             "label": "0.00%"
           },
           "comparison": {
-            "date": "2026-12-10",
+            "date": "2026-12-11",
             "basis": "同口径均价",
             "percent": 0.0
           }
@@ -39,15 +39,15 @@
           "low": 15.1,
           "high": 15.8,
           "unit": "元/卡·时",
-          "quoteDate": "2026-12-11",
-          "checkedAt": "2026-12-14T11:39:47+08:00",
+          "quoteDate": "2026-12-14",
+          "checkedAt": "2026-12-15T09:07:33+08:00",
           "sourceUrl": "https://aidc.smm.cn/price",
           "sourceChange": {
             "percent": 0.0,
             "label": "0.00%"
           },
           "comparison": {
-            "date": "2026-12-10",
+            "date": "2026-12-11",
             "basis": "同口径均价",
             "percent": 0.0
           }
@@ -70,7 +70,7 @@
           "high": 2.35,
           "unit": "元/卡·时",
           "quoteDate": "2026-12-14",
-          "checkedAt": "2026-12-14T11:39:47+08:00",
+          "checkedAt": "2026-12-15T09:07:33+08:00",
           "sourceUrl": "https://aidc.smm.cn/price",
           "sourceChange": {
             "percent": -4.04,
@@ -90,7 +90,7 @@
           "high": 3.0,
           "unit": "元/卡·时",
           "quoteDate": "2026-12-14",
-          "checkedAt": "2026-12-14T11:39:47+08:00",
+          "checkedAt": "2026-12-15T09:07:33+08:00",
           "sourceUrl": "https://aidc.smm.cn/price",
           "sourceChange": {
             "percent": 15.17,
