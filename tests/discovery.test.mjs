@@ -8,6 +8,7 @@ import baseline from './fixtures/v1-baseline-catalog.json' with {type:'json'};
 import input from '../data-candidates/discovery-v1-20261014.json' with {type:'json'};
 import {mergeDiscoveryBatch,applyDiscoveryFile} from '../scripts/discovery-update.mjs';
 import {validateCatalog} from '../src/domain/catalog.js';
+import {briefReading} from '../src/domain/brief-reading.js';
 import {beijingTimestamp,weekRange,qualifiedReport,discoveryBatch,discoveryBatches,discoveryReports,generateIssue,saveIssue,validateDiscovery} from '../src/domain/discovery.js';
 import {readQuery,writeQuery,filterReports,decorateSources,getSourcePreviewSelection} from '../src/catalog.js';
 
@@ -22,6 +23,26 @@ test('daily selection uses the verified Beijing publication day across midnight'
   publishedAt:'2026-10-26',publishedAtBeijing:'2026-10-27T01:25:00+08:00',verifiedAt:'2026-10-27',dailyDateUncertain:false});
  assert.deepEqual(generateIssue(d,{kind:'daily',date:'2026-10-27',generatedAt}).reportIds,['overnight-official-results']);
  assert.throws(()=>generateIssue(d,{kind:'daily',date:'2026-10-26',generatedAt}),/暂无合格资料/);
+});
+test('daily briefs consider reviewed research on its Beijing release day and keep one item per event',()=>{
+ const base=data.reports.find(r=>qualifiedReport(r,'2026-10-14'));
+ const report={...base,id:'compute-comparison',kind:'report',eventId:'compute-study',publishedAt:'2026-10-13',
+  publishedAtBeijing:'2026-10-14T02:00:00+08:00',dailyDateUncertain:false,verifiedAt:'2026-10-14',
+  intelligence:{importance:9,overview:'区分境内装机与企业可用算力。',followup:'核对租用规模。',followupId:'compute-review'}};
+ const news={...report,id:'news-summary',kind:'news',intelligence:{...report.intelligence,importance:7}};
+ const daily=reports=>issue('daily','2026-10-14',{...data,reports});
+ const result=daily([news,report]);
+ assert.deepEqual(result.reportIds,[report.id]);
+ assert.deepEqual(result.analysis,[{reportId:report.id,...report.intelligence}]);
+ const reading=briefReading(result,{...data,reports:[news,report]});
+ assert.equal(reading.sections[0].items[0].fields[0].label,'报告摘要');
+ assert.equal(reading.references[0].url,report.originalUrl||report.url);
+ assert.deepEqual(daily([{...news,intelligence:{...news.intelligence,importance:10}},report]).reportIds,[news.id]);
+ for(const change of [{publishedAtBeijing:'2026-10-13'},{dailyDateUncertain:true},{verificationStatus:'unverified'},
+  {contentScope:'search-snippet'},{duplicateOf:'other'},{intelligence:undefined},
+  ...[{importance:0},{overview:''},{followup:''},{followupId:''}].map(fields=>({intelligence:{...report.intelligence,...fields}}))]){
+  assert.throws(()=>daily([{...report,...change}]),/暂无合格资料/);
+ }
 });
 test('V01 reviewed input reproduces the canonical candidate and replays unchanged',()=>{
  assert.deepEqual(mergeDiscoveryBatch(baseline,input),data);

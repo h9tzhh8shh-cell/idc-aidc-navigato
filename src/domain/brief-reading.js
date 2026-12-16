@@ -44,7 +44,7 @@ export function briefReading(issue, data) {
     sections = [{ id: 'news', label: issue.kind === 'daily' ? '重点新闻' : '重点变化', items: mergeReadingItems(reports.map(report => {
       const insight = analysis.find(item => item.reportId === report.id);
       return { title: report.title, reportIds: [report.id], report, fields: [
-        { key: 'report-summary', label: '报道摘要', text: report.summary },
+        { key: 'report-summary', label: report.kind === 'report' ? '报告摘要' : '报道摘要', text: report.summary },
         ...(insight?.overview ? [{ key: 'analysis', label: '研究判断', text: insight.overview }] : []),
       ] };
     })) }];

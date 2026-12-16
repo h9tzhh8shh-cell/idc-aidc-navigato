@@ -12,9 +12,13 @@ const copy=()=>structuredClone(data);
 const fixture=()=>({...data.reports.find(r=>r.id==='vnet-catl-cooperation-20260818'),id:'fixture-p3-doc',eventId:null,url:'https://example.com/fixture-doc',originalUrl:'https://example.com/fixture-doc',publishedAt:'2026-10-08',summary:'隔离测试，非真实公司资讯。'});
 
 test('source evidence remains discoverable in batches; failed check cannot erase successful date',()=>{
- const batch=data.changeBatches.find(b=>b.batchId==='phase3-research-20261009');
- assert.ok(batchChanges(data,sources,batch,{scope:'domestic',q:'SMM',dateWindow:'7',asOf:'2026-10-08'}).some(c=>c.objectType==='source'&&c.objectId==='smm-rental'));
- assert.ok(!batchChanges(data,sources,batch,{scope:'sea'}).some(c=>c.objectId==='smm-rental'));
+ // The original SMM coverage was domestic. The current catalog also carries Malaysian rental quotes.
+ const originalSources=decorateSources(baseline);
+ const batch=baseline.changeBatches.find(b=>b.batchId==='phase3-research-20261009');
+ assert.ok(batchChanges(baseline,originalSources,batch,{scope:'domestic',q:'SMM',dateWindow:'7',asOf:'2026-10-08'}).some(c=>c.objectType==='source'&&c.objectId==='smm-rental'));
+ assert.ok(!batchChanges(baseline,originalSources,batch,{scope:'sea'}).some(c=>c.objectId==='smm-rental'));
+ const expanded={...baseline,reports:[...baseline.reports,data.reports.find(r=>r.id==='smm-malaysia-annual-h100-h200-20261215')]};
+ assert.ok(batchChanges(expanded,decorateSources(expanded),batch,{scope:'sea'}).some(c=>c.objectId==='smm-rental'));
  assert.throws(()=>mergeBatch(data,{sources:[{id:'smm-rental',verifiedAt:null}]}),/Keep successful source/);
  const snapshot=data.reports.find(r=>r.id==='smm-h100-observation-20261009');
  assert.equal(snapshot.publishedAt,null);
