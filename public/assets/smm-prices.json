@@ -2,7 +2,7 @@
   "reportId": "smm-h100-observation-20261009",
   "sourceUrl": "https://aidc.smm.cn/price",
   "sourceCadence": "工作日11:30前",
-  "evidence": "12月16日与15日同口径均价比较。长三角和西部为H100整机包月基准价，全国为4090短期单卡和整机零售价。",
+  "evidence": "12月17日对比16日公开均价。H100长三角、西部复算分别为+1.04%、+8.03%，原表为+1.06%、+8.01%，差异原因未披露。",
   "groups": [
     {
       "model": "H100 80G",
@@ -15,41 +15,41 @@
         {
           "label": "整机 · 长三角 · 包月",
           "productCode": "SMM-GPU-CC-005",
-          "mean": 16.32,
-          "low": 16.15,
+          "mean": 16.49,
+          "low": 16.49,
           "high": 16.49,
           "unit": "元/卡·时",
-          "quoteDate": "2026-12-16",
-          "checkedAt": "2026-12-17T10:00:42+08:00",
+          "quoteDate": "2026-12-17",
+          "checkedAt": "2026-12-18T10:00:26+08:00",
           "sourceUrl": "https://aidc.smm.cn/price",
           "sourceChange": {
-            "percent": 0,
-            "label": "0.00%"
+            "percent": 1.06,
+            "label": "+1.06%"
           },
           "comparison": {
-            "date": "2026-12-15",
+            "date": "2026-12-16",
             "basis": "同口径均价",
-            "percent": 0
+            "percent": 1.04
           }
         },
         {
           "label": "整机 · 西部（青海、甘肃、宁夏、内蒙古等） · 包月",
           "productCode": "SMM-GPU-CC-019",
-          "mean": 15.19,
-          "low": 15.1,
-          "high": 15.8,
+          "mean": 16.41,
+          "low": 16.15,
+          "high": 16.67,
           "unit": "元/卡·时",
-          "quoteDate": "2026-12-16",
-          "checkedAt": "2026-12-17T10:00:42+08:00",
+          "quoteDate": "2026-12-17",
+          "checkedAt": "2026-12-18T10:00:26+08:00",
           "sourceUrl": "https://aidc.smm.cn/price",
           "sourceChange": {
-            "percent": 0,
-            "label": "0.00%"
+            "percent": 8.01,
+            "label": "+8.01%"
           },
           "comparison": {
-            "date": "2026-12-15",
+            "date": "2026-12-16",
             "basis": "同口径均价",
-            "percent": 0
+            "percent": 8.03
           }
         }
       ]
@@ -69,15 +69,15 @@
           "low": 1.38,
           "high": 2.29,
           "unit": "元/卡·时",
-          "quoteDate": "2026-12-16",
-          "checkedAt": "2026-12-17T10:00:42+08:00",
+          "quoteDate": "2026-12-17",
+          "checkedAt": "2026-12-18T10:00:26+08:00",
           "sourceUrl": "https://aidc.smm.cn/price",
           "sourceChange": {
             "percent": 0,
             "label": "0.00%"
           },
           "comparison": {
-            "date": "2026-12-15",
+            "date": "2026-12-16",
             "basis": "同口径均价",
             "percent": 0
           }
@@ -89,15 +89,15 @@
           "low": 1.48,
           "high": 3,
           "unit": "元/卡·时",
-          "quoteDate": "2026-12-16",
-          "checkedAt": "2026-12-17T10:00:42+08:00",
+          "quoteDate": "2026-12-17",
+          "checkedAt": "2026-12-18T10:00:26+08:00",
           "sourceUrl": "https://aidc.smm.cn/price",
           "sourceChange": {
             "percent": 0,
             "label": "0.00%"
           },
           "comparison": {
-            "date": "2026-12-15",
+            "date": "2026-12-16",
             "basis": "同口径均价",
             "percent": 0
           }
