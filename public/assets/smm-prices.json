@@ -20,7 +20,7 @@
           "high": 16.49,
           "unit": "元/卡·时",
           "quoteDate": "2026-12-22",
-          "checkedAt": "2026-12-22T13:41:05+08:00",
+          "checkedAt": "2026-12-23T10:00:57+08:00",
           "sourceUrl": "https://aidc.smm.cn/price",
           "sourceChange": {
             "percent": 0,
@@ -40,7 +40,7 @@
           "high": 16.67,
           "unit": "元/卡·时",
           "quoteDate": "2026-12-22",
-          "checkedAt": "2026-12-22T13:41:05+08:00",
+          "checkedAt": "2026-12-23T10:00:58+08:00",
           "sourceUrl": "https://aidc.smm.cn/price",
           "sourceChange": {
             "percent": 0,
@@ -70,7 +70,7 @@
           "high": 2.39,
           "unit": "元/卡·时",
           "quoteDate": "2026-12-22",
-          "checkedAt": "2026-12-22T13:41:10+08:00",
+          "checkedAt": "2026-12-23T10:00:58+08:00",
           "sourceUrl": "https://aidc.smm.cn/price",
           "sourceChange": {
             "percent": -3.03,
@@ -90,7 +90,7 @@
           "high": 2.89,
           "unit": "元/卡·时",
           "quoteDate": "2026-12-22",
-          "checkedAt": "2026-12-22T13:41:10+08:00",
+          "checkedAt": "2026-12-23T10:00:58+08:00",
           "sourceUrl": "https://aidc.smm.cn/price",
           "sourceChange": {
             "percent": -10.43,

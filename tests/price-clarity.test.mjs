@@ -53,12 +53,12 @@ test('四组人工核对报价各自保存报价日、核对时间及来源证�
     const [code,mean,low,high,sourcePercent,date,percent,quoteDate]=expected[index];
     assert.deepEqual([item.productCode,item.mean,item.low,item.high],[code,mean,low,high]);
     assert.equal(item.quoteDate,quoteDate);
-    assert.match(item.checkedAt,/^2026-12-22T/);
+    assert.match(item.checkedAt,/^2026-12-23T/);
 
     assert.equal(item.sourceChange.percent,sourcePercent);
     assert.deepEqual(item.comparison,{date,basis:'同口径均价',percent});
     assert.equal(item.sourceUrl,'https://aidc.smm.cn/price');
     assert.equal(item.unit,'元/卡·时');
-    assert.deepEqual(priceQuoteState(item,'2026-12-22T05:45:00Z').comparison,item.comparison);
+    assert.deepEqual(priceQuoteState(item,'2026-12-23T02:05:00Z').comparison,item.comparison);
   }
 });
