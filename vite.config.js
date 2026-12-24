@@ -49,6 +49,15 @@ export default defineConfig({
     {
       name: "navigator-browser-data",
       enforce: "pre",
+      writeBundle({ dir }) {
+        // Keep the full audit trail in the published catalog within the Pages file limit.
+        const file = path.join(dir, "assets/catalog.json");
+        const compact = JSON.stringify(JSON.parse(fs.readFileSync(file, "utf8")));
+        if (Buffer.byteLength(compact) > 25 * 1024 * 1024) {
+          throw new Error("发布版 catalog.json 超出 Cloudflare Pages 的 25 MiB 单文件上限");
+        }
+        fs.writeFileSync(file, compact);
+      },
       transform(raw, id) {
         const [filename, query] = id.split("?");
         if (!filename.endsWith("/public/assets/catalog.json")) return;
