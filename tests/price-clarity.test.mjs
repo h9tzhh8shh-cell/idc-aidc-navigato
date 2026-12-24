@@ -44,21 +44,21 @@ test('四组人工核对报价各自保存报价日、核对时间及来源证�
   const quotes=prices.groups.flatMap(group=>group.quotes);
   assert.equal(quotes.length,4);
   const expected=[
-    ['SMM-GPU-CC-005',16.49,16.49,16.49,0,'2026-12-17',0,'2026-12-22'],
-    ['SMM-GPU-CC-019',16.41,16.15,16.67,0,'2026-12-17',0,'2026-12-22'],
-    ['SMM-GPU-CC-020',1.92,1.31,2.39,-3.03,'2026-12-17',-3.03,'2026-12-22'],
-    ['SMM-GPU-CC-021',1.89,1.37,2.89,-10.43,'2026-12-17',-10.43,'2026-12-22'],
+    ['SMM-GPU-CC-005',16.49,16.49,16.49,0,'2026-12-22',0,'2026-12-23'],
+    ['SMM-GPU-CC-019',16.41,16.15,16.67,0,'2026-12-22',0,'2026-12-23'],
+    ['SMM-GPU-CC-020',1.92,1.31,2.39,0,'2026-12-22',0,'2026-12-23'],
+    ['SMM-GPU-CC-021',2.43,1.37,3,28.57,'2026-12-22',28.57,'2026-12-23'],
   ];
   for(const [index,item] of quotes.entries()) {
     const [code,mean,low,high,sourcePercent,date,percent,quoteDate]=expected[index];
     assert.deepEqual([item.productCode,item.mean,item.low,item.high],[code,mean,low,high]);
     assert.equal(item.quoteDate,quoteDate);
-    assert.match(item.checkedAt,/^2026-12-23T/);
+    assert.match(item.checkedAt,/^2026-12-24T/);
 
     assert.equal(item.sourceChange.percent,sourcePercent);
     assert.deepEqual(item.comparison,{date,basis:'同口径均价',percent});
     assert.equal(item.sourceUrl,'https://aidc.smm.cn/price');
     assert.equal(item.unit,'元/卡·时');
-    assert.deepEqual(priceQuoteState(item,'2026-12-23T02:05:00Z').comparison,item.comparison);
+    assert.deepEqual(priceQuoteState(item,'2026-12-24T02:05:00Z').comparison,item.comparison);
   }
 });

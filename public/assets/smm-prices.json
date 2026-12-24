@@ -2,7 +2,7 @@
   "reportId": "smm-h100-observation-20261009",
   "sourceUrl": "https://aidc.smm.cn/price",
   "sourceCadence": "工作日11:30前",
-  "evidence": "12月22日四行原表与12月17日已核同口径报价比较。原表日涨跌另列，4090整机按两次公开均价复算下降10.43%。",
+  "evidence": "四行按卡型、规格、地区、周期和单位核对。比较日取上次不同报价日，原表涨跌与公开均价复算分列。",
   "groups": [
     {
       "model": "H100 80G",
@@ -19,15 +19,15 @@
           "low": 16.49,
           "high": 16.49,
           "unit": "元/卡·时",
-          "quoteDate": "2026-12-22",
-          "checkedAt": "2026-12-23T10:00:57+08:00",
+          "quoteDate": "2026-12-23",
+          "checkedAt": "2026-12-24T10:01:06+08:00",
           "sourceUrl": "https://aidc.smm.cn/price",
           "sourceChange": {
             "percent": 0,
             "label": "0.00%"
           },
           "comparison": {
-            "date": "2026-12-17",
+            "date": "2026-12-22",
             "basis": "同口径均价",
             "percent": 0
           }
@@ -39,15 +39,15 @@
           "low": 16.15,
           "high": 16.67,
           "unit": "元/卡·时",
-          "quoteDate": "2026-12-22",
-          "checkedAt": "2026-12-23T10:00:58+08:00",
+          "quoteDate": "2026-12-23",
+          "checkedAt": "2026-12-24T10:01:06+08:00",
           "sourceUrl": "https://aidc.smm.cn/price",
           "sourceChange": {
             "percent": 0,
             "label": "0.00%"
           },
           "comparison": {
-            "date": "2026-12-17",
+            "date": "2026-12-22",
             "basis": "同口径均价",
             "percent": 0
           }
@@ -69,37 +69,37 @@
           "low": 1.31,
           "high": 2.39,
           "unit": "元/卡·时",
-          "quoteDate": "2026-12-22",
-          "checkedAt": "2026-12-23T10:00:58+08:00",
+          "quoteDate": "2026-12-23",
+          "checkedAt": "2026-12-24T10:01:07+08:00",
           "sourceUrl": "https://aidc.smm.cn/price",
           "sourceChange": {
-            "percent": -3.03,
-            "label": "-3.03%"
+            "percent": 0,
+            "label": "0.00%"
           },
           "comparison": {
-            "date": "2026-12-17",
+            "date": "2026-12-22",
             "basis": "同口径均价",
-            "percent": -3.03
+            "percent": 0
           }
         },
         {
           "label": "整机 · 全国 · 短期",
           "productCode": "SMM-GPU-CC-021",
-          "mean": 1.89,
+          "mean": 2.43,
           "low": 1.37,
-          "high": 2.89,
+          "high": 3,
           "unit": "元/卡·时",
-          "quoteDate": "2026-12-22",
-          "checkedAt": "2026-12-23T10:00:58+08:00",
+          "quoteDate": "2026-12-23",
+          "checkedAt": "2026-12-24T10:01:07+08:00",
           "sourceUrl": "https://aidc.smm.cn/price",
           "sourceChange": {
-            "percent": -10.43,
-            "label": "-10.43%"
+            "percent": 28.57,
+            "label": "+28.57%"
           },
           "comparison": {
-            "date": "2026-12-17",
+            "date": "2026-12-22",
             "basis": "同口径均价",
-            "percent": -10.43
+            "percent": 28.57
           }
         }
       ]
