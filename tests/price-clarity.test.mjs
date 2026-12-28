@@ -43,22 +43,25 @@ test('北京时间跨日后当天报价自动变为历史快照',()=>{
 test('四组人工核对报价各自保存报价日、核对时间及来源证据',()=>{
   const quotes=prices.groups.flatMap(group=>group.quotes);
   assert.equal(quotes.length,4);
+  for(const {scale,quotes:rows} of prices.groups) {
+    for(const row of rows) assert.ok(scale[0]<=row.low && row.high<=scale[1],row.productCode);
+  }
   const expected=[
-    ['SMM-GPU-CC-005',16.49,16.49,16.49,0,'2026-12-23',0,'2026-12-24'],
-    ['SMM-GPU-CC-019',16.15,16.15,16.15,-1.58,'2026-12-23',-1.58,'2026-12-24'],
-    ['SMM-GPU-CC-020',1.92,1.31,2.39,0,'2026-12-23',0,'2026-12-24'],
-    ['SMM-GPU-CC-021',2.43,1.37,3,0,'2026-12-23',0,'2026-12-24'],
+    ['SMM-GPU-CC-005',14.93,14.93,14.93,-9.47,'2026-12-24',-9.46,'2026-12-25'],
+    ['SMM-GPU-CC-019',16.15,16.15,16.15,0,'2026-12-24',0,'2026-12-25'],
+    ['SMM-GPU-CC-020',1.92,1.31,2.39,0,'2026-12-24',0,'2026-12-25'],
+    ['SMM-GPU-CC-021',2.11,0.45,3.15,-13.17,'2026-12-24',-13.17,'2026-12-25'],
   ];
   for(const [index,item] of quotes.entries()) {
     const [code,mean,low,high,sourcePercent,date,percent,quoteDate]=expected[index];
     assert.deepEqual([item.productCode,item.mean,item.low,item.high],[code,mean,low,high]);
     assert.equal(item.quoteDate,quoteDate);
-    assert.match(item.checkedAt,/^2026-12-25T/);
+    assert.match(item.checkedAt,/^2026-12-28T/);
 
     assert.equal(item.sourceChange.percent,sourcePercent);
     assert.deepEqual(item.comparison,{date,basis:'同口径均价',percent});
     assert.equal(item.sourceUrl,'https://aidc.smm.cn/price');
     assert.equal(item.unit,'元/卡·时');
-    assert.deepEqual(priceQuoteState(item,'2026-12-25T02:05:00Z').comparison,item.comparison);
+    assert.deepEqual(priceQuoteState(item,'2026-12-28T02:05:00Z').comparison,item.comparison);
   }
 });

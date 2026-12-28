@@ -16,9 +16,14 @@ test('Sharetronic prior-quarter billing and subsidiary funding remain distinct f
  const byId=id=>data.events.find(x=>x.id===id);
  const contract=byId('sharetronic-cloud-services-20261019');
  assert.ok(!contract.milestones.some(x=>x.primaryEvidenceReportId==='sharetronic-2026-q3'));
- assert.match(byId('sharetronic-compute-operations-2026').currentSummary,/前三季度/);
+ const historical=companyDashboardActions(data,'sharetronic',{start:'2026-01-01',end:'2026-10-27'});
+ const operations=byId('sharetronic-compute-operations-2026');
+ assert.match(historical.find(x=>x.id===operations.id).summary,/前三季度.*计费/);
+ const partial='sharetronic-partial-acceptance-irm-20261225';
+ assert.ok(operations.milestones.some(x=>x.primaryEvidenceReportId===partial));
+ assert.ok(!contract.milestones.some(x=>x.primaryEvidenceReportId===partial));
  const funding=byId('sharetronic-zhisuan-policy-capital-2026');
- const historicalFunding=companyDashboardActions(data,'sharetronic',{start:'2026-01-01',end:'2026-10-27'}).find(x=>x.id===funding.id);
+ const historicalFunding=historical.find(x=>x.id===funding.id);
  assert.match(historicalFunding.summary,/借款用于该增资/);
  assert.match(historicalFunding.summary,/尚需股东会审议/);
  assert.doesNotMatch(funding.currentSummary,/66亿元/);
