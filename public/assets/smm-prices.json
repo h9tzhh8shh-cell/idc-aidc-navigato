@@ -19,17 +19,17 @@
           "low": 14.93,
           "high": 14.93,
           "unit": "元/卡·时",
-          "quoteDate": "2026-12-25",
-          "checkedAt": "2026-12-28T10:02:03+08:00",
+          "quoteDate": "2026-12-28",
+          "checkedAt": "2026-12-29T10:01:14+08:00",
           "sourceUrl": "https://aidc.smm.cn/price",
           "sourceChange": {
-            "percent": -9.47,
-            "label": "-9.47%"
+            "percent": 0,
+            "label": "0.00%"
           },
           "comparison": {
-            "date": "2026-12-24",
+            "date": "2026-12-25",
             "basis": "同口径均价",
-            "percent": -9.46
+            "percent": 0
           }
         },
         {
@@ -39,15 +39,15 @@
           "low": 16.15,
           "high": 16.15,
           "unit": "元/卡·时",
-          "quoteDate": "2026-12-25",
-          "checkedAt": "2026-12-28T10:02:05+08:00",
+          "quoteDate": "2026-12-28",
+          "checkedAt": "2026-12-29T10:01:14+08:00",
           "sourceUrl": "https://aidc.smm.cn/price",
           "sourceChange": {
             "percent": 0,
             "label": "0.00%"
           },
           "comparison": {
-            "date": "2026-12-24",
+            "date": "2026-12-25",
             "basis": "同口径均价",
             "percent": 0
           }
@@ -65,41 +65,41 @@
         {
           "label": "单卡 · 全国 · 短期",
           "productCode": "SMM-GPU-CC-020",
-          "mean": 1.92,
-          "low": 1.31,
+          "mean": 1.87,
+          "low": 1.24,
           "high": 2.39,
           "unit": "元/卡·时",
-          "quoteDate": "2026-12-25",
-          "checkedAt": "2026-12-28T10:02:07+08:00",
+          "quoteDate": "2026-12-28",
+          "checkedAt": "2026-12-29T10:01:15+08:00",
           "sourceUrl": "https://aidc.smm.cn/price",
           "sourceChange": {
-            "percent": 0,
-            "label": "0.00%"
+            "percent": -2.6,
+            "label": "-2.60%"
           },
           "comparison": {
-            "date": "2026-12-24",
+            "date": "2026-12-25",
             "basis": "同口径均价",
-            "percent": 0
+            "percent": -2.6
           }
         },
         {
           "label": "整机 · 全国 · 短期",
           "productCode": "SMM-GPU-CC-021",
-          "mean": 2.11,
-          "low": 0.45,
-          "high": 3.15,
+          "mean": 2.29,
+          "low": 0.31,
+          "high": 3.6,
           "unit": "元/卡·时",
-          "quoteDate": "2026-12-25",
-          "checkedAt": "2026-12-28T10:02:07+08:00",
+          "quoteDate": "2026-12-28",
+          "checkedAt": "2026-12-29T10:01:15+08:00",
           "sourceUrl": "https://aidc.smm.cn/price",
           "sourceChange": {
-            "percent": -13.17,
-            "label": "-13.17%"
+            "percent": 8.53,
+            "label": "+8.53%"
           },
           "comparison": {
-            "date": "2026-12-24",
+            "date": "2026-12-25",
             "basis": "同口径均价",
-            "percent": -13.17
+            "percent": 8.53
           }
         }
       ]
