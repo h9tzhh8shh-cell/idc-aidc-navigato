@@ -271,6 +271,7 @@
 </template>
 <script>
 import SearchInput from "./SearchInput.vue";
+import { restoreCatalog } from "../domain/published-catalog.js";
 import SourceList from "./SourceList.vue";
 import SourceDetails from "./SourceDetails.vue";
 import ReportEntry from "./ReportEntry.vue";
@@ -361,12 +362,12 @@ export default {
     async loadCatalog() {
       this.error = "";
       try {
-        const response = await fetch(
-          `${import.meta.env.BASE_URL}assets/catalog.json`,
-          { cache: "no-store" },
-        );
-        if (!response.ok) throw new Error(`HTTP ${response.status}`);
-        const data = await response.json();
+        const readAsset = async name => {
+          const response = await fetch(`${import.meta.env.BASE_URL}assets/${name}`, { cache: "no-store" });
+          if (!response.ok) throw new Error(`HTTP ${response.status}`);
+          return response.json();
+        };
+        const data = await restoreCatalog(await readAsset("catalog.json"), readAsset);
         const errors = validateCatalog(data);
         if (errors.length) throw new Error(errors.slice(0, 3).join("；"));
         this.catalog = data;

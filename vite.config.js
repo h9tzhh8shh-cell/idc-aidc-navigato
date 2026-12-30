@@ -7,6 +7,7 @@ import process from "process";
 
 import { defineConfig } from "vite";
 import react from "@vitejs/plugin-react";
+import { catalogFiles } from "./scripts/publish-catalog.mjs";
 
 const { version } = JSON.parse(fs.readFileSync(new URL("./package.json", import.meta.url), "utf8"));
 
@@ -50,13 +51,11 @@ export default defineConfig({
       name: "navigator-browser-data",
       enforce: "pre",
       writeBundle({ dir }) {
-        // Keep the full audit trail in the published catalog within the Pages file limit.
-        const file = path.join(dir, "assets/catalog.json");
-        const compact = JSON.stringify(JSON.parse(fs.readFileSync(file, "utf8")));
-        if (Buffer.byteLength(compact) > 25 * 1024 * 1024) {
-          throw new Error("发布版 catalog.json 超出 Cloudflare Pages 的 25 MiB 单文件上限");
+        const assets = path.join(dir, "assets");
+        const data = JSON.parse(fs.readFileSync(path.join(assets, "catalog.json"), "utf8"));
+        for (const [name, json] of catalogFiles(data)) {
+          fs.writeFileSync(path.join(assets, name), json);
         }
-        fs.writeFileSync(file, compact);
       },
       transform(raw, id) {
         const [filename, query] = id.split("?");
@@ -129,7 +128,7 @@ export default defineConfig({
       },
       workbox: {
         navigateFallback: null,
-        globIgnores: ["**/catalog.json", "**/*.yml*"],
+        globIgnores: ["**/catalog.json", "**/checks-*.json", "**/*.yml*"],
       },
     }),
   ],
