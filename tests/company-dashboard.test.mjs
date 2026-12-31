@@ -118,6 +118,23 @@ test('media follows the selected company time range within the three-month windo
   assert.deepEqual(companyMediaRange('2026-01-10',companyRange('2026','2026-01-10')),{start:'2026-01-01',end:'2026-01-10'});
 });
 
+test('公司媒体栏目保留政府转载及商业平台的媒体正文，排除普通公告和摘要', () => {
+  const sources = ['government','commercial','company'].map(id => ({ id, sourceType:id }));
+  const news = { companyIds:['a'], kind:'news', visibility:'active', publishedAt:'2026-12-25',
+    verifiedAt:'2026-12-30', verificationStatus:'verified', contentScope:'full',
+    evidenceLevel:'media-body', originalPublisher:'地方日报' };
+  const reports = [
+    { id:'repost', sourceId:'government' },
+    { id:'industry', sourceId:'commercial', originalPublisher:'行业媒体' },
+    { id:'notice', sourceId:'government', evidenceLevel:'official-body' },
+    { id:'price', sourceId:'commercial', evidenceLevel:'data' },
+    { id:'release', sourceId:'company' },
+    { id:'snippet', sourceId:'commercial', contentScope:'search-snippet' },
+  ].map(row => ({ ...news, ...row, url:'https://news.example/'+row.id }));
+  const result = companyMediaReports({ reports, sources }, 'a', companyMediaRange('2026-12-31'));
+  assert.deepEqual(result.map(r => r.id), ['industry','repost']);
+});
+
 test('media includes older-than-21-day independent coverage, excludes unverified, unrelated and duplicate records', () => {
   const item = { id:'media', sourceId:'press', companyIds:['sinnet'], kind:'news', visibility:'active',
     publishedAt:'2026-08-01', verifiedAt:'2026-10-19', verificationStatus:'verified', contentScope:'full', url:'https://news.example/article' };

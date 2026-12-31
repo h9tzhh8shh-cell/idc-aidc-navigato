@@ -69,8 +69,13 @@ export function companyMediaReports(data, companyId, range = companyMediaRange()
   if (!range) return [];
   const sources = new Map(data.sources.map(source => [source.id, source]));
   const seen = new Set();
+  function isMedia(report) {
+    const type = sources.get(report.sourceId)?.sourceType;
+    return type === 'media' || (['government', 'commercial'].includes(type) &&
+      report.evidenceLevel === 'media-body' && Boolean(report.originalPublisher?.trim()));
+  }
   return data.reports.filter(report => report.companyIds?.includes(companyId) && report.kind === 'news' &&
-    sources.get(report.sourceId)?.sourceType === 'media' && report.visibility === 'active' && !report.duplicateOf &&
+    isMedia(report) && report.visibility === 'active' && !report.duplicateOf &&
     report.publishedAt >= range.start && report.publishedAt <= range.end && report.verifiedAt &&
     ['verified', 'partial'].includes(report.verificationStatus) && ['full', 'partial', 'abstract'].includes(report.contentScope))
     .sort((a, b) => b.publishedAt.localeCompare(a.publishedAt) || a.id.localeCompare(b.id))
